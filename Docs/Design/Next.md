@@ -1,4 +1,25 @@
-# Active checkpoint — headlamp and playtest feedback (#147, #123)
+# Active checkpoint — Survival demo focus (#141)
+
+The requested demo is endless Survival: cooperate on the generator and pipe, relay the radio code, guide the ship, rest and repeat as flooding gets harder. Day 1 is protected practice. Campaign is retained as work in progress but moved to Settings; Play goes directly to Survival and host/join. The older Storm Watch entry is a separate three-watch prototype, not evidence of a Survival run.
+
+The lobby source compiles with Unity's bundled C# compiler against the existing cached assemblies. The new Play Mode lobby check has **not run**: Unity 6000.3.23f1 reports `No valid Unity Editor license found`; reactivate/sign in through Unity Hub before testing or building. The Quest was not present in `adb devices`. The latest previously installed APK remains the November 19 build recorded below, not this source.
+
+Next: restore the Unity license; run the muted lobby and Survival tests, then validate actual water rise/drain, sustained flood loss and retry, repeated days, host/guest shared tasks and Owen. Review a whole duo watch and solo watch before claiming demo acceptance. Rebuild a current ARM64 APK and install only if the headset is connected and the game is not running; do not launch it. Campaign work is shelved while Survival is the demo focus.
+
+```sh
+cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
+git status --short --branch
+python3 artifacts/s5/modes/check.py SurvivalModeTests
+# In the Editor / Pipeline, set UnityEditor.EditorUtility.audioMasterMute=true
+# before running the Play Mode CrewLobbyBoardTests and the Survival checks.
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+```
+
+DEVICE CHECKS PENDING: lobby readability; full solo and two-human Survival runs, hand grips, role instructions, radio relay, shared sleep, water warning/loss/retry; sustained GPU/CPU and comfort. No headset execution or performance is inferred from C# compilation.
+
+---
+
+# Previous checkpoint — headlamp and playtest feedback (#147, #123)
 
 Worktree `/Users/aneeshvasamreddy/LighthouseKeepers-M3`, branch `sprint-5`, PR #89. Current source protocol **LK-S5-BODYBELT1 / LK-Lab-Coop-v57**; both players need this version. APK `c47cd351` was installed on the connected Quest, checksum verified, and not launched. Never launch it automatically.
 
