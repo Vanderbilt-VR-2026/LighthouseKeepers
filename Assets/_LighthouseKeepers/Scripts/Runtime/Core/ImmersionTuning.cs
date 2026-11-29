@@ -47,7 +47,7 @@ namespace LighthouseKeepers.Core
     public static class CrewNetworkVersion
     {
         // One identity for matchmaking, lobby display and the shared payload contract.
-        public const string Matchmaking = "LK-S5-BODYBELT1";
-        public const string Snapshot = "LK-Lab-Coop-v57";
+        public const string Matchmaking = "LK-S5-SURVIVAL1";
+        public const string Snapshot = "LK-Lab-Coop-v58";
     }
 }

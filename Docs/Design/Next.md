@@ -2,20 +2,21 @@
 
 The requested demo is endless Survival: cooperate on the generator and pipe, relay the radio code, guide the ship, rest and repeat as flooding gets harder. Day 1 is protected practice. Campaign is retained as work in progress but moved to Settings; Play goes directly to Survival and host/join. The older Storm Watch entry is a separate three-watch prototype, not evidence of a Survival run.
 
-The lobby source compiles with Unity's bundled C# compiler against the existing cached assemblies. The new Play Mode lobby check has **not run**: Unity 6000.3.23f1 reports `No valid Unity Editor license found`; reactivate/sign in through Unity Hub before testing or building. The Quest was not present in `adb devices`. The latest previously installed APK remains the November 19 build recorded below, not this source.
+Unity sign-in was restored. The direct Survival lobby and a fresh-run flood result are implemented: a flood shows completed days, and retry starts a new Survival run at Day 1. Campaign still retries its current night. The watch clock shows elapsed Survival time instead of a misleading countdown. Network version **LK-S5-SURVIVAL1 / LK-Lab-Coop-v58**; update both players together.
 
-Next: restore the Unity license; run the muted lobby and Survival tests, then validate actual water rise/drain, sustained flood loss and retry, repeated days, host/guest shared tasks and Owen. Review a whole duo watch and solo watch before claiming demo acceptance. Rebuild a current ARM64 APK and install only if the headset is connected and the game is not running; do not launch it. Campaign work is shelved while Survival is the demo focus.
+Muted Edit Mode: Survival 12/12 and full suite 713/718, with the same five baseline failures. A real two-Editor Photon session verified Survival host/join, complementary starter/assist and wrench/valve assignments, staged flood loss on both peers and guest-requested restart on both. [Evidence](../Verification/S5/SurvivalDemo/README.md). This was not a full night or physical-controller test. The Play Mode test runner stalled before returning its lobby result; rerun it and inspect the actual boards. The Quest is unavailable until tomorrow; no new APK has been built or installed.
+
+Next: clarify the initial two-human fuel handoff, run a staged offline Survival watch with Owen and a staged two-Editor handoff through the radio/ship/sleep, and check flood drain, warning and reset in the live scene. Run the lobby/result-menu Play Mode tests, investigate any failures, build the current ARM64 APK, and record it here. Keep Campaign shelved. Do not launch on the Quest.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
 git status --short --branch
-python3 artifacts/s5/modes/check.py SurvivalModeTests
-# In the Editor / Pipeline, set UnityEditor.EditorUtility.audioMasterMute=true
-# before running the Play Mode CrewLobbyBoardTests and the Survival checks.
-/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+python3 artifacts/s5/modes/check.py SurvivalModeTests M3RuntimeTests PressureValveTests TimedStarterTests RadioRelayTests CampaignOrderTests
+# In Unity / Pipeline, set UnityEditor.EditorUtility.audioMasterMute=true before Play or tests.
+LK_TEST_OUT="$PWD/artifacts/s5/survival-demo/two-peer-next" python3 Docs/Verification/S5/SurvivalDemo/fixtures/two-peer.py
 ```
 
-DEVICE CHECKS PENDING: lobby readability; full solo and two-human Survival runs, hand grips, role instructions, radio relay, shared sleep, water warning/loss/retry; sustained GPU/CPU and comfort. No headset execution or performance is inferred from C# compilation.
+DEVICE CHECKS PENDING: install the current APK when the Quest returns; lobby readability; full solo and two-human Survival runs, hand grips, role instructions, radio relay, shared sleep, flood warning/loss/retry; sustained GPU/CPU and comfort.
 
 ---
 

@@ -233,7 +233,19 @@ namespace LighthouseKeepers.WatchDemo
             if (ReadOnly || Failed || !Complete || !HasNextDay) return false;
             nightStartSeenMask=seenStationMask;if(Survival){var old=days[0];days[0]=SurvivalTuning.Current.Day(checked(Day+1));ReleaseSurvivalDay(old);}else index++; Reset(); return true;
         }
-        public void Retry() {if(!ReadOnly){seenStationMask=nightStartSeenMask;Reset();}}
+        public void Retry()
+        {
+            if(ReadOnly)return;
+            // A flood ends an endless Survival run. The next attempt starts fresh;
+            // Campaign keeps its established retry-from-this-night behavior.
+            if(Survival&&Failed)
+            {
+                var first=SurvivalTuning.Current.Day(1);var old=days[0];days[0]=first;ReleaseSurvivalDay(old);
+                seenStationMask=nightStartSeenMask=0;
+            }
+            else seenStationMask=nightStartSeenMask;
+            Reset();
+        }
         public bool ReplayFromDayOne()
         {
             if (ReadOnly || Failed || !Complete || HasNextDay) return false;

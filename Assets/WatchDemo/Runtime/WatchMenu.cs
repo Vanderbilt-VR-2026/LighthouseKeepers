@@ -21,6 +21,7 @@ namespace LighthouseKeepers.WatchDemo
         GameObject panel, ownedEventSystem;
         Canvas canvas;
         Text status;
+        Text retryLabel;
         Button retry, replay, leave, close, nightmareSkip;
         Button mute,turnMode,nightmareDev;
         LighthouseKeepers.Lobby.ICrewVoice voice;
@@ -77,6 +78,7 @@ namespace LighthouseKeepers.WatchDemo
             Label("Title", Book?KeeperStrings.Get("menu.log"):KeeperStrings.Get("menu.watch"), 170, Book?55:42, Book?28:32);
             status = Label("Status", "", 100, 84, 23);
             retry = Action("RetryWatchDay", Book?KeeperStrings.Get("menu.retry_night"):KeeperStrings.Get("menu.retry_day"), 10, () => watch.RetryDay());
+            retryLabel = retry.GetComponentInChildren<Text>();
             replay = Action("ReplayWatchFromDayOne", KeeperStrings.Get("menu.replay"), 10, () => watch.ReplayFromDayOne());
             leave = Action("ReturnWatchToLobby", KeeperStrings.Get("menu.lobby"), -70, ReturnToLobby);
             close = Action("CloseWatchMenu", Book?KeeperStrings.Get("menu.close_log"):KeeperStrings.Get("menu.close"), -150, Close);
@@ -190,6 +192,12 @@ namespace LighthouseKeepers.WatchDemo
             if(state.Recovery.Failed||state.Scare.Failed)status.text=state.FailureMessage;
             if(state.Sea.lost)status.text=KeeperStrings.Get("loss.sea");
             if(state.Ships?.Lost==true)status.text=state.FailureMessage;
+            if(state.Survival&&state.HighWaterFailed)
+            {
+                int days=System.Math.Max(0,state.Day-1);
+                status.text=string.Format(KeeperStrings.Get(days==1?"survival.result.one":"survival.result.many"),days);
+            }
+            if(retryLabel)retryLabel.text=state.Survival?KeeperStrings.Get("survival.retry"):Book?KeeperStrings.Get("menu.retry_night"):KeeperStrings.Get("menu.retry_day");
             // Host snapshots can refresh every frame. Do not bring main-page controls
             // back over the active Sound page when the watch state changes.
             bool settingsOpen=soundPage&&soundPage.gameObject.activeSelf||(companionPage&&companionPage.gameObject.activeSelf);

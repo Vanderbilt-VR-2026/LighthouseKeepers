@@ -180,7 +180,7 @@ namespace LighthouseKeepers.WatchDemo
             if(watchRunning)state.Tick(Time.deltaTime);
             if(flood.Height>state.FloodHeightCap)flood.SetHeight(state.FloodHeightCap);
             state.ObserveWater(Time.deltaTime,flood.Height);
-            int second=(int)state.Elapsed;if(second!=shownSecond||shownWatchHeld!=state.WatchStartHeld){shownSecond=second;shownWatchHeld=state.WatchStartHeld;int remaining=Mathf.Max(0,(int)state.Duration-second);clock.text=state.Failed?state.FailureMessage+LighthouseKeepers.Core.PlayerStrings.Get("legacy.WatchDemoController.4"):string.Format(LighthouseKeepers.Core.PlayerStrings.Get("legacy.WatchDemoController.5"),state.Day,remaining/60,remaining%60,state.CompletedTasks,state.Definition.tasks.Length);RefreshBoard();}
+            int second=(int)state.Elapsed;if(second!=shownSecond||shownWatchHeld!=state.WatchStartHeld){shownSecond=second;shownWatchHeld=state.WatchStartHeld;clock.text=ClockText();RefreshBoard();}
             bool nearBed=Vector3.Distance(head.position,bed.position+Vector3.up*1.3f)<1.8f;
             bedPrompt.text=nearBed?(state.Complete?(state.HasNextDay?SleepPrompt:LighthouseKeepers.Core.PlayerStrings.Get("legacy.WatchDemoController.6")):LighthouseKeepers.Core.PlayerStrings.Get("legacy.WatchDemoController.7")):"";
             if(nearBed){var direction=bedPrompt.transform.position-head.position;direction.y=0;if(direction.sqrMagnitude>.01f)bedPrompt.transform.rotation=Quaternion.LookRotation(direction);}
@@ -237,9 +237,15 @@ namespace LighthouseKeepers.WatchDemo
             if(logbook)logbook.Night(sleeping,sleepDay,snapshot.fade);
             crewBeds=snapshot.beds;crewKeepers=snapshot.keepers;crewNotice=snapshot.notice??"";
             flood.Paused=true;flood.SetHeight(snapshot.water);
-            int remaining=Mathf.Max(0,(int)(state.Duration-state.Elapsed));
-            clock.text=state.Failed?state.FailureMessage+LighthouseKeepers.Core.PlayerStrings.Get("legacy.WatchDemoController.4"):string.Format(LighthouseKeepers.Core.PlayerStrings.Get("legacy.WatchDemoController.5"),state.Day,remaining/60,remaining%60,state.CompletedTasks,state.Definition.tasks.Length);
+            clock.text=ClockText();
             bedPrompt.text="";RefreshBoard();return true;
+        }
+        string ClockText()
+        {
+            if(state.Failed)return state.FailureMessage+LighthouseKeepers.Core.PlayerStrings.Get("legacy.WatchDemoController.4");
+            if(state.Survival){int elapsed=Mathf.Max(0,(int)state.Elapsed);return string.Format(KeeperStrings.Get("survival.watch"),state.Day,elapsed/60,elapsed%60);}
+            int remaining=Mathf.Max(0,(int)(state.Duration-state.Elapsed));
+            return string.Format(LighthouseKeepers.Core.PlayerStrings.Get("legacy.WatchDemoController.5"),state.Day,remaining/60,remaining%60,state.CompletedTasks,state.Definition.tasks.Length);
         }
         void CancelRepair(){repairProgress=0;}
         void StateChanged(){shownSecond=-1;RefreshBoard();}

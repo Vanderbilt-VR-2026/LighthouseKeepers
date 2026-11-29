@@ -41,6 +41,7 @@ namespace LighthouseKeepers.Net.Tests
         [UnityTearDown] public IEnumerator Cleanup()
         {
             SoloWatchSession.Cancel(); WatchDayLaunch.RequestedDay = 1;
+            LighthouseKeepers.Core.WatchModeSelection.Selected=LighthouseKeepers.Core.KeeperGameMode.Campaign;
             if (placementWall) Object.Destroy(placementWall);
             var sessions = Object.FindObjectsByType<FusionLobbyTransport>(FindObjectsSortMode.None);
             foreach (var session in sessions) session.LeaveGame();
@@ -130,6 +131,22 @@ namespace LighthouseKeepers.Net.Tests
             Assert.AreEqual("Off", Value<object>(State, "Power").ToString());
             Assert.IsFalse(Value<bool>(menu, "IsOpen"));
             yield return null;
+        }
+
+        [UnityTest] public IEnumerator SurvivalFloodReportsCompletedDaysAndStartsFreshRun()
+        {
+            LighthouseKeepers.Core.WatchModeSelection.Selected=LighthouseKeepers.Core.KeeperGameMode.Survival;
+            yield return LoadLab(3);
+            Call(State,"HoldBriefing",false);Call(State,"EngageWatch");Call(State,"Tick",120d);
+            Call(State,"ObserveWater",10d,1f);
+            Assert.IsTrue(Value<bool>(State,"Failed"));
+            yield return new WaitForSecondsRealtime(1.2f);
+            Assert.IsTrue(Value<bool>(menu,"IsOpen"));
+            StringAssert.Contains("survived 2 days",GameObject.Find("Watch action menu").transform.Find("Status").GetComponent<Text>().text);
+            Assert.AreEqual("START A NEW RUN",Button("RetryWatchDay").GetComponentInChildren<Text>().text);
+            Button("RetryWatchDay").onClick.Invoke();
+            Assert.AreEqual(1,Value<int>(State,"Day"));Assert.IsFalse(Value<bool>(State,"Failed"));
+            Assert.IsTrue(Value<bool>(State,"SurvivalPractice"));Assert.IsFalse(Value<bool>(menu,"IsOpen"));
         }
 
         [UnityTest] public IEnumerator OfflineMenuReturnButtonLoadsLobbyWithXrUiAvailable()
