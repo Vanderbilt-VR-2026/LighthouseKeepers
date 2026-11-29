@@ -13,6 +13,15 @@ namespace LighthouseKeepers.Net.Tests
   void Prepare(object s){Start(s);Call(s,"CompleteRepair");Call(s,"IgniteBeacon",true);var r=Get<object>(s,"Radio");Call(r,"ToggleMain");var p=r.GetType().GetField("Program").GetValue(r);Call(r,"Tune",(float)r.GetType().GetProperty("TargetMHz").GetValue(r));Call(s,"Tick",3d);for(int i=0;i<Get<int>(r,"CodeLength");i++)Call(r,"PressCode",Call(r,"CodeSymbol",i));Call(r,"SetMicrophone",true,true);Call(s,"Tick",5d);Assert.True(Get<bool>(r,"Completed"));}
   void Pass(object s){for(int i=0;i<2400&&!Get<bool>(s,"Complete");i++){if(Get<int>(s,"AimingShip")>=0)Call(s,"AlignBeacon",Get<float>(s,"ShipWheelTarget"));Call(s,"Tick",.1d);}Assert.True(Get<bool>(s,"Complete"));}
   [Test]public void AllStationsAndPartnerInformationFromFirstDay(){var s=New();Assert.False(Get<bool>(s,"Tutorial"));Assert.True(Get<bool>(s,"TimedStarter"));Assert.False((bool)Call(s,"Sleep"));foreach(string id in new[]{"STN_PIPE_LEAK","STN_GENERATOR","STN_RADIO_CONSOLE","STN_BEACON_CONTROL"}){Assert.False((bool)Call(s,"IsDone",id));Assert.False((bool)Call(s,"IsPending",id));}Call(s,"SetScriptedPartner",true);Assert.True(Get<bool>(s,"RadioRelay"));Assert.True(Get<bool>(Get<object>(s,"Pressure"),"CrewRequired"));Assert.Null(Get<object>(s,"Drowned"));Assert.Null(Get<object>(s,"Fear"));Assert.False((bool)Call(s,"PrepareScare",true,true,true));}
+  [TestCase(true)][TestCase(false)]public void FuelAndStarterAssistAreAssignedToDifferentKeepers(bool firstIsMachinist){
+   var host=New();Call(host,"SetKeeperCount",2);var director=Get<object>(host,"Director");
+   director.GetType().GetField("DutyForActor").SetValue(director,new Func<int,CrewDuty>(actor=>(actor==1)==firstIsMachinist?CrewDuty.Machinist:CrewDuty.Lightkeeper));
+   Call(director,"Tick",0f,1,Vector3.zero,2,Vector3.zero,false);
+   Assert.AreEqual(firstIsMachinist?"Fuel":"HoldStarterAssist",Get<object>(director,"First").ToString());
+   Assert.AreEqual(firstIsMachinist?"HoldStarterAssist":"Fuel",Get<object>(director,"Second").ToString());
+   var guest=New();Call(guest,"SetRemoteReplica",true);Assert.True((bool)Call(guest,"ApplyRemote",Call(host,"Capture",.02f)));
+   var copy=Get<object>(guest,"Director");Assert.AreEqual(Get<object>(director,"First").ToString(),Get<object>(copy,"First").ToString());Assert.AreEqual(Get<object>(director,"Second").ToString(),Get<object>(copy,"Second").ToString());
+  }
   [Test]public void FloodIsOnlyLossAndRetryStartsANewRun(){var s=New(2);Call(s,"EngageWatch");Call(s,"Tick",900d);Assert.False(Get<bool>(s,"Failed"));Assert.AreEqual(0,Get<float>(s,"TimeDanger"));Call(s,"ObserveSea",1,new Vector3(30,-1,0),0,Vector3.zero,11f);Assert.False(Get<bool>(s,"Failed"));Call(s,"ObserveWater",10d,1f);Assert.True(Get<bool>(s,"Failed"));Call(s,"Retry");Assert.False(Get<bool>(s,"Failed"));Assert.AreEqual(1,Get<int>(s,"Day"));Assert.True(Get<bool>(s,"SurvivalPractice"));Assert.AreEqual(0d,Get<double>(s,"Elapsed"));}
   [Test]public void HostFloodResultAndNewRunReplicateToGuest(){
    var host=New(4);Call(host,"SetKeeperCount",2);Call(host,"EngageWatch");Call(host,"ObserveWater",10d,1f);Assert.True(Get<bool>(host,"Failed"));

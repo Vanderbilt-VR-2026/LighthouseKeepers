@@ -4,9 +4,11 @@ The requested demo is endless Survival: cooperate on the generator and pipe, rel
 
 Unity sign-in was restored. The direct Survival lobby and a fresh-run flood result are implemented: a flood shows completed days, and retry starts a new Survival run at Day 1. Campaign still retries its current night. The watch clock shows elapsed Survival time instead of a misleading countdown. Network version **LK-S5-SURVIVAL1 / LK-Lab-Coop-v58**; update both players together.
 
-Muted Edit Mode: Survival 12/12 and full suite 713/718, with the same five baseline failures. A real two-Editor Photon session verified Survival host/join, complementary starter/assist and wrench/valve assignments, staged flood loss on both peers and guest-requested restart on both. [Evidence](../Verification/S5/SurvivalDemo/README.md). This was not a full night or physical-controller test. The Play Mode test runner stalled before returning its lobby result; rerun it and inspect the actual boards. The Quest is unavailable until tomorrow; no new APK has been built or installed.
+Muted Edit Mode: Survival 14/14, including both role orders for the fuel handoff. The previous full suite passed 713/718, with the same five baseline failures; it ran before the latest handoff change. A real two-Editor Photon session verified Survival host/join, complementary starter/assist and wrench/valve assignments, staged flood loss on both peers and guest-requested restart on both. [Evidence](../Verification/S5/SurvivalDemo/README.md). This was not a full night or physical-controller test. The Play Mode test runner stalled before returning its lobby result; rerun it and inspect the actual boards. The Quest is unavailable until tomorrow; no new APK has been built or installed.
 
-Next: clarify the initial two-human fuel handoff, run a staged offline Survival watch with Owen and a staged two-Editor handoff through the radio/ship/sleep, and check flood drain, warning and reset in the live scene. Run the lobby/result-menu Play Mode tests, investigate any failures, build the current ARM64 APK, and record it here. Keep Campaign shelved. Do not launch on the Quest.
+The initial fuel job now assigns the machinist the can and the other player the starter assist. Both Editors received the complementary instructions in a live Photon crew, including after a flood restart.
+
+Next: run a staged offline Survival watch with Owen and a staged two-Editor handoff through the radio/ship/sleep, and check flood drain, warning and reset in the live scene. Run the lobby/result-menu Play Mode tests, investigate any failures, build the current ARM64 APK, and record it here. Keep Campaign shelved. Do not launch on the Quest.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3

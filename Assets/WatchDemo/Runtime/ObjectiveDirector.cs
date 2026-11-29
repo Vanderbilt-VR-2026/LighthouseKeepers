@@ -38,7 +38,13 @@ namespace LighthouseKeepers.WatchDemo
             // don't leave the other keeper holding a valve or another starter.
             if(!state.ReadOnly&&!state.ScriptedPartner&&actorB!=0&&actorA!=actorB&&state.RequiresStartAssist){
                 bool first=First==KeeperStep.Starter,second=Second==KeeperStep.Starter;
-                if(first&&second){
+                if(state.Survival&&First==KeeperStep.Fuel&&Second==KeeperStep.Fuel){
+                    // One fuel can: the machinist fills while the other keeper takes
+                    // position at the assist control needed for the next step.
+                    bool firstWorks=Duty(actorA)==CrewDuty.Machinist||Duty(actorB)!=CrewDuty.Machinist;
+                    First=firstWorks?KeeperStep.Fuel:KeeperStep.HoldStarterAssist;
+                    Second=firstWorks?KeeperStep.HoldStarterAssist:KeeperStep.Fuel;
+                }else if(first&&second){
                     bool firstWorks=Duty(actorA)==CrewDuty.Machinist||Duty(actorB)!=CrewDuty.Machinist;
                     First=firstWorks?KeeperStep.Starter:KeeperStep.HoldStarterAssist;
                     Second=firstWorks?KeeperStep.HoldStarterAssist:KeeperStep.Starter;

@@ -65,6 +65,11 @@ try:
     for root in (ROOT, PEER):
         ev(root, 'UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.InWorldBriefing>().Folder.Skip();return true;')
     wait(lambda: not ev(ROOT, 'return UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.WatchDemoController>().State.BriefingHeld;'), 'briefing')
+    def fuel_pair():
+        h, g = facts(ROOT), facts(PEER)
+        return sorted([h['first'],h['second']]) == ['Fuel','HoldStarterAssist'] and h['first']==g['first'] and h['second']==g['second']
+    wait(fuel_pair, 'complementary fuel/assist instructions replicated')
+    record('initial fuel handoff')
     ev(ROOT, 'var s=UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.WatchDemoController>().State;s.EngageWatch();for(int i=0;i<160;i++)s.PourFuel(.1f);return true;')
     def assigned():
         h, g = facts(ROOT), facts(PEER)
