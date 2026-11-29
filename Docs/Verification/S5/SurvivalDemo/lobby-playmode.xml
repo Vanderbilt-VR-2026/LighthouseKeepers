@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-29 06:50:37Z" end-time="2026-11-29 06:50:37Z" duration="0.1974596">
+  <test-suite type="TestSuite" id="1140" name="Lighthouse Keepers" fullname="Lighthouse Keepers" runstate="Runnable" testcasecount="96" result="Passed" start-time="2026-11-29 06:50:37Z" end-time="2026-11-29 06:50:37Z" duration="0.197460" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1101" name="LK.Net.PlayModeTests.dll" fullname="/Users/aneeshvasamreddy/LighthouseKeepers-M3/Library/ScriptAssemblies/LK.Net.PlayModeTests.dll" runstate="Runnable" testcasecount="47" result="Passed" start-time="2026-11-29 06:50:37Z" end-time="2026-11-29 06:50:37Z" duration="0.190585" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="2915" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1102" name="LighthouseKeepers" fullname="LighthouseKeepers" runstate="Runnable" testcasecount="47" result="Passed" start-time="2026-11-29 06:50:37Z" end-time="2026-11-29 06:50:37Z" duration="0.189696" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1103" name="Net" fullname="LighthouseKeepers.Net" runstate="Runnable" testcasecount="47" result="Passed" start-time="2026-11-29 06:50:37Z" end-time="2026-11-29 06:50:37Z" duration="0.189388" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1104" name="Tests" fullname="LighthouseKeepers.Net.Tests" runstate="Runnable" testcasecount="47" result="Passed" start-time="2026-11-29 06:50:37Z" end-time="2026-11-29 06:50:37Z" duration="0.189056" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1044" name="CrewLobbyBoardTests" fullname="LighthouseKeepers.Net.Tests.CrewLobbyBoardTests" classname="LighthouseKeepers.Net.Tests.CrewLobbyBoardTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-29 06:50:37Z" end-time="2026-11-29 06:50:37Z" duration="0.187668" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1047" name="AlphanumericPadReceivesFirstTrackedHitAndLeavesJoinReachable" fullname="LighthouseKeepers.Net.Tests.CrewLobbyBoardTests.AlphanumericPadReceivesFirstTrackedHitAndLeavesJoinReachable" methodname="AlphanumericPadReceivesFirstTrackedHitAndLeavesJoinReachable" classname="LighthouseKeepers.Net.Tests.CrewLobbyBoardTests" runstate="Runnable" seed="3056778" result="Passed" start-time="2026-11-29 06:50:37Z" end-time="2026-11-29 06:50:37Z" duration="0.144975" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+              </test-case>
+              <test-case id="1046" name="ExistingAlphanumericPadSupportsSixCharactersAndBackspaceWithoutKeyboard" fullname="LighthouseKeepers.Net.Tests.CrewLobbyBoardTests.ExistingAlphanumericPadSupportsSixCharactersAndBackspaceWithoutKeyboard" methodname="ExistingAlphanumericPadSupportsSixCharactersAndBackspaceWithoutKeyboard" classname="LighthouseKeepers.Net.Tests.CrewLobbyBoardTests" runstate="Runnable" seed="361714939" result="Passed" start-time="2026-11-29 06:50:37Z" end-time="2026-11-29 06:50:37Z" duration="0.015869" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+]]></output>
+              </test-case>
+              <test-case id="1045" name="PlayStartsSurvivalAndCampaignIsClearlyMarkedInSettings" fullname="LighthouseKeepers.Net.Tests.CrewLobbyBoardTests.PlayStartsSurvivalAndCampaignIsClearlyMarkedInSettings" methodname="PlayStartsSurvivalAndCampaignIsClearlyMarkedInSettings" classname="LighthouseKeepers.Net.Tests.CrewLobbyBoardTests" runstate="Runnable" seed="1365095144" result="Passed" start-time="2026-11-29 06:50:37Z" end-time="2026-11-29 06:50:37Z" duration="0.020585" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
+Saving results to: /Users/aneeshvasamreddy/Library/Application Support/Lighthouse Keepers Team/Lighthouse Keepers/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

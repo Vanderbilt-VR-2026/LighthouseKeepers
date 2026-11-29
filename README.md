@@ -1,14 +1,20 @@
 # Lighthouse Keepers
 
-Keep a storm-battered lighthouse running, alone or with a friend, in **VR on Meta Quest 3**. Repair leaking pipes, restart the generator, route power and broadcast a warning before the water or darkness wins. Finish tonight’s jobs, rest in the upstairs bunk, and face the next watch together.
+Keep a storm-battered lighthouse running, alone or with a friend, in **VR on Meta Quest 3**. In the current Survival demo, two keepers repair the machinery, pass information by radio and guide ships past the rocks. Rest after each watch and see how many days you can keep the flood back.
 
 ![The House briefing board inside Lighthouse Keepers](Docs/Verification/RemainingPlan/Step1/night2-board.png)
 
-## Download & play
+## Current demo: Survival
+
+Press **PLAY**, then host or join a crew. One keeper takes the Lightkeeper duty and the other the Machinist duty; when playing alone, Owen helps with the other duty. Day 1 is a no-loss practice watch. From Day 2, flooding ends the run and the log shows how many days the crew survived. Campaign is unfinished and is tucked away under Settings.
+
+The [Survival demo guide](Docs/SurvivalDemo.md) explains the teamwork and controls. **The published APK links below are older Sprint 4 and Sprint 5 preview builds; they do not include the latest Survival changes on this branch.** A fresh build still needs a two-person headset check before it can be presented as verified.
+
+## Earlier release: download & play
 
 **[Download the Sprint 4 game (APK)](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint4-final/LighthouseKeepers-Sprint4.apk)** · **[Sprint 4 release notes and checksum](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint4-final)** · Video: **coming soon**
 
-**Professor / TA:** use Sprint 4 for the current playable submission. The table below preserves earlier hand-ins. **APK = game; MP4 = video.** You do not need Unity to play. Sprint 5 is work in progress, not the submitted finished game.
+**Professor / TA:** the Sprint 4 release is an earlier playable submission; its instructions and controls are below. The table preserves earlier hand-ins. **APK = game; MP4 = video.** You do not need Unity to play.
 
 1. Download the **APK**, not GitHub’s “Source code” ZIP.
 2. On the phone paired to your Quest, open **Meta Horizon → your headset → Headset Settings → Developer Mode** and enable it. If missing, follow the [account/setup help](Docs/INSTALL.md).
@@ -45,8 +51,8 @@ Try **Night 1: pipe → water drains → bunk**; **Night 2: fuel/generator + pip
 | 1 · Environment | [sprint-1](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/tree/sprint-1) | [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint1-quest3-20261001) · [APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint1-quest3-20261001/LighthouseKeepers-Sprint1-Environment.apk) | [#23](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/23) | [Sprint 1](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/milestone/4) | See original branch history |
 | 2 · Resubmission | [sprint-2](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/tree/sprint-2) | [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint2-final-v2) · [APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint2-final-v2/LighthouseKeepers-Sprint2.apk) | [Submission #70](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/70) | [Sprint 2](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/milestone/5) | [MP4](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint2-final-v2/LighthouseKeepers-Sprint2-Video.mp4) |
 | 3 · Three-night game | [sprint-3](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/tree/sprint-3) | [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint3-final) · [APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint3-final/LighthouseKeepers-Sprint3.apk) | [#65](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/65) | [Sprint 3](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/milestone/1) | [MP4](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint3-final/LighthouseKeepers-Sprint3-Video.mp4) |
-| **4 · Current submission** | [sprint-4](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/tree/sprint-4) | **[Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint4-final) · [APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint4-final/LighthouseKeepers-Sprint4.apk)** | [#88](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/88) | [Sprint 4](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/milestone/2) | Coming soon |
-| 5 · In progress | [sprint-5](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/tree/sprint-5) | [Preview APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-preview-20261112/LighthouseKeepers-Sprint5-Preview.apk) · [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint5-preview-20261112) (in progress) | [Draft #89](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/89) | [Sprint 5 · Dec 3](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/milestone/3) | Coming soon |
+| 4 · Earlier submission | [sprint-4](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/tree/sprint-4) | [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint4-final) · [APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint4-final/LighthouseKeepers-Sprint4.apk) | [#88](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/88) | [Sprint 4](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/milestone/2) | Coming soon |
+| 5 · Survival demo | [sprint-5](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/tree/sprint-5) | [Earlier preview APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-preview-20261112/LighthouseKeepers-Sprint5-Preview.apk) · [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint5-preview-20261112) | [#89](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/89) | [Sprint 5 · Dec 3](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/milestone/3) | Coming soon |
 
 Sprint 2 installs separately as **Lighthouse Keepers S2**. Sprint 1, 3, 4 and 5 use **Lighthouse Keepers** and replace one another when installed. Earlier videos/APKs remain unchanged.
 
