@@ -38,10 +38,23 @@ return new{ok=radio.Completed,stage="radio",s.Repaired,engine=s.Engine.Running,r
 for(int i=0;i<2400&&!s.Complete;i++){if(s.AimingShip>=0)s.AlignBeacon(s.ShipWheelTarget);s.Tick(.1);}
 return new{ok=s.Complete,s.Day,s.Failed,ship=s.Ships.PassedMask};'''))
  assert ev('return UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.WatchDemoController>().State.Complete;')
+ assert ev('var w=UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.WatchDemoController>();UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.Flood.FloodController>().SetHeight(.18f);return w.State.HasPower(LighthouseKeepers.Core.PowerCircuit.Pump);')
+ time.sleep(2)
+ drained=ev('return UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.WatchDemoController>().WaterHeight;')
+ log('drain',{'start':.18,'after_two_seconds':drained});assert drained<.17
  log('sleep',ev('''var w=UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.WatchDemoController>();var rig=UnityEngine.Object.FindAnyObjectByType<Unity.XR.CoreUtils.XROrigin>();
 rig.MoveCameraToWorldLocation(w.BedPosition);UnityEngine.Physics.SyncTransforms();return new{accepted=w.TrySleep(),w.CanSleep};'''))
  wait(lambda:ev('var w=UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.WatchDemoController>();return w.State.Day==2&&!w.State.Failed;'),'day 2')
  log('day2',ev('var s=UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.WatchDemoController>().State;return new{s.Day,s.SurvivalPractice,s.FloodRiseMultiplier,s.BeamTolerance};'))
+ ev('''var w=UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.WatchDemoController>();var s=w.State;s.EngageWatch();s.OfferStationGrace(LighthouseKeepers.WatchDemo.KeeperStep.Fuel);s.Tick(120d);
+UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.Flood.FloodController>().SetHeight(.33f);return true;''')
+ time.sleep(7)
+ warning=ev('''var tracker=UnityEngine.GameObject.Find("Transient objective tracker");var danger=tracker.transform.Find("Danger cause");
+return new{active=danger.gameObject.activeSelf,text=danger.GetComponent<TMPro.TMP_Text>().text,alpha=tracker.GetComponent<UnityEngine.CanvasGroup>().alpha,objective=tracker.transform.Find("Objective content").GetComponent<UnityEngine.CanvasGroup>().alpha};''')
+ log('warning',warning);assert warning['active'] and warning['text']=='HIGH WATER' and warning['alpha']>.9 and warning['objective']<.05
+ capture('UnityEngine.GameObject.Find("Transient objective tracker").transform','high-water-warning.png')
+ ev('UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.Flood.FloodController>().SetHeight(.02f);return true;');time.sleep(.2)
+ assert not ev('return UnityEngine.GameObject.Find("Transient objective tracker").transform.Find("Danger cause").gameObject.activeSelf;')
  ev('''var w=UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.WatchDemoController>();var s=w.State;s.EngageWatch();s.OfferStationGrace(LighthouseKeepers.WatchDemo.KeeperStep.Fuel);s.Tick(120d);
 UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.Flood.FloodController>().SetHeight(.56f);return true;''')
  wait(lambda:ev('var w=UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.WatchDemoController>();return w.State.Failed&&w.GetComponent<LighthouseKeepers.WatchDemo.WatchMenu>().IsOpen;'),'flood result',30)

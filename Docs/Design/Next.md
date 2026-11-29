@@ -4,13 +4,19 @@ The requested demo is endless Survival: cooperate on the generator and pipe, rel
 
 Unity sign-in was restored. The direct Survival lobby and a fresh-run flood result are implemented: a flood shows completed days, and retry starts a new Survival run at Day 1. Campaign still retries its current night. The watch clock shows elapsed Survival time instead of a misleading countdown. Network version **LK-S5-SURVIVAL1 / LK-Lab-Coop-v58**; update both players together.
 
-Muted Edit Mode: Survival 14/14, including both role orders for the fuel handoff. The previous full suite passed 713/718, with the same five baseline failures; it ran before the latest handoff change. A real two-Editor Photon session verified Survival host/join, complementary starter/assist and wrench/valve assignments, staged flood loss on both peers and guest-requested restart on both. [Evidence](../Verification/S5/SurvivalDemo/README.md). This was not a full night or physical-controller test. The Play Mode test runner stalled before returning its lobby result; rerun it and inspect the actual boards. The Quest is unavailable until tomorrow; no new APK has been built or installed.
+Muted Edit Mode: Survival 14/14, including both role orders for the fuel handoff. The final full suite passed 715/720 with the same five baseline failures. A real two-Editor Photon session verified Survival host/join, complementary starter/assist and wrench/valve assignments, staged flood loss on both peers and guest-requested restart on both. [Evidence](../Verification/S5/SurvivalDemo/README.md). This was not a full night or physical-controller test. The Play Mode test runner stalled before returning its lobby result; rerun it and inspect the actual boards. The Quest is unavailable until tomorrow; no new APK has been built or installed.
 
 The initial fuel job now assigns the machinist the can and the other player the starter assist. Both Editors received the complementary instructions in a live Photon crew, including after a flood restart.
 
 A staged offline Editor run spawned Owen, completed the station/ship rules with scripted actions, slept at the bunk into Day 2, and verified the visible flood result and retry. Owen was disabled after spawn; autonomous work still needs a full check. Inspected lobby, crew choice and flood-result captures. The result page hides development rescue and partner-order controls.
 
-Next: run a staged two-Editor handoff through the radio/ship/sleep, and check flood drain and warning in the live scene. Run the lobby/result-menu Play Mode tests, investigate any failures, build the current ARM64 APK, and record it here. Keep Campaign shelved. Do not launch on the Quest.
+The two-Editor crew received distinct code-reader/operator objectives, completed staged radio/beam actions, and both sent bunk votes and woke on the following day. [Evidence](../Verification/S5/SurvivalDemo/two-peer-relay-result.json).
+
+In a muted offline Survival rehearsal Owen navigated and operated the generator, pipe, radio and beacon with scripted human assist/valve holds and a duty change; a joining keeper retired him. This is not an unattended first-timer run. [Result](../Verification/S5/SurvivalDemo/bot-result.json).
+
+Water warning now stays visible independently after the objective fades, including while a completed Survival watch still has high water. In a staged live scene the powered repaired pump lowered water from 0.180 m to 0.156 m in two seconds; the warning appeared above 50% and cleared after water fell. [Evidence](../Verification/S5/SurvivalDemo/README.md).
+
+Next: run the lobby/result/warning Play Mode tests if the runner recovers, then build a release Quest APK. Run the lobby/result-menu Play Mode tests, investigate any failures, build the current ARM64 APK, and record it here. Keep Campaign shelved. Do not launch on the Quest.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3

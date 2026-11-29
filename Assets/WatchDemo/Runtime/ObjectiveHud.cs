@@ -9,7 +9,7 @@ namespace LighthouseKeepers.WatchDemo
  public sealed class ObjectiveHud:MonoBehaviour
  {
   WatchDemoController watch;Transform head,wrist;HarborRadio radio;CanvasGroup group,objectiveGroup;RectTransform root,line,strike,tick,danger;TMP_Text dangerText;
-  TMP_Text task,label,floor,subtitle,partner,speakerTag,recallTip;float tipUntil;RawImage subtitleBacking;ObjectiveLineIcon icon;AudioSource cueSound;string caption="";float captionAt;int lastFloor=-99,lastTarget=-99,lastLocationStep=-99,typed=-1;Material material,fontMaterial;Texture2D backing,subtitleTexture;float built;bool wakePending,nagging;string note="";float noteUntil;
+  TMP_Text task,label,floor,subtitle,partner,speakerTag,recallTip;float tipUntil;RawImage subtitleBacking;Image dangerBacking;ObjectiveLineIcon icon;AudioSource cueSound;string caption="";float captionAt;int lastFloor=-99,lastTarget=-99,lastLocationStep=-99,typed=-1;Material material,fontMaterial;Texture2D backing,subtitleTexture;float built;bool wakePending,nagging;string note="";float noteUntil;
   ObjectiveInputIcon inputIcon;TMP_Text inputLabel;DirectorPresentation guidance;
   readonly ObjectiveRecallState recall=new();
   int recallHints;float nextRecallHint;int index=int.MinValue,day,cue;float changed,until,completeUntil;bool buttons,glance;string full="",pending;int nextIndex;
@@ -63,9 +63,10 @@ namespace LighthouseKeepers.WatchDemo
    subtitle=Text("Harbor subtitle",new Vector2(0,-137),new Vector2(800,84),24,Color.white);subtitle.overflowMode=TextOverflowModes.Page;subtitle.margin=new Vector4(0,0,0,0);subtitle.fontSharedMaterial=fontMaterial;speakerTag.fontSharedMaterial=fontMaterial;
    strike=Rule("Completed objective strike",new Vector2(15,10),new Vector2(460,1));tick=Rule("Completion tick stem",new Vector2(240,13),new Vector2(12,2));tick.localRotation=Quaternion.Euler(0,0,45);var up=Rule("Completion tick sweep",new Vector2(253,18),new Vector2(24,2));up.SetParent(tick,false);up.anchoredPosition=new Vector2(11,4);up.localRotation=Quaternion.Euler(0,0,90);
    foreach(var h in FindObjectsByType<HandRig>(FindObjectsInactive.Include,FindObjectsSortMode.None))if(h.Node==XRNode.LeftHand)wrist=h.transform.parent;
-   danger=Rule("Danger fill",new Vector2(-220,-216),new Vector2(440,6));danger.pivot=new Vector2(0,.5f);dangerText=Text("Danger cause",new Vector2(0,-238),new Vector2(440,20),14,new Color(.95f,.72f,.37f));
+   dangerBacking=Rect(root,"Danger backing",new Vector2(0,-230),new Vector2(490,68)).gameObject.AddComponent<Image>();dangerBacking.color=new Color(.012f,.018f,.023f,.88f);dangerBacking.material=material;dangerBacking.raycastTarget=false;
+   danger=Rule("Danger fill",new Vector2(-220,-216),new Vector2(440,8));danger.pivot=new Vector2(0,.5f);dangerText=Text("Danger cause",new Vector2(0,-242),new Vector2(440,32),22,new Color(.95f,.72f,.37f));
    var layer=Rect(root,"Objective content",Vector2.zero,root.sizeDelta);objectiveGroup=layer.gameObject.AddComponent<CanvasGroup>();
-   foreach(var item in new Transform[]{bg.transform,line,label.transform,icon.transform,task.transform,floor.transform,inputIcon.transform,inputLabel.transform,partner.transform,recallTip.transform,strike,tick,danger,dangerText.transform})item.SetParent(layer,false);
+   foreach(var item in new Transform[]{bg.transform,line,label.transform,icon.transform,task.transform,floor.transform,inputIcon.transform,inputLabel.transform,partner.transform,recallTip.transform,strike,tick})item.SetParent(layer,false);
    built=Time.unscaledTime;Reveal(ObjectiveHudSettings.Duration,true);
   }
   public void Reveal()=>Reveal(ObjectiveHudSettings.Duration,true);
@@ -163,9 +164,10 @@ namespace LighthouseKeepers.WatchDemo
    speakerTag.text=nightmareLine?nightmare.Speaker:sceneLine?lesson.Speaker:helperLine?KeeperStrings.Get("companion.name"):authLine?auth.Speaker:remembered?radio.LastSpeaker:showVoice?KeeperStrings.Get(urgent?"subtitle.dangerSpeaker":"subtitle.speaker"):"";speakerTag.alpha=alpha;
    subtitleBacking.gameObject.SetActive(display.Length>0);subtitleBacking.color=new Color(.012f,.018f,.023f,.8f*alpha);
 
-   bool unsafeNow=s.PressureEnabled&&!s.Complete&&s.Danger>=.5f;
-   danger.gameObject.SetActive(unsafeNow);dangerText.gameObject.SetActive(unsafeNow);if(unsafeNow){danger.localScale=new Vector3(s.Danger,1,1);dangerText.text=KeeperStrings.Get(s.DangerKey);}
-   objectiveGroup.alpha=Mathf.Clamp01((until-Time.unscaledTime)/.8f);group.alpha=watch.ObjectivePresentationBlocked?0:Mathf.Max(objectiveGroup.alpha,display.Length>0?alpha:0);
+   float dangerLevel=s.Survival?s.WaterDanger:s.Danger;
+   bool unsafeNow=s.PressureEnabled&&!s.Failed&&(s.Survival||!s.Complete)&&dangerLevel>=.5f;
+   dangerBacking.gameObject.SetActive(unsafeNow);danger.gameObject.SetActive(unsafeNow);dangerText.gameObject.SetActive(unsafeNow);if(unsafeNow){danger.localScale=new Vector3(dangerLevel,1,1);dangerText.text=KeeperStrings.Get(s.Survival?"danger.water":s.DangerKey);}
+   objectiveGroup.alpha=Mathf.Clamp01((until-Time.unscaledTime)/.8f);group.alpha=watch.ObjectivePresentationBlocked?0:Mathf.Max(Mathf.Max(objectiveGroup.alpha,display.Length>0?alpha:0),unsafeNow?1:0);
    var device=InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);device.TryGetFeatureValue(CommonUsages.primaryButton,out bool x);device.TryGetFeatureValue(CommonUsages.secondaryButton,out bool y);bool pressed=y;if(pressed&&!buttons){Reveal();if(s.PressureEnabled&&radio)radio.RequestReplay();}buttons=pressed;
    bool looking=wrist&&Vector3.Distance(head.position,wrist.position)<1.1f&&Vector3.Dot(head.forward,(wrist.position-head.position).normalized)>.94f;if(looking&&!glance)Reveal();glance=looking;
    // Presentation follows lazily; gameplay and tracked transforms remain untouched.
