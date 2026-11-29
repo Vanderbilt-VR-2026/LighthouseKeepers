@@ -16,7 +16,7 @@ In a muted offline Survival rehearsal Owen navigated and operated the generator,
 
 Water warning now stays visible independently after the objective fades, including while a completed Survival watch still has high water. In a staged live scene the powered repaired pump lowered water from 0.180 m to 0.156 m in two seconds; the warning appeared above 50% and cleared after water fell. [Evidence](../Verification/S5/SurvivalDemo/README.md).
 
-Next: when the Quest returns, install the verified release APK without launching it, then arrange a full two-human and solo Survival headset playtest. Check flood pacing, readability, physical grips, radio/voice, Owen and performance; retune only from those observations. Keep Campaign shelved. The historical stair-width audit remains unresolved. Do not launch the Quest game unless the user asks.
+Next: when the Quest returns, install the verified release APK without launching it, then arrange a full two-human and solo Survival headset playtest. Check flood pacing, readability, physical grips, radio/voice, Owen and performance; retune only from those observations. Keep Campaign shelved. The simulated rig passed the House-to-gallery centre-line route on the final source, but the historical full-width stair audit remains unresolved. Do not launch the Quest game unless the user asks.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
