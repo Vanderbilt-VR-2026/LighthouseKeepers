@@ -16,6 +16,7 @@ def log(k,v):print(k,json.dumps(v),flush=True);(out/(k+'.json')).write_text(json
 def capture(transform,file):
  c='var b='+transform+';var c=new UnityEngine.GameObject("Survival evidence camera").AddComponent<UnityEngine.Camera>();c.transform.SetPositionAndRotation(b.position-b.forward*2,b.rotation);c.orthographic=true;c.orthographicSize=.60f;c.clearFlags=UnityEngine.CameraClearFlags.SolidColor;c.backgroundColor=UnityEngine.Color.black;var rt=new UnityEngine.RenderTexture(1500,1000,24);c.targetTexture=rt;c.Render();UnityEngine.RenderTexture.active=rt;var t=new UnityEngine.Texture2D(1500,1000,UnityEngine.TextureFormat.RGB24,false);t.ReadPixels(new UnityEngine.Rect(0,0,1500,1000),0,0);t.Apply();System.IO.File.WriteAllBytes("'+str(out/file)+'",t.EncodeToPNG());UnityEngine.RenderTexture.active=null;c.targetTexture=null;UnityEngine.Object.Destroy(c.gameObject);UnityEngine.Object.Destroy(rt);UnityEngine.Object.Destroy(t);return true;'
  ev(c)
+original=ev('return new[]{UnityEngine.PlayerPrefs.HasKey("LK.Crew.Duty")?1:0,UnityEngine.PlayerPrefs.GetInt("LK.Crew.Duty",1),UnityEngine.PlayerPrefs.HasKey(LighthouseKeepers.Net.CrewBriefing.Preference)?1:0,UnityEngine.PlayerPrefs.GetInt(LighthouseKeepers.Net.CrewBriefing.Preference,0)};')
 try:
  ev('UnityEditor.EditorUtility.audioMasterMute=true;UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/_LighthouseKeepers/Scenes/Development/LK_NetworkLobby.unity");return true;')
  call(r,'editor_play')
@@ -65,5 +66,8 @@ return new{w.State.Day,w.State.Failed,status=m.transform.Find("Status").GetCompo
  click('RetryWatchDay');wait(lambda:ev('var w=UnityEngine.Object.FindAnyObjectByType<LighthouseKeepers.WatchDemo.WatchDemoController>();return w.State.Day==1&&!w.State.Failed;'),'retry')
  log('result',{'passed':True,'scope':'Muted live offline lobby, Owen spawn, staged station/ship actions, physical bed proximity through test teleport, staged flood level and retry UI. Not an unstaged Owen run or headset test.'})
 finally:
- try:call(r,'editor_stop')
+ try:
+  ev('''if(%d==0)UnityEngine.PlayerPrefs.DeleteKey("LK.Crew.Duty");else UnityEngine.PlayerPrefs.SetInt("LK.Crew.Duty",%d);
+if(%d==0)UnityEngine.PlayerPrefs.DeleteKey(LighthouseKeepers.Net.CrewBriefing.Preference);else UnityEngine.PlayerPrefs.SetInt(LighthouseKeepers.Net.CrewBriefing.Preference,%d);UnityEngine.PlayerPrefs.Save();return true;'''%tuple(original))
+  call(r,'editor_stop')
  except Exception:pass

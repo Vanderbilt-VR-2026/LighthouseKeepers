@@ -4,7 +4,7 @@ The requested demo is endless Survival: cooperate on the generator and pipe, rel
 
 Unity sign-in was restored. The direct Survival lobby and a fresh-run flood result are implemented: a flood shows completed days, and retry starts a new Survival run at Day 1. Campaign still retries its current night. The watch clock shows elapsed Survival time instead of a misleading countdown. Network version **LK-S5-SURVIVAL1 / LK-Lab-Coop-v58**; update both players together.
 
-Muted Edit Mode: Survival 14/14, including both role orders for the fuel handoff. The final full suite passed 715/720 with the same five baseline failures. A real two-Editor Photon session verified Survival host/join, complementary starter/assist and wrench/valve assignments, staged flood loss on both peers and guest-requested restart on both. [Evidence](../Verification/S5/SurvivalDemo/README.md). This was not a full night or physical-controller test. The interactive Play Mode runner stalled, but muted batch runs passed the lobby checks 3/3 and Survival flood-result/warning checks 2/2. The old Campaign retry test failed as in the historical M3 comparison. The Quest is unavailable until tomorrow; no new APK has been built or installed.
+Muted Edit Mode: Survival 14/14, including both role orders for the fuel handoff. The final full suite passed 715/720 with the same five baseline failures. A real two-Editor Photon session verified Survival host/join, complementary starter/assist and wrench/valve assignments, staged flood loss on both peers and guest-requested restart on both. [Evidence](../Verification/S5/SurvivalDemo/README.md). This was not a full night or physical-controller test. The interactive Play Mode runner stalled, but muted batch runs passed the lobby checks 3/3 and Survival flood-result/warning checks 2/2. The old Campaign retry test failed as in the historical M3 comparison. The Quest is unavailable until tomorrow. Release APK `Builds/LighthouseKeepers-SurvivalDemo-20299930.apk` was built and verified from clean source `20299930`; it has not been installed or launched. SHA-256 `432db12aaea20407bf05feb76068216e86f746e2bc36b2491eea04d0cfea407e`.
 
 The initial fuel job now assigns the machinist the can and the other player the starter assist. Both Editors received the complementary instructions in a live Photon crew, including after a flood restart.
 
@@ -16,13 +16,16 @@ In a muted offline Survival rehearsal Owen navigated and operated the generator,
 
 Water warning now stays visible independently after the objective fades, including while a completed Survival watch still has high water. In a staged live scene the powered repaired pump lowered water from 0.180 m to 0.156 m in two seconds; the warning appeared above 50% and cleared after water fell. [Evidence](../Verification/S5/SurvivalDemo/README.md).
 
-Next: build a release Quest APK from a clean committed source and record its SHA-256; do not launch or install until the Quest returns. Run the lobby/result-menu Play Mode tests, investigate any failures, build the current ARM64 APK, and record it here. Keep Campaign shelved. Do not launch on the Quest.
+Next: when the Quest returns, install the verified release APK without launching it, then arrange a full two-human and solo Survival headset playtest. Check flood pacing, readability, physical grips, radio/voice, Owen and performance; retune only from those observations. Keep Campaign shelved. The historical stair-width audit remains unresolved. Do not launch the Quest game unless the user asks.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
 git status --short --branch
 python3 artifacts/s5/modes/check.py SurvivalModeTests M3RuntimeTests PressureValveTests TimedStarterTests RadioRelayTests CampaignOrderTests
 # In Unity / Pipeline, set UnityEditor.EditorUtility.audioMasterMute=true before Play or tests.
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+# If the Quest is connected and no playtest is running:
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb install -r Builds/LighthouseKeepers-SurvivalDemo-20299930.apk
 LK_TEST_OUT="$PWD/artifacts/s5/survival-demo/two-peer-next" python3 Docs/Verification/S5/SurvivalDemo/fixtures/two-peer.py
 ```
 
