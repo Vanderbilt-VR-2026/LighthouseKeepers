@@ -8,7 +8,9 @@ Muted Edit Mode: Survival 14/14, including both role orders for the fuel handoff
 
 The initial fuel job now assigns the machinist the can and the other player the starter assist. Both Editors received the complementary instructions in a live Photon crew, including after a flood restart.
 
-Next: run a staged offline Survival watch with Owen and a staged two-Editor handoff through the radio/ship/sleep, and check flood drain, warning and reset in the live scene. Run the lobby/result-menu Play Mode tests, investigate any failures, build the current ARM64 APK, and record it here. Keep Campaign shelved. Do not launch on the Quest.
+A staged offline Editor run spawned Owen, completed the station/ship rules with scripted actions, slept at the bunk into Day 2, and verified the visible flood result and retry. Owen was disabled after spawn; autonomous work still needs a full check. Inspected lobby, crew choice and flood-result captures. The result page hides development rescue and partner-order controls.
+
+Next: run a staged two-Editor handoff through the radio/ship/sleep, and check flood drain and warning in the live scene. Run the lobby/result-menu Play Mode tests, investigate any failures, build the current ARM64 APK, and record it here. Keep Campaign shelved. Do not launch on the Quest.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3

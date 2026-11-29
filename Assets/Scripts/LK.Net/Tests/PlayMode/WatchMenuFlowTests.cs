@@ -144,6 +144,8 @@ namespace LighthouseKeepers.Net.Tests
             Assert.IsTrue(Value<bool>(menu,"IsOpen"));
             StringAssert.Contains("survived 2 days",GameObject.Find("Watch action menu").transform.Find("Status").GetComponent<Text>().text);
             Assert.AreEqual("START A NEW RUN",Button("RetryWatchDay").GetComponentInChildren<Text>().text);
+            Assert.IsFalse(GameObject.Find("Watch action menu").transform.Find("DevRescueDrill").gameObject.activeSelf);
+            Assert.IsFalse(GameObject.Find("Watch action menu").transform.Find("CompanionOrders").gameObject.activeSelf);
             Button("RetryWatchDay").onClick.Invoke();
             Assert.AreEqual(1,Value<int>(State,"Day"));Assert.IsFalse(Value<bool>(State,"Failed"));
             Assert.IsTrue(Value<bool>(State,"SurvivalPractice"));Assert.IsFalse(Value<bool>(menu,"IsOpen"));

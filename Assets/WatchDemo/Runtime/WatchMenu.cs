@@ -23,7 +23,7 @@ namespace LighthouseKeepers.WatchDemo
         Text status;
         Text retryLabel;
         Button retry, replay, leave, close, nightmareSkip;
-        Button mute,turnMode,nightmareDev;
+        Button mute,turnMode,nightmareDev,rescueDev;
         LighthouseKeepers.Lobby.ICrewVoice voice;
         bool previousMenu, exiting;
         int previousTerminal;
@@ -96,8 +96,8 @@ namespace LighthouseKeepers.WatchDemo
             nightmareSkip=Action("SkipNightmare","Skip nightmare replay (host)",385,()=>{watch.GetComponent<NightmareScene>()?.Skip();Close();});nightmareSkip.GetComponent<RectTransform>().sizeDelta=new Vector2(550,40);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             nightmareDev=Action("DevNightmare","DEV: Day 2 nightmare (host)",335,()=>{watch.GetComponent<NightmareScene>()?.Begin(true);Close();});nightmareDev.GetComponent<RectTransform>().sizeDelta=new Vector2(550,40);
-            var drill=Action("DevRescueDrill",KeeperStrings.Get("rescue.drill"),285,()=>{watch.RequestRescueDrill();Close();});
-            drill.GetComponent<RectTransform>().sizeDelta=new Vector2(550,40);
+            rescueDev=Action("DevRescueDrill",KeeperStrings.Get("rescue.drill"),285,()=>{watch.RequestRescueDrill();Close();});
+            rescueDev.GetComponent<RectTransform>().sizeDelta=new Vector2(550,40);
             ((RectTransform)panel.transform).sizeDelta=new Vector2(600,640);
 #endif
             var briefing=Action("ReadDutyBriefing",KeeperStrings.Get("briefing.reopen"),-414,()=>{Close();watch.GetComponent<InWorldBriefing>()?.Open();});
@@ -152,7 +152,7 @@ namespace LighthouseKeepers.WatchDemo
             bool keyboard = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
             if ((pressed && !previousMenu) || keyboard) { if (IsOpen) Close(); else Open(); }
             previousMenu = pressed;
-            if(IsOpen&&companionOrders&&(!companionPage||!companionPage.gameObject.activeSelf)&&(!soundPage||!soundPage.gameObject.activeSelf))companionOrders.gameObject.SetActive(watch.GetComponent<CrewCompanion>()?.Active==true);
+            if(IsOpen&&companionOrders&&(!companionPage||!companionPage.gameObject.activeSelf)&&(!soundPage||!soundPage.gameObject.activeSelf))companionOrders.gameObject.SetActive(!watch.State.Failed&&watch.GetComponent<CrewCompanion>()?.Active==true);
             if(IsOpen&&mute&&voice!=null)mute.GetComponentInChildren<Text>().text=voice.StatusText;
         }
 
@@ -184,6 +184,7 @@ namespace LighthouseKeepers.WatchDemo
             var state = watch.State;
             if(nightmareSkip)nightmareSkip.gameObject.SetActive(!state.ReadOnly&&state.Scare.CanSkip);
             if(nightmareDev)nightmareDev.gameObject.SetActive(!state.ReadOnly&&!state.Survival&&!state.Failed&&!state.Recovery.LessonActive&&!state.Recovery.AnyDown&&state.Day==2&&LighthouseKeepers.Core.Progression.HorrorTuning.Current.nightmareEnabled&&state.Scare.Beat==LighthouseKeepers.Core.Progression.ScareBeat.Idle);
+            if(rescueDev)rescueDev.gameObject.SetActive(!state.Failed);
             status.text = state.Failed ? state.FailureMessage + KeeperStrings.Get("menu.retry_hint") :
                 state.Complete && !state.HasNextDay ? KeeperStrings.Get("menu.complete") :
                 string.Format(KeeperStrings.Get("menu.day_status"),state.Day);
