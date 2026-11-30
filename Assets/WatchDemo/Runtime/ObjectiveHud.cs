@@ -12,6 +12,7 @@ namespace LighthouseKeepers.WatchDemo
   TMP_Text task,label,floor,subtitle,partner,speakerTag,recallTip;float tipUntil;RawImage subtitleBacking;Image dangerBacking;ObjectiveLineIcon icon;AudioSource cueSound;string caption="";float captionAt;int lastFloor=-99,lastTarget=-99,lastLocationStep=-99,typed=-1;Material material,fontMaterial;Texture2D backing,subtitleTexture;float built;bool wakePending,nagging;string note="";float noteUntil;
   ObjectiveInputIcon inputIcon;TMP_Text inputLabel;DirectorPresentation guidance;
   readonly ObjectiveRecallState recall=new();
+  readonly ObjectiveTypewriter typewriter=new();AudioSource typeSound;AudioClip typeClick;float nextTypeClick;bool typingWasBlocked;
   int recallHints;float nextRecallHint;int index=int.MinValue,day,cue;float changed,until,completeUntil;bool buttons,glance;string full="",pending;int nextIndex;
 
   public static string WatchGateCaption=>string.Format(PlayerStrings.Get("integrated.watchGate"),Mathf.CeilToInt(MasterPassTuning.Current?MasterPassTuning.Current.watchStartGraceSeconds:45));
@@ -49,6 +50,7 @@ namespace LighthouseKeepers.WatchDemo
    label=Text(LighthouseKeepers.Core.PlayerStrings.Get("legacy.ObjectiveHud.1"),new Vector2(-5,53),new Vector2(510,25),20,new Color(.9f,.78f,.55f,.95f));label.text=KeeperStrings.Get("hud.recallHeader");
    icon=Rect(root,"Objective line icon",new Vector2(-240,10),new Vector2(40,42)).gameObject.AddComponent<ObjectiveLineIcon>();icon.color=new Color(.76f,.62f,.36f);icon.material=material;icon.raycastTarget=false;
    cueSound=new GameObject("Soft objective completion").AddComponent<AudioSource>();cueSound.transform.SetParent(transform,false);cueSound.playOnAwake=false;cueSound.volume=.08f;cueSound.clip=Resources.Load<AudioClip>("Hands/clunk");
+   typeSound=new GameObject("Objective typewriter").AddComponent<AudioSource>();typeSound.transform.SetParent(transform,false);typeSound.playOnAwake=false;typeSound.spatialBlend=0;typeSound.volume=.16f;typeClick=MakeTypeClick();KeeperAudioMix.Route(typeSound,"SFX_World");
    task=Text("Objective task",new Vector2(-15,10),new Vector2(450,50),28,new Color(.93f,.91f,.83f));task.transform.localScale=new Vector3(.90f,1,1);task.overflowMode=TextOverflowModes.Ellipsis;task.maxVisibleLines=2;
    inputIcon=Rect(root,"Nearby controller button",new Vector2(274,8),new Vector2(34,42)).gameObject.AddComponent<ObjectiveInputIcon>();inputIcon.material=material;inputIcon.raycastTarget=false;
    inputLabel=Text("Exact input button",new Vector2(274,-23),new Vector2(68,18),14,new Color(.94f,.79f,.47f));inputLabel.alignment=TextAlignmentOptions.Center;
@@ -83,6 +85,7 @@ namespace LighthouseKeepers.WatchDemo
   {
    int current=watch.State.Director!=null?(int)watch.CurrentInstruction:watch.State.ObjectiveIndex;
    Reveal();changed=Time.unscaledTime-1;completeUntil=0;index=current;full=Title(current);typed=full.Length;task.text=full;line.localScale=Vector3.one;
+   if(watch.State.Survival){typewriter.Begin(full);typewriter.RevealImmediately();task.maxVisibleCharacters=int.MaxValue;}
    objectiveGroup.alpha=1;group.alpha=watch.ObjectivePresentationBlocked?0:1;
    if(radio&&!string.IsNullOrEmpty(radio.LastCaption)){ConfigureSubtitle(true);subtitle.text=radio.LastCaption;subtitle.pageToDisplay=1;subtitle.maxVisibleCharacters=int.MaxValue;subtitle.ForceMeshUpdate();speakerTag.text=radio.LastSpeaker;subtitle.alpha=speakerTag.alpha=1;subtitleBacking.gameObject.SetActive(true);}
   }
@@ -90,7 +93,13 @@ namespace LighthouseKeepers.WatchDemo
   public static bool RecallTeachingDue(int night,int previous,int current)=>night>=1&&previous!=current&&PlayerPrefs.GetInt("LK.Objective.BUsed.v2",0)==0;
   public static bool IdleRecallReminderDue(float now,float next,float changed,bool blocked)=>!blocked&&float.IsFinite(now)&&float.IsFinite(next)&&float.IsFinite(changed)&&now>=next&&now-changed>=30;
   public static void AcknowledgeRecallButton(){if(PlayerPrefs.GetInt("LK.Objective.BUsed.v2",0)!=0)return;PlayerPrefs.SetInt("LK.Objective.BUsed.v2",1);PlayerPrefs.Save();}
-  void Set(int value,string text){if(recallHints==0&&RecallTeachingDue(watch.State.Day,index,value)){recallHints++;tipUntil=Time.unscaledTime+5;}nextRecallHint=Time.unscaledTime+60;index=value;full=text;changed=Time.unscaledTime;typed=-1;completeUntil=0;Reveal();}
+  void Set(int value,string text){if(recallHints==0&&RecallTeachingDue(watch.State.Day,index,value)){recallHints++;tipUntil=Time.unscaledTime+5;}nextRecallHint=Time.unscaledTime+60;index=value;full=text;changed=Time.unscaledTime;typed=-1;completeUntil=0;if(watch.State.Survival){typewriter.Begin(full);task.text=full;task.maxVisibleCharacters=typewriter.Visible;}else task.maxVisibleCharacters=int.MaxValue;Reveal();}
+  static AudioClip MakeTypeClick()
+  {
+   const int rate=24000,count=1440;var samples=new float[count];var random=new System.Random(481);
+   for(int i=0;i<count;i++){float t=(float)i/rate;float key=Mathf.Exp(-t*85);float release=t>.024f?Mathf.Exp(-(t-.024f)*120):0;float metal=Mathf.Sin(2*Mathf.PI*1850*t)*Mathf.Exp(-t*105);samples[i]=((float)(random.NextDouble()*2-1)*(.5f*key+.14f*release)+.22f*metal)*.7f;}
+   var clip=AudioClip.Create("Soft mechanical typewriter key",count,1,rate,false);clip.SetData(samples,0);return clip;
+  }
   string ActionTitle(int value)=>value==(int)KeeperStep.RadioCode&&watch.State.ScriptedPartner&&GetComponent<CrewCompanion>() is CrewCompanion helper&&!helper.CodeDelivered?KeeperStrings.Get("radio.askOwen"):watch.State.Director!=null?watch.State.Director.Instruction((KeeperStep)value):value== -2?KeeperStrings.Get("hud.complete"):value<0?KeeperStrings.Get("hud.rest"):watch.State.Definition.tasks[value].taskText;
   string Title(int value){if(watch.State.Scare.Active&&GetComponent<NightmareScene>() is NightmareScene scene)return scene.Instruction;var step=(KeeperStep)value;if(ObjectiveDirector.Job(step)==WatchState.RadioStation&&step!=KeeperStep.ReadCode&&ObjectiveHud.FloorAt(head.position.y)!=4)return KeeperStrings.Get("radio.goF4");return ActionTitle(value);}
   void Update()
@@ -118,7 +127,16 @@ namespace LighthouseKeepers.WatchDemo
    if(IdleRecallReminderDue(Time.unscaledTime,nextRecallHint,changed,watch.Sleeping||s.Failed||watch.ObjectivePresentationBlocked)){tipUntil=Time.unscaledTime+5;nextRecallHint=Time.unscaledTime+90;RevealFor(5);}
    recallTip.text=Time.unscaledTime<tipUntil?KeeperStrings.Get("hud.recallTeach"):"";partner.gameObject.SetActive(Time.unscaledTime>=tipUntil);
    bool done=completeUntil>0;strike.gameObject.SetActive(done);tick.gameObject.SetActive(done);
-   if(done){task.text=full;task.color=new Color(.9f,.75f,.4f);}else{int n=Mathf.Min(full.Length,Mathf.CeilToInt(full.Length*Mathf.Clamp01((Time.unscaledTime-changed)/.4f)));if(typed!=n){typed=n;task.text=full.Substring(0,n);}task.color=new Color(.93f,.91f,.83f);}
+   if(done){task.text=full;task.maxVisibleCharacters=int.MaxValue;task.color=new Color(.9f,.75f,.4f);}
+   else if(s.Survival){
+    bool blocked=watch.ObjectivePresentationBlocked;
+    if(typingWasBlocked&&!blocked&&typewriter.Revealing)Reveal(ObjectiveHudSettings.Duration,true);
+    typingWasBlocked=blocked;int before=typewriter.Visible;
+    int n=typewriter.Advance(Time.unscaledDeltaTime,!blocked&&Time.unscaledTime<until);
+    if(typed!=n){typed=n;task.text=full;task.maxVisibleCharacters=n;}
+    if(n>before&&Time.unscaledTime>=nextTypeClick&&typeSound&&typeClick){typeSound.pitch=.96f+(n%5)*.02f;typeSound.PlayOneShot(typeClick);nextTypeClick=Time.unscaledTime+.065f;}
+    task.color=new Color(.93f,.91f,.83f);
+   }else{task.maxVisibleCharacters=int.MaxValue;int n=Mathf.Min(full.Length,Mathf.CeilToInt(full.Length*Mathf.Clamp01((Time.unscaledTime-changed)/.4f)));if(typed!=n){typed=n;task.text=full.Substring(0,n);}task.color=new Color(.93f,.91f,.83f);}
    line.localScale=new Vector3(Mathf.Clamp01((Time.unscaledTime-changed)/.4f),1,1);
    string station=s.Director!=null?ObjectiveDirector.Job((KeeperStep)index):index>=0&&index<s.Definition.tasks.Length?s.Definition.tasks[index].stationId:"BED";
    int target=s.Director!=null?watch.InstructionFloor((KeeperStep)index):station==WatchState.PipeStation?1:station==WatchState.GeneratorStation?2:station=="BED"?3:4;
@@ -172,6 +190,6 @@ namespace LighthouseKeepers.WatchDemo
    bool looking=wrist&&Vector3.Distance(head.position,wrist.position)<1.1f&&Vector3.Dot(head.forward,(wrist.position-head.position).normalized)>.94f;if(looking&&!glance)Reveal();glance=looking;
    // Presentation follows lazily; gameplay and tracked transforms remain untouched.
   }
-  void OnDestroy(){if(material)Destroy(material);if(fontMaterial)Destroy(fontMaterial);if(backing)Destroy(backing);if(subtitleTexture)Destroy(subtitleTexture);}
+  void OnDestroy(){if(material)Destroy(material);if(fontMaterial)Destroy(fontMaterial);if(backing)Destroy(backing);if(subtitleTexture)Destroy(subtitleTexture);if(typeClick)Destroy(typeClick);}
  }
 }

@@ -16,6 +16,20 @@ namespace LighthouseKeepers.Net.Tests {
    input.Invoke(o,new object[]{false,19f});Assert.True((bool)visible.Invoke(o,new object[]{23.9f}));Assert.False((bool)visible.Invoke(o,new object[]{24.1f}));
    Assert.AreEqual(1,input.Invoke(o,new object[]{true,25f}));
   }
+  [Test] public void NewObjectivesTypeOncePerPlayerAndWaitUntilVisible() {
+   var t=T("ObjectiveTypewriter");var a=Activator.CreateInstance(t);var b=Activator.CreateInstance(t);
+   var begin=t.GetMethod("Begin");var advance=t.GetMethod("Advance");var visible=t.GetProperty("Visible");
+   begin.Invoke(a,new object[]{"Turn the wheel toward the ship"});
+   Assert.AreEqual(0,visible.GetValue(a));
+   advance.Invoke(a,new object[]{5f,false});Assert.AreEqual(0,visible.GetValue(a),"A briefing or menu must not consume the reveal.");
+   advance.Invoke(a,new object[]{.2f,true});Assert.That((int)visible.GetValue(a),Is.GreaterThan(0).And.LessThan(30));
+   advance.Invoke(a,new object[]{5f,true});Assert.AreEqual(30,visible.GetValue(a));
+   begin.Invoke(a,new object[]{"Turn the wheel toward the ship"});Assert.AreEqual(30,visible.GetValue(a),"A repeat is immediately readable.");
+   begin.Invoke(b,new object[]{"Turn the wheel toward the ship"});Assert.AreEqual(0,visible.GetValue(b),"One keeper's history does not affect another.");
+   begin.Invoke(a,new object[]{"Grip the valve"});Assert.AreEqual(0,visible.GetValue(a));
+   t.GetMethod("RevealImmediately").Invoke(a,null);Assert.AreEqual(14,visible.GetValue(a),"B recall must never wait for typing.");
+   begin.Invoke(a,new object[]{"Grip the valve"});Assert.AreEqual(14,visible.GetValue(a));
+  }
   [Test] public void HistoryKeepsThreeMostRecentHostLines() {
    var t=T("HarborRecallHistory");var o=Activator.CreateInstance(t);foreach(int cue in new[]{1,7,3,5})t.GetMethod("Remember").Invoke(o,new object[]{cue});
    CollectionAssert.AreEqual(new[]{5,3,7},(System.Collections.IEnumerable)t.GetProperty("Cues").GetValue(o));Assert.AreEqual(5,t.GetProperty("Latest").GetValue(o));

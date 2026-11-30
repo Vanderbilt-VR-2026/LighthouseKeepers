@@ -1,4 +1,21 @@
-# Active checkpoint — Survival demo focus (#141)
+# Active checkpoint — Survival instructions and narration (#141)
+
+Survival objectives now type in with a soft synthesized mechanical key sound only the first time each local player sees that instruction. B recall reveals the full objective immediately; the reveal waits while the briefing or menu hides it. Muted EditMode `ObjectiveRecallTests`: 7/7 passed. This is local presentation; it does not change network state. The Quest was not connected, and no new APK has been built for this change yet.
+
+Next: restore only real recorded Harbor Master lines that accurately describe Survival, without changing Campaign's caption-only setting or using synthesized story voices. Keep role-specific instructions, radio codes and urgent information clear. Then run the focused audio/Survival and co-op checks, build from the clean committed source, install if an authorized Quest is connected, and do not launch it.
+
+```sh
+cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
+git status --short --branch
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+# Mute the Editor with UnityEditor.EditorUtility.audioMasterMute=true before Play or tests.
+```
+
+DEVICE CHECKS PENDING: audible typewriter level and objective readability, immediate B recall, Survival Harbor Master timing and clarity over music, two-player voice and full run, and sustained GPU/CPU and comfort.
+
+---
+
+# Previous checkpoint — Survival demo focus (#141)
 
 The requested demo is endless Survival: cooperate on the generator and pipe, relay the radio code, guide the ship, rest and repeat as flooding gets harder. Day 1 is protected practice. Campaign is retained as work in progress but moved to Settings; Play goes directly to Survival and host/join. The older Storm Watch entry is a separate three-watch prototype, not evidence of a Survival run.
 
