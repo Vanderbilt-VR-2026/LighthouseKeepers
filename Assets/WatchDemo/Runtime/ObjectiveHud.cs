@@ -12,7 +12,7 @@ namespace LighthouseKeepers.WatchDemo
   TMP_Text task,label,floor,subtitle,partner,speakerTag,recallTip;float tipUntil;RawImage subtitleBacking;Image dangerBacking;ObjectiveLineIcon icon;AudioSource cueSound;string caption="";float captionAt;int lastFloor=-99,lastTarget=-99,lastLocationStep=-99,typed=-1;Material material,fontMaterial;Texture2D backing,subtitleTexture;float built;bool wakePending,nagging;string note="";float noteUntil;
   ObjectiveInputIcon inputIcon;TMP_Text inputLabel;DirectorPresentation guidance;
   readonly ObjectiveRecallState recall=new();
-  readonly ObjectiveTypewriter typewriter=new();AudioSource typeSound;AudioClip typeClick;float nextTypeClick;bool typingWasBlocked;
+  readonly ObjectiveTypewriter typewriter=new(),hintTypewriter=new();string typedHint;AudioSource typeSound;AudioClip typeClick;float nextTypeClick;bool typingWasBlocked;
   int recallHints;float nextRecallHint;int index=int.MinValue,day,cue;float changed,until,completeUntil;bool buttons,glance;string full="",pending;int nextIndex;
 
   public static string WatchGateCaption=>string.Format(PlayerStrings.Get("integrated.watchGate"),Mathf.CeilToInt(MasterPassTuning.Current?MasterPassTuning.Current.watchStartGraceSeconds:45));
@@ -100,6 +100,8 @@ namespace LighthouseKeepers.WatchDemo
    for(int i=0;i<count;i++){float t=(float)i/rate;float key=Mathf.Exp(-t*85);float release=t>.024f?Mathf.Exp(-(t-.024f)*120):0;float metal=Mathf.Sin(2*Mathf.PI*1850*t)*Mathf.Exp(-t*105);samples[i]=((float)(random.NextDouble()*2-1)*(.5f*key+.14f*release)+.22f*metal)*.7f;}
    var clip=AudioClip.Create("Soft mechanical typewriter key",count,1,rate,false);clip.SetData(samples,0);return clip;
   }
+  void TypeClick(int before,int after)
+  {if(after>before&&Time.unscaledTime>=nextTypeClick&&typeSound&&typeClick){typeSound.pitch=.96f+(after%5)*.02f;typeSound.PlayOneShot(typeClick);nextTypeClick=Time.unscaledTime+.065f;}}
   string ActionTitle(int value)=>value==(int)KeeperStep.RadioCode&&watch.State.ScriptedPartner&&GetComponent<CrewCompanion>() is CrewCompanion helper&&!helper.CodeDelivered?KeeperStrings.Get("radio.askOwen"):watch.State.Director!=null?watch.State.Director.Instruction((KeeperStep)value):value== -2?KeeperStrings.Get("hud.complete"):value<0?KeeperStrings.Get("hud.rest"):watch.State.Definition.tasks[value].taskText;
   string Title(int value){if(watch.State.Scare.Active&&GetComponent<NightmareScene>() is NightmareScene scene)return scene.Instruction;var step=(KeeperStep)value;if(ObjectiveDirector.Job(step)==WatchState.RadioStation&&step!=KeeperStep.ReadCode&&ObjectiveHud.FloorAt(head.position.y)!=4)return KeeperStrings.Get("radio.goF4");return ActionTitle(value);}
   void Update()
@@ -134,7 +136,7 @@ namespace LighthouseKeepers.WatchDemo
     typingWasBlocked=blocked;int before=typewriter.Visible;
     int n=typewriter.Advance(Time.unscaledDeltaTime,!blocked&&Time.unscaledTime<until);
     if(typed!=n){typed=n;task.text=full;task.maxVisibleCharacters=n;}
-    if(n>before&&Time.unscaledTime>=nextTypeClick&&typeSound&&typeClick){typeSound.pitch=.96f+(n%5)*.02f;typeSound.PlayOneShot(typeClick);nextTypeClick=Time.unscaledTime+.065f;}
+    TypeClick(before,n);
     task.color=new Color(.93f,.91f,.83f);
    }else{task.maxVisibleCharacters=int.MaxValue;int n=Mathf.Min(full.Length,Mathf.CeilToInt(full.Length*Mathf.Clamp01((Time.unscaledTime-changed)/.4f)));if(typed!=n){typed=n;task.text=full.Substring(0,n);}task.color=new Color(.93f,.91f,.83f);}
    line.localScale=new Vector3(Mathf.Clamp01((Time.unscaledTime-changed)/.4f),1,1);
@@ -169,6 +171,11 @@ namespace LighthouseKeepers.WatchDemo
    if(codeCard){subtitle.enableAutoSizing=true;subtitle.fontSizeMin=22;subtitle.fontSizeMax=size;subtitle.overflowMode=TextOverflowModes.Overflow;subtitle.maxVisibleLines=2;}
    if(subtitle.text!=display||(!remembered&&subtitle.fontSize!=size)){subtitle.text=display;subtitle.fontSize=size;subtitle.rectTransform.sizeDelta=new Vector2(800,size*2.6f);subtitle.maxVisibleCharacters=int.MaxValue;subtitle.ForceMeshUpdate();}
    int visible=nightmareLine||sceneLine||helperLine||authLine?display.Length:remembered?display.Length:showVoice?radio.SubtitleCharacters:display.Length;
+   // Short unvoiced hints also type once. Partner codes, spoken subtitles and
+   // danger/recall text remain immediately readable and retain their timing.
+   bool typeHint=s.Survival&&!remembered&&!showVoice&&!codeCard&&!s.BriefingHeld&&display.Length>0&&(helperLine||!nightmareLine&&!sceneLine&&!authLine&&Time.unscaledTime<noteUntil);
+   if(typeHint){if(typedHint!=display){typedHint=display;hintTypewriter.Begin(display);}int before=hintTypewriter.Visible;visible=hintTypewriter.Advance(Time.unscaledDeltaTime,!watch.ObjectivePresentationBlocked);TypeClick(before,visible);}
+   else typedHint=null;
    int page=1;
    // Paginate long recordings into two readable lines rather than shrinking or clipping text.
    var info=subtitle.textInfo;

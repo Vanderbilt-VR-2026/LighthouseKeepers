@@ -16,10 +16,10 @@ namespace LighthouseKeepers.WatchDemo
         string sceneCaption,sceneSpeaker;
         public string LastSpeaker=>!string.IsNullOrEmpty(sceneCaption)?sceneSpeaker:KeeperStrings.Get("subtitle.speaker");
         public void RecordSilentLine(string text,string speaker){sceneCaption=text;sceneSpeaker=speaker;}
-        public string LastCaption=>!string.IsNullOrEmpty(sceneCaption)?sceneCaption:catalog&&recallHistory.Latest>0?catalog.Caption(recallHistory.Latest):"";
+        public string LastCaption=>!string.IsNullOrEmpty(sceneCaption)?sceneCaption:catalog&&recallHistory.Latest>0?catalog.CaptionFor(recallHistory.Latest,CaptionsOnly):"";
         public int SubtitleCue=>localReplayCue>0?localReplayCue:Cue;
-        public bool CaptionsOnly=>catalog&&catalog.captionsOnly;
-        float PresentationSeconds(int id)=>catalog?catalog.PresentationSeconds(id):0;
+        public bool CaptionsOnly=>catalog&&(!watch||watch.State==null||!watch.State.Survival)&&catalog.captionsOnly;
+        float PresentationSeconds(int id)=>catalog?catalog.PresentationSecondsFor(id,CaptionsOnly):0;
         public float SpeechAge=>(localReplayCue>0?localReplayAge:Age)-(!CaptionsOnly&&intercom ? .3f : 0);
         public int SubtitlePage(int pages)=>Mathf.Clamp(1+Mathf.FloorToInt(Mathf.Max(0,SpeechAge)/Mathf.Max(.1f,PresentationSeconds(SubtitleCue))*pages),1,Mathf.Max(1,pages));
         public bool ReplayLastLocally()
@@ -34,7 +34,7 @@ namespace LighthouseKeepers.WatchDemo
             return true;
         }
         public float SubtitleAlpha=>catalog&&catalog.HasLine(SubtitleCue)&&SpeechAge>=0?Mathf.Clamp01((PresentationSeconds(SubtitleCue)+1.85f-SpeechAge)/.35f):0;
-        public string Subtitle=>SubtitleAlpha>0?catalog.Caption(SubtitleCue):"";
+        public string Subtitle=>SubtitleAlpha>0?catalog.CaptionFor(SubtitleCue,CaptionsOnly):"";
         public int SubtitleCharacters=>CaptionsOnly?Subtitle.Length:HarborVoiceTiming.Get(SubtitleCue)?.VisibleCharacters(SpeechAge)??Mathf.CeilToInt(Subtitle.Length*Mathf.Clamp01(SpeechAge/Mathf.Max(.1f,catalog&&catalog.Line(SubtitleCue)?catalog.Line(SubtitleCue).length:1)));
         public bool DangerSubtitle=>HarborCueRules.Danger(SubtitleCue);
         public Component ReplayButton(int i)=>intercom?intercom.Button(i):null;
@@ -91,7 +91,6 @@ namespace LighthouseKeepers.WatchDemo
         void Update()
         {
             var s=watch.State;
-            if(s.Survival){SilencePlayback();return;}
             if(localReplayCue>0){localReplayAge+=Time.deltaTime;if(localReplayAge>PresentationSeconds(localReplayCue)+2.2f){localReplayCue=0;StopStatic();}}
             var yaw=Quaternion.Euler(0,head.eulerAngles.y,0);belt.transform.parent.SetPositionAndRotation(head.position+Vector3.down*.75f+yaw*new Vector3(.18f,0,.02f),yaw);
             // The quieter receiver carries the same voice upstairs without doubling it beside the wall set.
@@ -100,6 +99,7 @@ namespace LighthouseKeepers.WatchDemo
             if(s.BriefingHeld||s.Scare.Paused||s.Recovery.LessonActive||s.Authenticity.Visible){SilencePlayback();return;}
             if(s.RemoteReplica)return;
             Age+=Time.deltaTime;
+            if(s.Survival){UpdateSurvival();return;}
             if(day!=s.Day)
             {
                 day=s.Day;dangerMask=0;priorTasks=s.CompletedTasks;nextStatus=Time.time+120;pending.Clear();queuedAt.Clear();spoken.Clear();firstBolt=complete=failed=upperJobsCued=false;idle=0;quietSince=Time.time;progress=Progress();lastJob=CurrentJob();
@@ -228,7 +228,8 @@ namespace LighthouseKeepers.WatchDemo
             if(s.CompletedTasks>priorTasks&&!(s.Master&&s.Master.onboarding)&&!(s.Radio.Completed&&lastJob==11)){Enqueue(s.Power==PowerState.On&&lastJob==8?21:lastJob==10?22:20);}priorTasks=s.CompletedTasks;
         }
         void Enqueue(int id){if(id>=76){QueueSituational(id);return;}if(id!=6&&!spoken.Contains(id)&&pending.Count<16&&!pending.Contains(id))AddPending(id);}
-        void AddPending(int id){if(watch.State.Survival||!HarborEditorialPolicy.Allows(id))return;pending.Add(id);queuedAt[id]=Time.time;}
+        bool CuePermitted(int id)=>watch.State.Survival?SurvivalRecordedCue(id):HarborEditorialPolicy.Allows(id);
+        void AddPending(int id){if(!CuePermitted(id))return;pending.Add(id);queuedAt[id]=Time.time;}
         void PruneInstructions(){float lifetime=watch.State.Master?watch.State.Master.instructionLifetimeSeconds:20;for(int i=pending.Count-1;i>=0;i--){int id=pending[i];if(!Relevant(id)||(HarborCueRules.InstructionExpires(id)&&!(id==4&&FuelExplanationPending)&&queuedAt.TryGetValue(id,out float at)&&Time.time-at>lifetime)){pending.RemoveAt(i);queuedAt.Remove(id);}}}
         bool CanPlayQueued(int id)
         {
@@ -248,20 +249,23 @@ namespace LighthouseKeepers.WatchDemo
         public void Capture(WatchSnapshot s){s.radioCue=Cue;s.radioSerial=Serial;s.radioAge=Age;}
         public void Apply(WatchSnapshot s)
         {
+            // A new watch clears the host cue without rewinding its serial. Clear
+            // the guest too, or the previous subtitle reappears at age zero.
+            if(s.radioCue==0&&s.radioSerial>=Serial){Serial=s.radioSerial;Age=s.radioAge;if(Cue!=0){Cue=0;localReplayCue=0;SilencePlayback();}return;}
             if(s.radioSerial>Serial)Play(s.radioCue,s.radioSerial,s.radioAge);
             else Age=s.radioAge;
             var clip=catalog?catalog.Line(Cue):null;if(!clip||Age>clip.length+Extra+.2f)StopStatic();
         }
         void Play(int id,int serial,float age)
         {
-            if(watch.State.Survival||!HarborEditorialPolicy.Allows(id))return;
+            if(!CuePermitted(id))return;
             sceneCaption=sceneSpeaker=null;
             int requested=id;
-            if(!watch.State.RemoteReplica)id=StoryVoiceBridge.Resolve(id,watch.State,catalog);
+            if(!watch.State.RemoteReplica&&!watch.State.Survival)id=StoryVoiceBridge.Resolve(id,watch.State,catalog);
             localReplayCue=0;recallHistory.Remember(id);
             if(!watch.State.RemoteReplica){
                 cueRules.Played(requested,Time.time);NoteStoryPlayback(id);
-                if(SilenceSeconds>=(watch.State.Master?watch.State.Master.narrationQuietSeconds:20f))ordinaryBurstCount=0;
+                if(SilenceSeconds>=(watch.State.Survival?8f:watch.State.Master?watch.State.Master.narrationQuietSeconds:20f))ordinaryBurstCount=0;
                 if(!HarborCueRules.Danger(id))ordinaryBurstCount++;
             }
             Debug.Log($"[HarborVoice] {(watch.State.RemoteReplica?"guest":"host")} night={watch.State.Day} time={Time.time:F2} cue={id} serial={serial} age={age:F2} previous={Cue} remaining={Mathf.Max(0,PresentationSeconds(Cue)+Extra-Age):F2}");
