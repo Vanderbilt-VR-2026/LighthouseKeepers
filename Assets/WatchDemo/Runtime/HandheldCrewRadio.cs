@@ -44,7 +44,9 @@ namespace LighthouseKeepers.WatchDemo
             p.Part("Push to talk button",transform,new Vector3(.03f,0,0),new Vector3(.012f,.04f,.025f),p.Brass);
             lamp=p.Part("Transmit indicator",transform,new Vector3(.014f,.07f,.018f),new Vector3(.012f,.012f,.008f),p.Brass).GetComponent<Renderer>();
             status=p.Text("Radio face stencil",PlayerStrings.Get("connected.radioUse"),transform,new Vector3(0,-.055f,.019f),.00065f);
-            var col=gameObject.AddComponent<BoxCollider>();col.size=new Vector3(.058f,.19f,.038f);
+            // The Quest near-hand caster ignores trigger colliders. Enlarge the
+            // solid pickup volume modestly so it can actually find the small case.
+            var col=gameObject.AddComponent<BoxCollider>();col.size=new Vector3(.11f,.22f,.09f);col.center=new Vector3(0,.01f,0);
             body=gameObject.AddComponent<Rigidbody>();body.mass=.25f;body.isKinematic=true;body.useGravity=true;
             grab=gameObject.AddComponent<XRGrabInteractable>();grab.colliders.Add(col);grab.movementType=XRBaseInteractable.MovementType.Instantaneous;grab.smoothPosition=false;grab.smoothRotation=false;grab.attachEaseInTime=.08f;grab.throwOnDetach=false;
             var attach=M2StationParts.Root("Radio palm contact",transform,new Vector3(0,-.035f,0));
@@ -59,7 +61,7 @@ namespace LighthouseKeepers.WatchDemo
             // Exclude the walking capsule, never the hand triggers: ignoring those also
             // removes XRDirectInteractor hover, although manual-selection tests still pass.
             foreach(var c in FindObjectsByType<CharacterController>(FindObjectsSortMode.None))Physics.IgnoreCollision(col,c,true);
-            grab.selectEntered.AddListener(e=>{carried=false;if(!taughtCarry){taughtCarry=true;string hint=KeeperStrings.Get("radio.belt");FindAnyObjectByType<HarborRadio>()?.RecordSilentLine(hint,"");watch.GetComponent<ObjectiveHud>()?.ShowEquipmentHint(hint,8);}});grab.activated.AddListener(Activate);grab.deactivated.AddListener(Deactivate);grab.selectExited.AddListener(Release);
+            grab.selectEntered.AddListener(e=>{carried=false;if(!taughtCarry){taughtCarry=true;string hint=KeeperStrings.Get("radio.belt");FindAnyObjectByType<HarborRadio>()?.RecordSilentLine(hint,"");watch.GetComponent<ObjectiveHud>()?.ShowEquipmentHint(hint,5);}});grab.activated.AddListener(Activate);grab.deactivated.AddListener(Deactivate);grab.selectExited.AddListener(Release);
             head=Camera.main?Camera.main.transform:null;
             // PhysicalGrip adds its own AudioSource when this inactive prop awakens.
             // A filtered source must live alone on its object in Unity, so keep
@@ -69,9 +71,10 @@ namespace LighthouseKeepers.WatchDemo
         void Activate(ActivateEventArgs e){if(!Held)return;trigger=true;if(watch.State.ScriptedPartner)watch.GetComponent<CrewCompanion>()?.RequestReport();}
         void Deactivate(DeactivateEventArgs e)=>trigger=false;
         void Release(SelectExitEventArgs e){trigger=false;Send(false);
-            // Retain the existing prop lease while clipped; the host checks the carry pose at the belt.
+            // Return a released walkie to its holder's hip. Retain the existing
+            // prop lease while clipped; the host checks the carry pose at the belt.
             if(!belt)belt=watch.GetComponent<KeeperToolBelt>();
-            if(head&&belt&&Vector3.Distance(transform.position,belt.Position(ToolBeltSlot.Radio))<=RadioBeltPose.Reach&&!OtherOnBelt()){
+            if(head&&belt&&!OtherOnBelt()){
                 carried=true;released=false;body.isKinematic=true;
                 if(carryClick)carrySound.PlayOneShot(carryClick,.25f);
                 e.interactorObject.transform.GetComponentInParent<HandRig>()?.Pulse(.25f,.05f);

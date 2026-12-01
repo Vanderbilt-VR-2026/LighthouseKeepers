@@ -7,6 +7,10 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using LighthouseKeepers.Core;
 using Unity.XR.CoreUtils;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using UnityEngine.XR.Interaction.Toolkit.Interactors.Casters;
 
 namespace LighthouseKeepers.Net.Tests
 {
@@ -103,6 +107,36 @@ namespace LighthouseKeepers.Net.Tests
    Call(engine,"Reset",1f,0f,false);yield return null;bulbs[2].GetPropertyBlock(block);
    Assert.That(block.GetColor("_BaseColor").r,Is.EqualTo(dark).Within(.001f));
    for(int i=0;i<materials.Count;i++)if(rooms[i]==2&&materials[i].HasProperty("_EmissionColor"))Assert.Less(materials[i].GetColor("_EmissionColor").maxColorComponent,.001f,"The lift must turn off during blackout.");
+  }
+  [UnityTest] public IEnumerator WalkieIsReachableAndReturnsToHipAfterEveryRelease()
+  {
+   WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
+   yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return null;
+   var briefing=Find("InWorldBriefing");if(briefing)Call(Get<object>(briefing,"Folder"),"Skip");
+   var radioObject=GameObject.Find("CREW_RADIO_0");Assert.NotNull(radioObject);
+   var radio=Find("HandheldCrewRadio");Assert.NotNull(radio);var grab=Get<XRGrabInteractable>(radio,"Grab");var collider=grab.GetComponent<BoxCollider>();
+   var manager=UnityEngine.Object.FindAnyObjectByType<XRInteractionManager>();Assert.NotNull(manager);
+   var probe=new GameObject("Test Quest near-hand caster");probe.transform.position=grab.transform.position+grab.transform.right*.14f;
+   var caster=probe.AddComponent<SphereInteractionCaster>();caster.castOrigin=probe.transform;caster.castRadius=.1f;caster.physicsTriggerInteraction=QueryTriggerInteraction.Ignore;
+   yield return null;Physics.SyncTransforms();var hits=new System.Collections.Generic.List<Collider>();caster.TryGetColliderTargets(manager,hits);
+   Assert.Contains(collider,hits,"The Quest's near-hand caster must see the enlarged solid pickup volume.");
+   var hand=new GameObject("Test radio hand").AddComponent<XRDirectInteractor>();var handCollider=hand.gameObject.AddComponent<SphereCollider>();handCollider.isTrigger=true;handCollider.radius=.04f;
+   var kit=Find("ArrivalEquipment");Assert.AreEqual("GrabWalkie",Get<object>(kit,"Step").ToString());
+   var helper=Find("CrewCompanion");Assert.NotNull(helper);
+   for(int i=0;i<120&&!Get<bool>(helper,"Active");i++)yield return null;
+   Assert.True(Get<bool>(helper,"Active"),"Solo play should have a partner.");
+   Assert.False(Get<bool>(helper,"ReportActive"),"Owen should not describe a later job while the player is still learning the walkie.");
+   var belt=Find("KeeperToolBelt");Assert.NotNull(belt);
+   for(int attempt=0;attempt<2;attempt++){
+    hand.transform.position=grab.transform.position;yield return null;manager.SelectEnter((IXRSelectInteractor)hand,(IXRSelectInteractable)grab);yield return null;
+    Assert.True(grab.isSelected,"Grip should select the walkie.");
+    if(attempt==0){for(int i=0;i<8;i++)yield return null;Assert.True(Get<bool>(helper,"ReportActive"),"Owen should explain his job once the walkie is taken.");}
+    hand.transform.position+=Vector3.forward;yield return null;manager.SelectExit((IXRSelectInteractor)hand,(IXRSelectInteractable)grab);yield return null;yield return null;
+    Assert.True(Get<bool>(radio,"Carried"),"Letting go away from the hip should return the walkie to it.");
+    var hip=(Vector3)Call(belt,"Position",ToolBeltSlot.Radio);Assert.Less(Vector3.Distance(grab.transform.position,hip),.04f,"Walkie should follow the hip.");
+   }
+   Assert.AreNotEqual("GrabWalkie",Get<object>(kit,"Step").ToString(),"The first job should advance after pickup.");
+   UnityEngine.Object.Destroy(hand.gameObject);UnityEngine.Object.Destroy(probe);
   }
  }
 }

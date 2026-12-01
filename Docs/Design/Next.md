@@ -4,7 +4,9 @@ A hallway tester needed personal help to walk to and grip the first walkie, did 
 
 The Survival briefing now explains Owen and the controller's left stick and side grip. The first objective changes from “walk to the walkie” to “hold side grip” as the player approaches, with up to two reminders. Owen waits for the radio pickup before beginning his job; his messages identify him as the partner. The job board says “Floor 3.” Muted Editor verification: 47/47 focused Edit Mode, 3/3 staged Play Mode; a first-time headset test is still needed.
 
-Next: make walkie pickup more forgiving and return it to the right hip on release, preserving ownership for both players. Verify direct hover, grab/release/regrab, the companion and live co-op. Bump the network version if the carry contract changes. Build and push; do not interrupt an active Quest playtest or launch the game without the user's request.
+Walkie pickup now uses a larger solid collider that the Quest near-hand caster can detect. Releasing it returns it to the right-hip clip and retains its existing carried lease; re-grip works in a staged local scene. Owen waits for the pickup before reporting his next job. Muted Edit Mode: 83/83 focused; muted Play Mode: 5/5 focused. Network version is now **LK-S5-SURVIVALSTART1 / LK-Lab-Coop-v61**; update both players.
+
+Next: verify both walkies' grab/return/ownership with two muted Editors over Photon, then build the Quest APK. Do not interrupt an active Quest playtest or launch the game without the user's request.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
