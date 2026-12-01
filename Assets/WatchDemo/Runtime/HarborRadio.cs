@@ -16,6 +16,7 @@ namespace LighthouseKeepers.WatchDemo
         string sceneCaption,sceneSpeaker;
         public string LastSpeaker=>!string.IsNullOrEmpty(sceneCaption)?sceneSpeaker:KeeperStrings.Get("subtitle.speaker");
         public void RecordSilentLine(string text,string speaker){sceneCaption=text;sceneSpeaker=speaker;}
+        public void ClearSilentLine(string speaker){if(sceneSpeaker==speaker)sceneCaption=sceneSpeaker=null;}
         public string LastCaption=>!string.IsNullOrEmpty(sceneCaption)?sceneCaption:catalog&&recallHistory.Latest>0?catalog.CaptionFor(recallHistory.Latest,CaptionsOnly):"";
         public int SubtitleCue=>localReplayCue>0?localReplayCue:Cue;
         public bool CaptionsOnly=>catalog&&(!watch||watch.State==null||!watch.State.Survival)&&catalog.captionsOnly;

@@ -193,5 +193,18 @@ namespace LighthouseKeepers.Net.Tests
    Assert.False(Get<bool>(state,"NeedsGeneratorIntroduction"),"Approaching the running generator should finish the shared introduction.");
    Assert.True(Get<bool>(engine,"Running"),"The tutorial must not stop the generator.");
   }
+  [UnityTest] public IEnumerator CompanionPipeMessageDoesNotFollowThePlayerToTheGenerator()
+  {
+   WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
+   yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return null;
+   var view=Find("WatchDemoController");var briefing=Find("InWorldBriefing");Call(Get<object>(briefing,"Folder"),"Skip");
+   var kit=Find("ArrivalEquipment");kit.GetType().GetField("radioTaken",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(kit,true);
+   var helper=Find("CrewCompanion");for(int i=0;i<120&&!Get<bool>(helper,"Active");i++)yield return null;
+   Assert.True(Get<bool>(helper,"Active"));Call(helper,"Report","Take the wrench to the pipe.");Assert.True(Get<bool>(helper,"ReportActive"));
+   var radio=Find("HarborRadio");Assert.AreEqual("Take the wrench to the pipe.",Get<string>(radio,"LastCaption"));
+   Assert.True((bool)Call(Get<object>(view,"State"),"CompleteRepair"));
+   for(int i=0;i<120&&Get<bool>(helper,"ReportActive");i++)yield return null;
+   Assert.False(Get<bool>(helper,"ReportActive"));Assert.AreNotEqual("Take the wrench to the pipe.",Get<string>(radio,"LastCaption"));
+  }
  }
 }
