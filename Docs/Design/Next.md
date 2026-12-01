@@ -10,16 +10,18 @@ Selected existing human recordings now cover the first wrench stroke, pipe repai
 
 Two muted Editors joined a real Photon crew and received the same pipe-repair voice cue. With staged station actions and test-teleported rigs they completed the shared generator visit, radio, ship and bunk votes into Days 2 and 3. A follow-up makes the generator visit explicitly say to walk up and stay together. The floor guide names the two-person restart, the wrench recording waits until the tool is held at the pipe, and Owen's pipe message clears when the repair is complete. Final focused checks: 55/55 Edit Mode and 8/8 Play Mode. Full Edit Mode: 727/732, the same five known failures. [Evidence](../Verification/S5/SurvivalTutorial/README.md). This is not a physical or full human playthrough.
 
-Inspected the reopened briefing and generator-instruction captures; the staged camera is obstructed, so headset room visibility is still pending. Next: final regression, build and update PR #89. The Quest is connected but currently running the game: do not interrupt it or launch automatically.
+Inspected the reopened briefing and generator-instruction captures; the staged camera is obstructed, so headset room visibility is still pending. The verified Quest release APK was built from clean source `76576df9` at `Builds/LighthouseKeepers-SurvivalTutorial-76576df9.apk`, SHA-256 `e04152878fcc12c9b33523aef38cc5a813704cce71cfce0693274d622e70e25f`. PR #89 is updated. The Quest was connected but a game session was active, so the new APK was not installed or launched. Install only after the session is finished.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
 git status --short --branch
 # Mute each Editor before Play/test: UnityEditor.EditorUtility.audioMasterMute=true
 /Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+# Once the current game session is finished; installation will close it:
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb install -r Builds/LighthouseKeepers-SurvivalTutorial-76576df9.apk
 ```
 
-DEVICE CHECKS PENDING: re-open briefing, first-timer Day 1–3 tutorial, co-op handoffs, voice clarity and headset performance.
+DEVICE CHECKS PENDING: re-open the briefing from LEFT MENU; first-timer walkie and pipe roles; both keepers finding and staying by the powered generator; radio/code, ship aiming and bunk; actual Day 2 restart and Day 3 full station loop; Owen following; recorded-voice clarity over music and chat; generator-room visibility; sustained Quest performance.
 
 ---
 

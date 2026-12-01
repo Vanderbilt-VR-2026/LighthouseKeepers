@@ -15,3 +15,5 @@ Survival uses selected existing human-recorded lines for the wrench stroke, pipe
 - Inspected staged Editor captures: [reopened briefing](briefing-reopened.png) and [generator instruction](generator-lesson.png). They show the text placement and that Owen's old pipe instruction has cleared; the test-teleported camera is obstructed, so these do not establish generator-room visibility or headset readability.
 
 Network versions: **LK-S5-SURVIVALTUTORIAL1 / LK-Lab-Coop-v62**. Both keepers need the same build. Headset readability, instruction pacing, the generator visit, voice levels, real two-player cooperation and sustained Quest performance remain to be checked.
+
+The release Quest APK was built from clean source `76576df9` and passed its package, ARM64, archive and signature checks. [Build receipt](build-receipt.json) · [APK verification](apk-verification.json). Local file: `Builds/LighthouseKeepers-SurvivalTutorial-76576df9.apk`; SHA-256 `e04152878fcc12c9b33523aef38cc5a813704cce71cfce0693274d622e70e25f`. The Quest was connected but a game session was active, so this build was not installed or launched.
