@@ -10,7 +10,7 @@ Selected existing human recordings now cover the first wrench stroke, pipe repai
 
 Two muted Editors joined a real Photon crew and received the same pipe-repair voice cue. With staged station actions and test-teleported rigs they completed the shared generator visit, radio, ship and bunk votes into Days 2 and 3. A follow-up makes the generator visit explicitly say to walk up and stay together. The floor guide names the two-person restart, the wrench recording waits until the tool is held at the pipe, and Owen's pipe message clears when the repair is complete. Final focused checks: 55/55 Edit Mode and 8/8 Play Mode. Full Edit Mode: 727/732, the same five known failures. [Evidence](../Verification/S5/SurvivalTutorial/README.md). This is not a physical or full human playthrough.
 
-Next: final regression, build and update PR #89. The Quest is connected but currently running the game: do not interrupt it or launch automatically.
+Inspected the reopened briefing and generator-instruction captures; the staged camera is obstructed, so headset room visibility is still pending. Next: final regression, build and update PR #89. The Quest is connected but currently running the game: do not interrupt it or launch automatically.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
