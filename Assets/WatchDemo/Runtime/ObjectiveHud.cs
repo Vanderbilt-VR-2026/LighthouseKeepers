@@ -132,7 +132,8 @@ namespace LighthouseKeepers.WatchDemo
   {
    var s=watch.State;if(s==null)return;if(!radio)radio=FindAnyObjectByType<HarborRadio>();
    int current=s.Director!=null?(int)watch.CurrentInstruction:s.ObjectiveIndex;
-   partner.text=s.Director!=null&&watch.PartnerInstruction!=KeeperStep.None?string.Format(KeeperStrings.Get("partner"),KeeperStrings.Get("job."+ObjectiveDirector.Job(watch.PartnerInstruction))):"";
+   bool learningWalkie=s.Survival&&(KeeperStep)current==KeeperStep.GrabWalkie;
+   partner.text=!learningWalkie&&s.Director!=null&&watch.PartnerInstruction!=KeeperStep.None?string.Format(KeeperStrings.Get("partner"),KeeperStrings.Get("job."+ObjectiveDirector.Job(watch.PartnerInstruction))):"";
    if(day!=s.Day){wakePending=day!=0;day=s.Day;Set(current,Title(current));}
    else if(current!=index&&completeUntil<=0)
    {

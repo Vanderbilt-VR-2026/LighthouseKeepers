@@ -6,7 +6,9 @@ The Survival briefing now explains Owen and the controller's left stick and side
 
 Walkie pickup now uses a larger solid collider that the Quest near-hand caster can detect. Releasing it returns it to the right-hip clip and retains its existing carried lease; re-grip works in a staged local scene. Owen waits for the pickup before reporting his next job. Muted Edit Mode: 83/83 focused; muted Play Mode: 5/5 focused. Network version is now **LK-S5-SURVIVALSTART1 / LK-Lab-Coop-v61**; update both players.
 
-Next: verify both walkies' grab/return/ownership with two muted Editors over Photon, then build the Quest APK. Do not interrupt an active Quest playtest or launch the game without the user's request.
+Two muted Editors joined over Photon and each grabbed, auto-clipped, re-gripped and re-clipped a separate walkie; both peers retained the correct ownership. Staged generator/valve, flood and guest restart also passed. A final Play Mode run passed 5/5, and full Edit Mode passed 724/729 with the same five prior failures. Inspected opening screenshots confirm the walk/grip instructions, and the partner-job line is hidden until pickup. [Evidence](../Verification/S5/HallwayStart/README.md).
+
+Next: build the Quest APK. Do not interrupt an active Quest playtest or launch the game without the user's request.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3

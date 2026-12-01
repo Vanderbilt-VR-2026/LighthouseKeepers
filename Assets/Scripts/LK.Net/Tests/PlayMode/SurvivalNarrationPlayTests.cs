@@ -66,6 +66,8 @@ namespace LighthouseKeepers.Net.Tests
    var kit=Find("ArrivalEquipment");var target=Get<Transform>(kit,"Target");Assert.NotNull(target);
    rig.MoveCameraToWorldLocation(new Vector3(target.position.x+1.5f,1.6f,target.position.z));Physics.SyncTransforms();yield return null;
    Assert.AreEqual(PlayerStrings.Get("survival.kit.walk"),Title("GrabWalkie"));
+   var partner=(TMPro.TMP_Text)hud.GetType().GetField("partner",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(hud);
+   Assert.IsEmpty(partner.text,"Do not show a later partner job while teaching the first pickup.");
    rig.MoveCameraToWorldLocation(new Vector3(target.position.x+.5f,1.6f,target.position.z));Physics.SyncTransforms();yield return null;
    Assert.AreEqual(PlayerStrings.Get("survival.kit.grip"),Title("GrabWalkie"));
    rig.MoveCameraToWorldLocation(new Vector3(0,1.6f,-7));Physics.SyncTransforms();yield return null;
