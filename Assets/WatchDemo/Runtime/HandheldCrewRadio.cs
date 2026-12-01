@@ -59,7 +59,7 @@ namespace LighthouseKeepers.WatchDemo
             // Exclude the walking capsule, never the hand triggers: ignoring those also
             // removes XRDirectInteractor hover, although manual-selection tests still pass.
             foreach(var c in FindObjectsByType<CharacterController>(FindObjectsSortMode.None))Physics.IgnoreCollision(col,c,true);
-            grab.selectEntered.AddListener(e=>{carried=false;if(!taughtCarry){taughtCarry=true;FindAnyObjectByType<HarborRadio>()?.RecordSilentLine(KeeperStrings.Get("radio.belt"),"");watch.GetComponent<ObjectiveHud>()?.RevealFor(5);}});grab.activated.AddListener(Activate);grab.deactivated.AddListener(Deactivate);grab.selectExited.AddListener(Release);
+            grab.selectEntered.AddListener(e=>{carried=false;if(!taughtCarry){taughtCarry=true;string hint=KeeperStrings.Get("radio.belt");FindAnyObjectByType<HarborRadio>()?.RecordSilentLine(hint,"");watch.GetComponent<ObjectiveHud>()?.ShowEquipmentHint(hint,8);}});grab.activated.AddListener(Activate);grab.deactivated.AddListener(Deactivate);grab.selectExited.AddListener(Release);
             head=Camera.main?Camera.main.transform:null;
             // PhysicalGrip adds its own AudioSource when this inactive prop awakens.
             // A filtered source must live alone on its object in Unity, so keep

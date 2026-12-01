@@ -1,4 +1,21 @@
-# Active checkpoint — Survival instructions and narration (#141)
+# Active checkpoint — Survival playtest clarity (#141)
+
+The Survival briefing now welcomes the crew, describes the job without listing absent features, and presents Floors 1–4 in order. The page-fit regression passes. The objective tracker guides each player to the correct floor before presenting the control action, including the partner's destination; it explains the valve, timed starter and bunk grip. Taking a walkie now shows its right-hip clip instruction even over routine companion messages, without hiding a code. Muted focused EditMode: **50/50** passed. The Quest was in an active Lighthouse Keepers session, so it was not interrupted.
+
+Next: brighten the powered Survival bulbs without adding realtime lights; switch Survival Harbor Master narration to typed guidance and leave the recorded clips available for later; run focused lighting, silence, briefing, solo and co-op checks. Then build and push, and install only when the headset is connected and no playtest is active. Do not launch the Quest game without the user's request.
+
+```sh
+cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
+git status --short --branch
+# Mute each Unity Editor before play or tests: UnityEditor.EditorUtility.audioMasterMute=true
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+```
+
+DEVICE CHECKS PENDING: floor-by-floor guidance and briefing readability, belt use, powered-room brightness, speech-free guidance and audibility of typing, co-op flow and sustained Quest performance.
+
+---
+
+# Previous checkpoint — Survival instructions and narration (#141)
 
 Survival objectives and unvoiced hints now type in with a soft synthesized mechanical key sound only the first time each local player sees that instruction. B recall, partner codes and danger indicators remain immediately readable; the reveal waits while the briefing or menu hides it. Selected existing human-recorded, voice-converted Harbor Master clips are restored for events that match Survival. Old controls, timed-dawn and horror lines remain off; Campaign stays caption-only and no story TTS is used. [Voice verification](../Verification/S5/SurvivalVoice/README.md).
 

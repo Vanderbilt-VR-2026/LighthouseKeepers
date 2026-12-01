@@ -22,7 +22,7 @@
     },
     {
       "key": "step.Fuel",
-      "text": "Fill the generator fuel tank"
+      "text": "GRIP the red can; tilt it into the generator tank"
     },
     {
       "key": "step.Prime",
@@ -74,7 +74,7 @@
     },
     {
       "key": "step.Sleep",
-      "text": "Leave tools; sleep upstairs"
+      "text": "At the bunk, press GRIP to sleep"
     },
     {
       "key": "step.Complete",
@@ -1554,7 +1554,7 @@
     },
     {
       "key": "hud.rest",
-      "text": "Rest in the upstairs bunk"
+      "text": "At the bunk, press GRIP to sleep"
     },
     {
       "key": "voice.allowed",
@@ -1582,7 +1582,7 @@
     },
     {
       "key": "step.HoldValve",
-      "text": "Hold red valve — partner turns bolts"
+      "text": "GRIP and hold the red valve for your partner"
     },
     {
       "key": "step.ClampValve",
@@ -1590,7 +1590,7 @@
     },
     {
       "key": "step.TightenBolt",
-      "text": "Turn pipe bolt — partner holds valve"
+      "text": "Turn each bolt while your partner holds the valve"
     },
     {
       "key": "connected.pressure",
@@ -2094,7 +2094,7 @@
     },
     {
       "key": "step.KeepLight",
-      "text": "GRIP wheel; move hand around rim"
+      "text": "Outside: GRIP the wheel; keep the beam on the ship"
     },
     {
       "key": "where.SHIP",
@@ -2470,7 +2470,7 @@
     },
     {
       "key": "briefing.body.1",
-      "text": "<b>FLOOR 2 · RESTORE POWER</b>\nFuel the generator. Feed the circuits.\n\n<b>FLOOR 1 · STOP THE FLOOD</b>\nRepair the pipe. Keep the pump running.\n\n<b>FLOOR 4 · RADIO AND BEACON</b>\nSend the report. Guide ships with the beam.\n\n<b>FLOOR 3 · YOUR BEDROOM</b>\nRest here together when the watch is done."
+      "text": "<b>FLOOR 1 · STOP THE FLOOD</b>\nRepair the pipe. Keep the pump running.\n\n<b>FLOOR 2 · RESTORE POWER</b>\nFuel the generator. Feed the circuits.\n\n<b>FLOOR 3 · YOUR BEDROOM</b>\nRest here together when the watch is done.\n\n<b>FLOOR 4 · RADIO AND BEACON</b>\nSend the report. Guide ships with the beam."
     },
     {
       "key": "briefing.footer.1",
@@ -2670,7 +2670,7 @@
     },
     {
       "key": "starter.timed.objective",
-      "text": "Pull in the marked band ×{0}"
+      "text": "GRIP and pull starter in the green band ×{0}"
     },
     {
       "key": "starter.timed.plate",
@@ -2722,7 +2722,7 @@
     },
     {
       "key": "radio.belt",
-      "text": "Release walkie at right hip to clip it.\nGrip it there to take it back."
+      "text": "Release the walkie at your RIGHT HIP to clip it.\nGRIP it there to pick it up again."
     },
     {
       "key": "step.GrabWalkie",
@@ -2774,11 +2774,83 @@
     },
     {
       "key": "lobby.SurvivalHint",
-      "text": "Endless watches. All stations, no horror. Only the flood ends your run."
+      "text": "Work together, keep the lighthouse running and guide ships to safety."
     },
     {
       "key": "lobby.survivalIntro",
       "text": "WORK TOGETHER. KEEP THE WATER DOWN.\nHOW MANY DAYS CAN YOUR CREW SURVIVE?"
+    },
+    {
+      "key": "survival.nav.up",
+      "text": "Go UP to Floor {0} — {1}"
+    },
+    {
+      "key": "survival.nav.down",
+      "text": "Go DOWN to Floor {0} — {1}"
+    },
+    {
+      "key": "survival.nav.level",
+      "text": "Go to Floor {0} — {1}"
+    },
+    {
+      "key": "survival.nav.house",
+      "text": "Go to the House — {0}"
+    },
+    {
+      "key": "survival.nav.pipe",
+      "text": "pipe room"
+    },
+    {
+      "key": "survival.nav.generator",
+      "text": "generator room"
+    },
+    {
+      "key": "survival.nav.panel",
+      "text": "power panel"
+    },
+    {
+      "key": "survival.nav.radio",
+      "text": "radio room"
+    },
+    {
+      "key": "survival.nav.beacon",
+      "text": "beacon outside"
+    },
+    {
+      "key": "survival.nav.bed",
+      "text": "bedroom"
+    },
+    {
+      "key": "survival.nav.wrench",
+      "text": "wrench"
+    },
+    {
+      "key": "survival.nav.telegram",
+      "text": "telegram"
+    },
+    {
+      "key": "survival.nav.walkie",
+      "text": "walkie on the bench"
+    },
+    {
+      "key": "survival.nav.partner",
+      "text": "meet Owen"
+    },
+    {
+      "key": "survival.partner.generator",
+      "text": "Owen is working on the generator. Stay nearby."
+    },
+    {
+      "key": "survival.partner.pipe",
+      "text": "Owen is working on the pipe. Stay nearby."
+    },
+    {
+      "key": "survival.partner.radio",
+      "text": "Owen is working on the radio. Stay nearby."
+    },
+    {
+      "key": "survival.partner.beacon",
+      "text": "Owen is working on the beacon. Stay nearby."
     },
     {
       "key": "survival.title",
@@ -2786,27 +2858,27 @@
     },
     {
       "key": "survival.briefing.title.0",
-      "text": "KEEP THE STATION AFLOAT"
+      "text": "WELCOME TO KETTLE ROCK"
     },
     {
       "key": "survival.briefing.body.0",
-      "text": "American supply ships need this passage. You and your partner keep the lighthouse working through the storm. Repair the machinery, clear each convoy by radio, then guide it past the rocks. Each new watch brings faster flooding and tighter aiming. Day 1 is practice: learn every job without a flood loss. From Day 2, rising water can end your watch."
+      "text": "Welcome to Kettle Rock Light. You and your partner are here to keep the lighthouse working and guide supply ships past the rocks. Start the generator, repair the leaking pipe and use the radio to clear a ship. Then guide it with the beacon and rest before your next watch."
     },
     {
       "key": "survival.briefing.footer.0",
-      "text": "No horror. No night limit. Flooding is the only loss."
+      "text": "First, take a walkie from the House bench. Press B to see your current job."
     },
     {
       "key": "survival.briefing.title.1",
-      "text": "ONE CREW, TWO DUTIES"
+      "text": "EXPLORE THE LIGHTHOUSE"
     },
     {
       "key": "survival.briefing.body.1",
-      "text": "F2: Fuel the generator; pull three times in the marked timing window.\nF1: One holds the valve; one wrenches the bolts. Power the pump.\nHouse / F4: Relay the telegram code; hold the mic trigger to clear the ship.\nOutside F4: Aim the beam and hold it on the ship.\nF3: Both rest to begin a harder watch."
+      "text": "<b>FLOOR 1 · PIPE AND PUMP</b>\nHold the red valve while your partner tightens the bolts.\n<b>FLOOR 2 · GENERATOR</b>\nFill the tank. One holds START ASSIST while the other pulls.\n<b>FLOOR 3 · BEDROOM</b>\nWhen work is done, GRIP by a bunk to rest.\n<b>FLOOR 4 · RADIO AND BEACON</b>\nShare the House code, clear the ship, then aim the beacon outside."
     },
     {
       "key": "survival.briefing.footer.1",
-      "text": "Alone? Owen takes the other duty; ask by walkie. Your hard-hat light follows your gaze."
+      "text": "Release the walkie at your right hip to clip it. Use its trigger to talk."
     },
     {
       "key": "survival.briefing.title.2",
@@ -2814,7 +2886,7 @@
     },
     {
       "key": "survival.briefing.footer.2",
-      "text": "Press B for your current job. Ships wait for the beam; water does not."
+      "text": "Press B to bring your current objective back."
     },
     {
       "key": "survival.watch",
@@ -2834,7 +2906,7 @@
     },
     {
       "key": "survival.board.loss",
-      "text": "Only the flood ends the run."
+      "text": "Keep the water below the machinery."
     },
     {
       "key": "survival.result.one",
@@ -2870,7 +2942,7 @@
     },
     {
       "key": "step.HoldStarterAssist",
-      "text": "Hold START ASSIST for your partner — Floor 2"
+      "text": "GRIP and hold START ASSIST while your partner pulls"
     },
     {
       "key": "starter.assistNeeded",
@@ -2882,7 +2954,7 @@
     },
     {
       "key": "survival.board.practice",
-      "text": "DAY 1: PRACTICE — NO FLOOD LOSS"
+      "text": "FIRST WATCH — LEARN THE STATIONS"
     },
     {
       "key": "lantern.fuelPractice",

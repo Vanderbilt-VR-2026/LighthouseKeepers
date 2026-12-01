@@ -52,6 +52,24 @@ namespace LighthouseKeepers.Net.Tests {
    Assert.False(Due(150,150,0,true),"A briefing, loss, or sleep must not reveal a reminder.");
    Assert.True(Due(150,150,0,false));Assert.False(Due(float.NaN,150,0,false));
   }
+  [Test] public void SurvivalDirectionsLeadWithTheCorrectFloorAndStopAtTheLanding() {
+   var hud=T("ObjectiveHud");var step=T("KeeperStep");var travel=hud.GetMethod("SurvivalTravel");
+   string Travel(string job,int target,int here)=>(string)travel.Invoke(null,new[]{Enum.Parse(step,job),(object)target,here});
+   Assert.AreEqual("Go UP to Floor 2 — generator room",Travel("Fuel",2,0));
+   Assert.AreEqual("Go UP to Floor 2 — generator room",Travel("HoldStarterAssist",2,1));
+   Assert.AreEqual("Go DOWN to Floor 1 — pipe room",Travel("HoldValve",1,2));
+   Assert.AreEqual("Go DOWN to Floor 1 — pipe room",Travel("TightenBolt",1,4));
+   Assert.AreEqual("Go UP to Floor 3 — bedroom",Travel("Sleep",3,1));
+   Assert.AreEqual("Go UP to Floor 4 — beacon outside",Travel("KeepLight",4,2));
+   Assert.AreEqual("Go to the House — telegram",Travel("ReadCode",0,4));
+   Assert.AreEqual("Go to the House — wrench",Travel("GrabWrench",0,1));
+   Assert.AreEqual("",Travel("HoldValve",1,1),"Show the action when the player has reached the correct floor.");
+   Assert.AreEqual("",Travel("ReadyShip",-1,1),"A portable walkie has no invented destination.");
+   var floor=hud.GetMethod("NavigationFloor");int Floor(Vector3 feet)=>(int)floor.Invoke(null,new object[]{feet});
+   Assert.AreEqual(0,Floor(new Vector3(0,0,-7)));Assert.AreEqual(1,Floor(Vector3.zero));
+   Assert.AreEqual(1,Floor(new Vector3(0,2.8f,0)),"The next floor should not appear halfway up the stairs.");
+   Assert.AreEqual(2,Floor(new Vector3(0,3.3f,0)));Assert.AreEqual(3,Floor(new Vector3(0,6.6f,0)));Assert.AreEqual(4,Floor(new Vector3(0,9.9f,0)));
+  }
   [Test] public void OwenGuidanceFollowsHisFloorAndPortableWalkieHasNoInventedFloor() {
    var root=new GameObject("Companion objective fixture");var actor=new GameObject("Owen fixture");
    var watch=root.AddComponent(T("WatchDemoController"));var companion=root.AddComponent(T("CrewCompanion"));
