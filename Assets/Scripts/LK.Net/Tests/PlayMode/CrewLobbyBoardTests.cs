@@ -18,12 +18,14 @@ namespace LighthouseKeepers.Net.Tests
     public sealed class CrewLobbyBoardTests
     {
         GameObject root, createdEvents;
+        LighthouseKeepers.Core.KeeperGameMode priorMode;
         LobbyScreen screen;
         const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
         TMP_InputField Code => root.GetComponentsInChildren<TMP_InputField>(true).Single(input => input.name == "CrewCodeInput");
         Button Button(string name) => root.GetComponentsInChildren<Button>(true).Single(button => button.name == name);
         [UnitySetUp] public IEnumerator Setup()
         {
+            priorMode=LighthouseKeepers.Core.WatchModeSelection.Selected;
             bool hadEvents = Object.FindAnyObjectByType<EventSystem>();
             root = new GameObject("Alphanumeric crew board fixture"); root.SetActive(false);
             var fusion = root.AddComponent<FusionLobbyTransport>();
@@ -39,7 +41,7 @@ namespace LighthouseKeepers.Net.Tests
             if (!hadEvents) createdEvents = EventSystem.current.gameObject;
         }
         [UnityTearDown] public IEnumerator Cleanup()
-        { Object.Destroy(root); if (createdEvents) Object.Destroy(createdEvents); yield return null; }
+        { LighthouseKeepers.Core.WatchModeSelection.Selected=priorMode;Object.Destroy(root); if (createdEvents) Object.Destroy(createdEvents); yield return null; }
         void Click(Button button, PointerEventData data = null)
         {
             Assert.IsTrue(button.IsActive() && button.IsInteractable(), button.name);

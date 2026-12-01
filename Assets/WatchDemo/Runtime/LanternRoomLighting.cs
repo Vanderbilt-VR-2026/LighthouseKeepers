@@ -24,6 +24,7 @@ namespace LighthouseKeepers.WatchDemo
         // Floor 2 shares Floor 1's readable minimum once the lights circuit is powered.
         // The separate patterns retain their own timing and soft transitions.
         public static float Filament(float time,int room)=>Patterns[Mathf.Clamp(room,0,4)].Sample(time+room*2.17f,room==0?.60f:room<=2?.28f:.06f);
+        public static float SurvivalFilament(float time,int room,float minimum)=>Patterns[Mathf.Clamp(room,0,4)].Sample(time+room*2.17f,room==0?.60f:Mathf.Clamp(minimum,.28f,.9f));
         void Start(){
             oldReflection=RenderSettings.reflectionIntensity;RenderSettings.reflectionIntensity=.025f;
             RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientIntensity=0;RenderSettings.ambientLight=new Color(.0002f,.00025f,.0003f);
@@ -46,8 +47,8 @@ namespace LighthouseKeepers.WatchDemo
         }
         void LateUpdate(){
             if(!watch||watch.State==null||block==null)return;
-            bool powered=watch.State.HasPower(LighthouseKeepers.Core.PowerCircuit.Lights);var scare=watch.State.Scare;var t=HorrorTuning.Current;
-            for(int i=0;i<bulbs.Count;i++){var r=bulbs[i];if(!r)continue;float glow=!watch.State.Scare.Dark&&Powered(i,powered)?Filament(Time.time,i)*(i==0?1.6f:.65f):0;
+            bool powered=watch.State.HasPower(LighthouseKeepers.Core.PowerCircuit.Lights);var scare=watch.State.Scare;var t=HorrorTuning.Current;var survival=watch.State.Survival&&powered?SurvivalTuning.Current:null;
+            for(int i=0;i<bulbs.Count;i++){var r=bulbs[i];if(!r)continue;float filament=survival?SurvivalFilament(Time.time,i,survival.poweredBulbMinimum):Filament(Time.time,i);float glow=!watch.State.Scare.Dark&&Powered(i,powered)?filament*(i==0?1.6f:survival?survival.poweredBulbGlow:.65f):0;
                 // One short, local bulb pop during the witnessed turn; this is
                 // emissive only, not a realtime light or a repeating flash.
                 if(i==2&&scare.Beat==ScareBeat.Turn&&scare.Age>=t.nightmareBulbBurstAt&&scare.Age<t.nightmareBulbBurstAt+t.nightmareBulbBurstSeconds)

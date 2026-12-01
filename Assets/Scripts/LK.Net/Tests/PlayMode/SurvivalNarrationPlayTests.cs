@@ -6,15 +6,24 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using LighthouseKeepers.Core;
+using Unity.XR.CoreUtils;
 
 namespace LighthouseKeepers.Net.Tests
 {
  public sealed class SurvivalNarrationPlayTests
  {
+  bool hadBriefing;int priorBriefing;KeeperGameMode priorMode;
   static object Call(object o,string method,params object[] args)=>o.GetType().GetMethod(method,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).Invoke(o,args);
   static T Get<T>(object o,string name)=>(T)o.GetType().GetProperty(name).GetValue(o);
   static Component Find(string type){foreach(var m in UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))if(m.GetType().Name==type)return m;return null;}
-  [UnityTest] public IEnumerator FloodWarningUsesTheRealRecordedVoiceThroughThePa()
+  [UnitySetUp] public IEnumerator Setup(){
+#if UNITY_EDITOR
+   UnityEditor.EditorUtility.audioMasterMute=true;
+#endif
+   hadBriefing=PlayerPrefs.HasKey(CrewBriefing.Preference);priorBriefing=PlayerPrefs.GetInt(CrewBriefing.Preference);priorMode=WatchModeSelection.Selected;yield return null;
+  }
+  [UnityTearDown] public IEnumerator Cleanup(){if(hadBriefing)PlayerPrefs.SetInt(CrewBriefing.Preference,priorBriefing);else PlayerPrefs.DeleteKey(CrewBriefing.Preference);PlayerPrefs.Save();WatchModeSelection.Selected=priorMode;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;yield return null;}
+  [UnityTest] public IEnumerator FloodWarningStaysVisibleWithoutOldNarration()
   {
 #if UNITY_EDITOR
    UnityEditor.EditorUtility.audioMasterMute=true;
@@ -27,16 +36,53 @@ namespace LighthouseKeepers.Net.Tests
    Call(state,"HoldBriefing",false);Call(state,"EngageWatch");
    var flood=Find("FloodController");Assert.NotNull(flood);Call(flood,"SetHeight",.30f);
    var radio=Find("HarborRadio");Assert.NotNull(radio);
-   for(int i=0;i<120&&Get<int>(radio,"Cue")!=27;i++)yield return null;
-   Assert.AreEqual(27,Get<int>(radio,"Cue"));Assert.False(Get<bool>(radio,"CaptionsOnly"));
+   for(int i=0;i<120&&Get<float>(state,"WaterDanger")<.5f;i++)yield return null;
+   Assert.GreaterOrEqual(Get<float>(state,"WaterDanger"),.5f);Assert.AreEqual(0,Get<int>(radio,"Cue"));Assert.True(Get<bool>(radio,"CaptionsOnly"));
    var intercom=radio.GetType().GetField("intercom",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(radio);
    Assert.NotNull(intercom,"The normal world-space PA should be present.");
    var sources=(AudioSource[])intercom.GetType().GetField("voice",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(intercom);
    yield return new WaitForSecondsRealtime(.4f);
-   bool playing=false;foreach(var source in sources)playing|=source.clip&&source.clip.name=="keeper_water_knee"&&source.isPlaying;
-   Assert.True(playing,"The recorded water warning must actually play from the PA, not just update a subtitle.");
-   Assert.AreEqual("Water's at your knees, keeper.",Get<string>(radio,"Subtitle"));
-   Assert.AreEqual(-7f,KeeperAudioMix.MusicSpeechDuck(false,true));
+   foreach(var source in sources)Assert.False(source.isPlaying,"Survival should not play old Harbor Master recordings.");
+   var tracker=GameObject.Find("Transient objective tracker");Assert.NotNull(tracker);
+   var warning=tracker.transform.Find("Danger cause");Assert.True(warning.gameObject.activeSelf);Assert.AreEqual("HIGH WATER",warning.GetComponent<TMPro.TMP_Text>().text);
+  }
+  [UnityTest] public IEnumerator FloorDirectionsChangeToTheActionAtTheActualLanding()
+  {
+   WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
+   yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return null;
+   var view=Find("WatchDemoController");var briefing=Find("InWorldBriefing");if(briefing)Call(Get<object>(briefing,"Folder"),"Skip");
+   var hud=Find("ObjectiveHud");var rig=UnityEngine.Object.FindAnyObjectByType<XROrigin>();Assert.NotNull(hud);Assert.NotNull(rig);
+   var step=Type.GetType("LighthouseKeepers.WatchDemo.KeeperStep, Assembly-CSharp",true);
+   string Title(string name)=>(string)Call(hud,"Title",Convert.ToInt32(Enum.Parse(step,name)));
+   rig.MoveCameraToWorldLocation(new Vector3(0,1.6f,-7));Physics.SyncTransforms();yield return null;
+   Assert.AreEqual("Go UP to Floor 2 — generator room",Title("Fuel"));
+   rig.MoveCameraToWorldLocation(new Vector3(0,4.9f,0));Physics.SyncTransforms();yield return null;
+   Assert.AreEqual("GRIP red can; tilt into generator tank",Title("Fuel"));
+   Assert.AreEqual("Go DOWN to Floor 1 — pipe room",Title("HoldValve"));
+   Assert.AreEqual("Go UP to Floor 3 — bedroom",Title("Sleep"));
+   Call(hud,"ShowEquipmentHint",PlayerStrings.Get("radio.belt"),8f);yield return null;
+   var subtitle=(TMPro.TMP_Text)hud.GetType().GetField("subtitle",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(hud);
+   Assert.AreEqual(PlayerStrings.Get("radio.belt"),subtitle.text,"The belt hint must be visible when the player takes a walkie.");
+   rig.MoveCameraToWorldLocation(new Vector3(0,1.6f,0));Physics.SyncTransforms();yield return null;
+   Assert.AreEqual("GRIP and hold the red valve for your partner",Title("HoldValve"));
+   rig.MoveCameraToWorldLocation(new Vector3(0,8.2f,0));Physics.SyncTransforms();yield return null;
+   Assert.AreEqual("At the bunk, press GRIP to sleep",Title("Sleep"));
+  }
+  [UnityTest] public IEnumerator PoweredBulbsBrightenAndReturnToBlackoutWithoutNewLights()
+  {
+   WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
+   yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return null;
+   var view=Find("WatchDemoController");var briefing=Find("InWorldBriefing");if(briefing)Call(Get<object>(briefing,"Folder"),"Skip");
+   var state=Get<object>(view,"State");var lighting=Find("LanternRoomLighting");Assert.NotNull(lighting);yield return null;
+   var bulbs=(System.Collections.Generic.List<Renderer>)lighting.GetType().GetField("bulbs",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(lighting);
+   Assert.AreEqual(5,bulbs.Count);var block=new MaterialPropertyBlock();bulbs[2].GetPropertyBlock(block);float dark=block.GetColor("_BaseColor").r;
+   int lights=UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).Length;
+   var engine=Get<object>(state,"Engine");Call(engine,"Reset",1f,0f,true);yield return null;
+   Assert.True((bool)Call(state,"HasPower",PowerCircuit.Lights));bulbs[2].GetPropertyBlock(block);float powered=block.GetColor("_BaseColor").r;
+   Assert.Greater(powered,dark*5,"The powered F2 bulb must visibly brighten.");
+   Assert.AreEqual(lights,UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).Length,"Power restoration must not create additional realtime lights.");
+   Call(engine,"Reset",1f,0f,false);yield return null;bulbs[2].GetPropertyBlock(block);
+   Assert.That(block.GetColor("_BaseColor").r,Is.EqualTo(dark).Within(.001f));
   }
  }
 }

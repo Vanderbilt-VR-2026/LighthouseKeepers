@@ -17,6 +17,8 @@ namespace LighthouseKeepers.WatchDemo
         [Min(0)] public float startGraceSeconds=45,firstStationGraceSeconds=45;
         [Min(1)] public float approachSeconds=45,passageSeconds=30;
         [Range(0,1)] public float initialFuel=.05f;
+        [Range(.28f,.9f)] public float poweredBulbMinimum=.58f;
+        [Range(.65f,1.5f)] public float poweredBulbGlow=1.1f;
         [Min(0)] public float repairedSeepPerSecond=.0006f;
         public static SurvivalTuning Current=>Resources.Load<SurvivalTuning>("SurvivalTuning");
         public float Flood(int day,bool crew)=>(crew?crewFlood:soloFlood)*(1+Mathf.Max(0,day-1)*floodIncreasePerDay)*(day==1?firstDayFloodCushion:day==2?secondDayFloodCushion:1);

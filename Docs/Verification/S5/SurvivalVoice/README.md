@@ -1,5 +1,7 @@
 # Survival narration and instruction presentation
 
+**Historical:** The later [Survival clarity pass](../SurvivalClarity/README.md) silences these old Harbor Master recordings in Survival and uses typed guidance instead.
+
 Survival uses selected existing human-recorded, voice-converted Harbor Master clips. It does not turn on the story's TTS placeholders. Spoken captions come from the recording text and its existing word timings; the PA filter remains in use and music is ducked rather than stopped. Campaign retains its previous caption-only setting.
 
 The host chooses the cue and sends its existing cue, serial and age in the watch snapshot. Current clips cover engine start, pipe repair, beacon lit, early bed, the paired valve and a released valve, a wrong radio code, a ship sighted or passed, flood warnings, completed work and flood loss. A queued instruction is discarded if its state has changed. Team voice takes priority, ordinary lines are spaced, and critical flood danger can interrupt narration. Narration does not change the underlying work or loss rules.

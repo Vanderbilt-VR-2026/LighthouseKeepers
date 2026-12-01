@@ -33,6 +33,16 @@ namespace LighthouseKeepers.Net.Tests
     for(int i=1;i<6000;i++){float v=(float)pulse.Invoke(null,new object[]{i*.01f,room});Assert.That(v,Is.InRange(room==0?.6f:room<=2?.28f:.06f,1));Assert.Less(Mathf.Abs(v-previous),.15f,"Soft edges, no square flashes");previous=v;}
    }
   }
+  [Test]public void SurvivalPoweredBulbsStayBrighterWithoutChangingBlackoutOrCampaignPatterns(){
+   var t=T("LanternRoomLighting");var old=t.GetMethod("Filament");var brighter=t.GetMethod("SurvivalFilament");
+   var tuning=Resources.Load("SurvivalTuning");float minimum=(float)tuning.GetType().GetField("poweredBulbMinimum").GetValue(tuning);
+   Assert.That(minimum,Is.InRange(.5f,.9f));
+   for(int room=1;room<=4;room++)for(int i=0;i<1000;i++){
+    float time=i*.03f;float original=(float)old.Invoke(null,new object[]{time,room});float value=(float)brighter.Invoke(null,new object[]{time,room,minimum});
+    Assert.GreaterOrEqual(value,minimum-.0001f);Assert.GreaterOrEqual(value,original-.0001f);Assert.LessOrEqual(value,1);
+   }
+   Assert.AreEqual(old.Invoke(null,new object[]{1f,0}),brighter.Invoke(null,new object[]{1f,0,minimum}),"The House backup stays unchanged.");
+  }
   [Test]public void BeamModesHaveDifferentReachAndWidthWithoutShadows(){
    var t=Sprint5Tuning.Current;var h=HorrorTuning.Current;Assert.Greater(t.lanternHighRange,t.lanternLowRange*2);
    Assert.Greater(t.lanternHighIntensity,t.lanternLowIntensity*4);Assert.Less(h.lanternHighBeamAngle,h.lanternBeamAngle*.5f);

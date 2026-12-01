@@ -1,17 +1,20 @@
 # Active checkpoint — Survival playtest clarity (#141)
 
-The Survival briefing now welcomes the crew, describes the job without listing absent features, and presents Floors 1–4 in order. The page-fit regression passes. The objective tracker guides each player to the correct floor before presenting the control action, including the partner's destination; it explains the valve, timed starter and bunk grip. Taking a walkie now shows its right-hip clip instruction even over routine companion messages, without hiding a code. Muted focused EditMode: **50/50** passed. The Quest was in an active Lighthouse Keepers session, so it was not interrupted.
+The Survival briefing welcomes the crew and lists Floors 1–4 in order. The objective directs each player to the right floor before showing the control action; it identifies the pipe valve, generator, partner work and gripping the bunk. Grabbing a walkie displays the existing right-hip clip instruction. Survival now uses the existing first-time typed instructions and typewriter sound without the mismatched Harbor Master recordings; Campaign is unchanged. Powered bulbs and their existing baked light are brighter without adding realtime lights.
 
-Next: brighten the powered Survival bulbs without adding realtime lights; switch Survival Harbor Master narration to typed guidance and leave the recorded clips available for later; run focused lighting, silence, briefing, solo and co-op checks. Then build and push, and install only when the headset is connected and no playtest is active. Do not launch the Quest game without the user's request.
+Network versions: **LK-S5-SURVIVALGUIDE1 / LK-Lab-Coop-v60**; both players need the same build. Muted Edit Mode: 82/82 focused and 723/728 full, with the same five failures as the prior baseline. Muted Play Mode: 5/5 focused (navigation, bunk, belt hint, bulb, warning, recall and lobby). [Verification](../Verification/S5/SurvivalClarity/README.md).
+
+Next: run the two-Editor Photon regression with both Editors muted, build the release APK, and install only when the Quest is connected and no play session is running. Do not launch it without the user's request.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
 git status --short --branch
-# Mute each Unity Editor before play or tests: UnityEditor.EditorUtility.audioMasterMute=true
+# Before every Play/test: UnityEditor.EditorUtility.audioMasterMute=true
 /Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+python3 /tmp/lk-survival-guide-build.py
 ```
 
-DEVICE CHECKS PENDING: floor-by-floor guidance and briefing readability, belt use, powered-room brightness, speech-free guidance and audibility of typing, co-op flow and sustained Quest performance.
+DEVICE CHECKS PENDING: briefing and objective readability, floor directions and role handoff, right-hip walkie clip, powered-room brightness and headlamp visibility, typing sound, bed grip, full solo/two-human Survival and sustained Quest performance.
 
 ---
 

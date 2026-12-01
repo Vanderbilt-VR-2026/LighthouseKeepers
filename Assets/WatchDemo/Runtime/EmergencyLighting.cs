@@ -84,9 +84,11 @@ namespace LighthouseKeepers.WatchDemo
             atmosphere*=dread;
             // Illumination comes from the selected bake and carried lamps, not glowing wall materials.
 
+            var survival=state.Survival&&power?SurvivalTuning.Current:null;
             for(int i=0;i<materials.Count;i++)
             {
-                var illumination=Color.white*((rooms[i]==0||power)?LanternRoomLighting.Filament(Time.time,rooms[i]):1)*(rooms[i]==0?1:sputter);
+                float filament=survival?LanternRoomLighting.SurvivalFilament(Time.time,rooms[i],survival.poweredBulbMinimum):LanternRoomLighting.Filament(Time.time,rooms[i]);
+                var illumination=Color.white*((rooms[i]==0||power)?filament:1)*(rooms[i]==0?1:sputter);
                 var colour=baseColours[i]*illumination;colour.a=baseColours[i].a;materials[i].SetColor("_BaseColor",colour);
                 if(materials[i].HasProperty("_EmissionColor"))
                 {
