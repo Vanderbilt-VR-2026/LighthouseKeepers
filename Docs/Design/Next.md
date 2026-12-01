@@ -8,9 +8,9 @@ Walkie pickup now uses a larger solid collider that the Quest near-hand caster c
 
 Two muted Editors joined over Photon and each grabbed, auto-clipped, re-gripped and re-clipped a separate walkie; both peers retained the correct ownership. Staged generator/valve, flood and guest restart also passed. A final Play Mode run passed 5/5, and full Edit Mode passed 724/729 with the same five prior failures. Inspected opening screenshots confirm the walk/grip instructions, and the partner-job line is hidden until pickup. [Evidence](../Verification/S5/HallwayStart/README.md).
 
-The verified Quest APK `Builds/LighthouseKeepers-SurvivalStart-d0df8a7b.apk` was built from clean source `d0df8a7b`. SHA-256: `25bff8208ac01cbe19b79e48c076f7e8d676d3ae628e4502b28e743ae4462d63`. It has not been installed because the Quest was in an open play session. [Evidence](../Verification/S5/HallwayStart/README.md).
+The verified Quest APK `Builds/LighthouseKeepers-SurvivalStart-d0df8a7b.apk` was built from clean source `d0df8a7b`. SHA-256: `25bff8208ac01cbe19b79e48c076f7e8d676d3ae628e4502b28e743ae4462d63`. The prior game was closed at the user’s request; the APK was installed on the Quest, its installed SHA-256 matched, and it was not launched. [Evidence](../Verification/S5/HallwayStart/README.md).
 
-Next: when the user finishes that session, install the APK and verify its installed hash, without launching it. Ask a first-time player to try the opening without coaching; check the source of the reported loud audio and the perceived hand size. Both players need the v61 build for co-op.
+Next: have a first-time player launch the updated Survival build and try the opening without coaching; check the source of the reported loud audio and the perceived hand size. Both players need the v61 build for co-op. Do not launch on the Quest without the user’s request.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
