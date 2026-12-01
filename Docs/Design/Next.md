@@ -1,3 +1,22 @@
+# Active checkpoint — first-time Survival opening (#141)
+
+A hallway tester needed personal help to walk to and grip the first walkie, did not know who Owen was, and encountered Owen’s later generator instructions before taking the radio. The tester successfully used the existing hip clip, but stopped before the generator. [Playtest notes](../Playtests/2026-11-30-hallway-first-time.md).
+
+The Survival briefing now explains Owen and the controller's left stick and side grip. The first objective changes from “walk to the walkie” to “hold side grip” as the player approaches, with up to two reminders. Owen waits for the radio pickup before beginning his job; his messages identify him as the partner. The job board says “Floor 3.” Muted Editor verification: 47/47 focused Edit Mode, 3/3 staged Play Mode; a first-time headset test is still needed.
+
+Next: make walkie pickup more forgiving and return it to the right hip on release, preserving ownership for both players. Verify direct hover, grab/release/regrab, the companion and live co-op. Bump the network version if the carry contract changes. Build and push; do not interrupt an active Quest playtest or launch the game without the user's request.
+
+```sh
+cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
+git status --short --branch
+# Before every Editor Play/test: UnityEditor.EditorUtility.audioMasterMute=true
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+```
+
+DEVICE CHECKS PENDING: first-time left-stick and side-grip learning, physical walkie reach/holster/regrab, Owen introduction and role handoff, hand size, full solo/two-human run, powered-room brightness and sustained Quest performance.
+
+---
+
 # Active checkpoint — Survival playtest clarity (#141)
 
 The Survival briefing welcomes the crew and lists Floors 1–4 in order. The objective directs each player to the right floor before showing the control action; it identifies the pipe valve, generator, partner work and gripping the bunk. Grabbing a walkie displays the existing right-hip clip instruction. Survival now uses the existing first-time typed instructions and typewriter sound without the mismatched Harbor Master recordings; Campaign is unchanged. Powered bulbs and nearby textured surfaces are brighter without adding realtime lights; the tracker now fits the longer directions on two lines.

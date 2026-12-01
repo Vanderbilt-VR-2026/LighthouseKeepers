@@ -8,9 +8,9 @@ namespace LighthouseKeepers.Net.Tests {
   [Test]public void TwoPlayersReadIndependentlyAndAllPagesHaveTextAndDrawing(){var a=CrewBriefing.Create(root.transform,()=>{});var b=CrewBriefing.Create(root.transform,()=>{});a.Open();b.Open();a.Advance();a.Advance();Assert.Zero(b.Page);for(int i=0;i<3;i++){b.Open();for(int j=0;j<i;j++)b.Advance();var text=b.transform.Find("Briefing instructions").GetComponent<TMP_Text>();Assert.Greater(text.text.Length,100);Assert.AreEqual(i,b.GetComponentInChildren<BriefingIllustration>().Page);Assert.True(b.transform.Find("BriefingSkip").GetComponent<Button>().interactable);} }
   [Test]public void SurvivalFloorGuideFitsTheActualPage(){
    var old=LighthouseKeepers.Core.WatchModeSelection.Selected;LighthouseKeepers.Core.WatchModeSelection.Selected=LighthouseKeepers.Core.KeeperGameMode.Survival;
-   try{var b=CrewBriefing.Create(root.transform,()=>{});b.Open();b.Advance();var text=b.transform.Find("Briefing instructions").GetComponent<TMP_Text>();
-    float height=text.GetPreferredValues(text.text,text.rectTransform.rect.width,10000).y;
-    Assert.LessOrEqual(height,text.rectTransform.rect.height,"The four-floor guide must fit without cutting off its final instructions.");
+   try{var b=CrewBriefing.Create(root.transform,()=>{});b.Open();var text=b.transform.Find("Briefing instructions").GetComponent<TMP_Text>();
+    for(int page=0;page<3;page++){float height=text.GetPreferredValues(text.text,text.rectTransform.rect.width,10000).y;
+     Assert.LessOrEqual(height,text.rectTransform.rect.height,"Briefing page "+(page+1)+" must fit without cutting off instructions.");if(page<2)b.Advance();}
    }finally{LighthouseKeepers.Core.WatchModeSelection.Selected=old;}
   }
  }

@@ -2482,7 +2482,7 @@
     },
     {
       "key": "briefing.body.2",
-      "text": "<b>LEFT STICK</b> — walk. Hold A to run.\n<b>RIGHT STICK</b> — turn.\n<b>GRIP</b> — hold tools and controls; release to let go.\n<b>TRIGGER</b> — select menus; use a held tool.\n<b>B</b> — recall your objective and last message.\n<b>HOLD B</b> — keep them visible.\n<b>X</b> — hold your breath.\n<b>Y or WRIST GLANCE</b> — recall guidance.\n<b>LEFT MENU BUTTON</b> — settings and Owen’s orders."
+      "text": "<b>LEFT STICK</b> — push to walk towards things. Hold A to run.\n<b>RIGHT STICK</b> — turn.\n<b>SIDE GRIP</b> — squeeze with your middle finger to hold a tool.\n<b>FRONT TRIGGER</b> — select menus or use a held tool.\n<b>B</b> — recall your current objective. Hold B to keep it visible.\n<b>Y or WRIST GLANCE</b> — recall guidance.\n<b>X</b> — hold your breath.\n<b>LEFT MENU BUTTON</b> — settings and Owen’s orders."
     },
     {
       "key": "briefing.footer.2",
@@ -2754,11 +2754,11 @@
     },
     {
       "key": "companion.dutyMachinist",
-      "text": "Engine first. Hold START ASSIST when I pull. Then we'll stop the leak together."
+      "text": "Engine first. I'll start it. Hold START ASSIST on Floor 2."
     },
     {
       "key": "companion.dutyLightkeeper",
-      "text": "Engine first; I'll hold START ASSIST. Then we fix the pipe together before clearing a ship."
+      "text": "Engine first. Fill the tank on Floor 2. I'll hold START ASSIST."
     },
     {
       "key": "lobby.Campaign",
@@ -2862,11 +2862,11 @@
     },
     {
       "key": "survival.briefing.body.0",
-      "text": "Welcome to Kettle Rock Light. You and your partner are here to keep the lighthouse working and guide supply ships past the rocks. Start the generator, repair the leaking pipe and use the radio to clear a ship. Then guide it with the beacon and rest before your next watch."
+      "text": "Welcome to Kettle Rock Light. Your two-person crew keeps the station working and guides supply ships past the rocks. Playing alone? Owen is your partner and helps with repairs. Start the generator, stop the leak, clear a ship by radio, then guide it with the beacon."
     },
     {
       "key": "survival.briefing.footer.0",
-      "text": "First, take a walkie from the House bench. Press B to see your current job."
+      "text": "First, use the LEFT stick to walk to the walkie on the House bench."
     },
     {
       "key": "survival.briefing.title.1",
@@ -2878,7 +2878,7 @@
     },
     {
       "key": "survival.briefing.footer.1",
-      "text": "Release the walkie at your right hip to clip it. Use its trigger to talk."
+      "text": "Your walkie returns to your right hip when released. Use its trigger to talk."
     },
     {
       "key": "survival.briefing.title.2",
@@ -2902,7 +2902,7 @@
     },
     {
       "key": "survival.board.loop",
-      "text": "Rest on F3 for the next watch."
+      "text": "Rest on Floor 3 for the next watch."
     },
     {
       "key": "survival.board.loss",
@@ -2976,6 +2976,9 @@
       "key": "lantern.unlimitedTeach",
       "text": "Flashlight: point the beam where you need to see. Unlimited power while testing."
     },
+    {"key": "survival.kit.walk", "text": "Push LEFT stick to walk to the walkie"},
+    {"key": "survival.kit.grip", "text": "Hand on walkie; HOLD SIDE GRIP"},
+    {"key": "companion.partnerLabel", "text": "OWEN — YOUR PARTNER"},
     {"key":"belt.wrench","text":"Wrench: release at your left-side clip. GRIP to take it back."},
     {"key":"belt.flashlight","text":"Flashlight: release at your left-front clip. GRIP to take it back."}
   ]

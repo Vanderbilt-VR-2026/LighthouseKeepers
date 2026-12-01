@@ -70,6 +70,12 @@ namespace LighthouseKeepers.Net.Tests {
    Assert.AreEqual(1,Floor(new Vector3(0,2.8f,0)),"The next floor should not appear halfway up the stairs.");
    Assert.AreEqual(2,Floor(new Vector3(0,3.3f,0)));Assert.AreEqual(3,Floor(new Vector3(0,6.6f,0)));Assert.AreEqual(4,Floor(new Vector3(0,9.9f,0)));
   }
+  [Test] public void WalkieGuidanceChangesNearTheBenchWithoutFlickeringAtTheBoundary(){
+   var m=T("ObjectiveHud").GetMethod("WalkieWithinReach");bool Near(bool wasNear,float distance)=>(bool)m.Invoke(null,new object[]{wasNear,distance});
+   Assert.False(Near(false,1.4f));Assert.True(Near(false,.8f));Assert.True(Near(true,1.1f));Assert.False(Near(true,1.4f));
+   StringAssert.Contains("LEFT stick",LighthouseKeepers.Core.PlayerStrings.Get("survival.kit.walk"));
+   StringAssert.Contains("SIDE GRIP",LighthouseKeepers.Core.PlayerStrings.Get("survival.kit.grip"));
+  }
   [Test] public void OwenGuidanceFollowsHisFloorAndPortableWalkieHasNoInventedFloor() {
    var root=new GameObject("Companion objective fixture");var actor=new GameObject("Owen fixture");
    var watch=root.AddComponent(T("WatchDemoController"));var companion=root.AddComponent(T("CrewCompanion"));

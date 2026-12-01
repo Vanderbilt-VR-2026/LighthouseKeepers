@@ -13,7 +13,7 @@ namespace LighthouseKeepers.WatchDemo
   ObjectiveInputIcon inputIcon;TMP_Text inputLabel;DirectorPresentation guidance;
   readonly ObjectiveRecallState recall=new();
   readonly ObjectiveTypewriter typewriter=new(),hintTypewriter=new();string typedHint;AudioSource typeSound;AudioClip typeClick;float nextTypeClick,priorityHintUntil;bool typingWasBlocked;
-  int recallHints;float nextRecallHint;int index=int.MinValue,day,cue;float changed,until,completeUntil;bool buttons,glance;string full="",pending;int nextIndex;
+  int recallHints,kitReminders;float nextRecallHint,nextKitReminder;int index=int.MinValue,day,cue;float changed,until,completeUntil;bool buttons,glance,nearWalkie;string full="",pending;int nextIndex;
 
   public static string WatchGateCaption=>string.Format(PlayerStrings.Get("integrated.watchGate"),Mathf.CeilToInt(MasterPassTuning.Current?MasterPassTuning.Current.watchStartGraceSeconds:45));
   public static string WrenchDownCaption=>PlayerStrings.Get("integrated.wrenchDown");
@@ -36,6 +36,7 @@ namespace LighthouseKeepers.WatchDemo
    return string.Format(KeeperStrings.Get(here==0&&target==1?"survival.nav.level":target>here?"survival.nav.up":"survival.nav.down"),target,place);
   }
   public static string FloorDirection(int target,int here,string gap=" ")=>target==0?KeeperStrings.Get("floor.house"):string.Format(PlayerStrings.Get(target>here?"integrated.floorUp":target<here?"integrated.floorDown":"integrated.floorHere"),target);
+  public static bool WalkieWithinReach(bool wasNear,float horizontalDistance)=>wasNear?horizontalDistance<=1.25f:horizontalDistance<.95f;
   public static string LocationLine(string where,int target,int here)=>string.IsNullOrEmpty(where)?"":target<0?where:where+" · "+FloorDirection(target,here);
   string FloorCaption(int value){int target=watch.State.Director!=null?watch.InstructionFloor((KeeperStep)value):StationFloor(value>=0?watch.State.Definition.tasks[value].stationId:"BED");return target<0?ObjectiveDirector.Location((KeeperStep)value):FloorDirection(target,watch.State.Survival?HereFloor():FloorAt(head.position.y));}
   void Place(){var q=ObjectiveHudSettings.Facing(head.rotation);root.SetPositionAndRotation(head.position+q*Vector3.forward*ObjectiveHudSettings.Distance,q);}
@@ -106,7 +107,7 @@ namespace LighthouseKeepers.WatchDemo
   public static bool RecallTeachingDue(int night,int previous,int current)=>night>=1&&previous!=current&&PlayerPrefs.GetInt("LK.Objective.BUsed.v2",0)==0;
   public static bool IdleRecallReminderDue(float now,float next,float changed,bool blocked)=>!blocked&&float.IsFinite(now)&&float.IsFinite(next)&&float.IsFinite(changed)&&now>=next&&now-changed>=30;
   public static void AcknowledgeRecallButton(){if(PlayerPrefs.GetInt("LK.Objective.BUsed.v2",0)!=0)return;PlayerPrefs.SetInt("LK.Objective.BUsed.v2",1);PlayerPrefs.Save();}
-  void Set(int value,string text){if(recallHints==0&&RecallTeachingDue(watch.State.Day,index,value)){recallHints++;tipUntil=Time.unscaledTime+5;}nextRecallHint=Time.unscaledTime+60;index=value;full=text;changed=Time.unscaledTime;typed=-1;completeUntil=0;if(watch.State.Survival){typewriter.Begin(full);task.text=full;task.maxVisibleCharacters=typewriter.Visible;}else task.maxVisibleCharacters=int.MaxValue;Reveal();}
+  void Set(int value,string text){if(recallHints==0&&RecallTeachingDue(watch.State.Day,index,value)){recallHints++;tipUntil=Time.unscaledTime+5;}if(value==(int)KeeperStep.GrabWalkie&&index!=value){kitReminders=0;nextKitReminder=Time.unscaledTime+14;}nextRecallHint=Time.unscaledTime+60;index=value;full=text;changed=Time.unscaledTime;typed=-1;completeUntil=0;if(watch.State.Survival){typewriter.Begin(full);task.text=full;task.maxVisibleCharacters=typewriter.Visible;}else task.maxVisibleCharacters=int.MaxValue;Reveal();}
   static AudioClip MakeTypeClick()
   {
    const int rate=24000,count=1440;var samples=new float[count];var random=new System.Random(481);
@@ -120,6 +121,7 @@ namespace LighthouseKeepers.WatchDemo
    if(watch.State.Scare.Active&&GetComponent<NightmareScene>() is NightmareScene scene)return scene.Instruction;
    var step=(KeeperStep)value;
    if(watch.State.Survival){
+    if(step==KeeperStep.GrabWalkie&&HereFloor()==0&&GetComponent<ArrivalEquipment>() is ArrivalEquipment kit&&kit.Target){var delta=kit.Target.position-head.position;delta.y=0;nearWalkie=WalkieWithinReach(nearWalkie,delta.magnitude);return KeeperStrings.Get(nearWalkie?"survival.kit.grip":"survival.kit.walk");}
     var partnerStep=watch.PartnerInstruction;var travelStep=step==KeeperStep.HelpPartner&&partnerStep!=KeeperStep.None?partnerStep:step;
     int target=watch.InstructionFloor(travelStep);string travel=SurvivalTravel(travelStep,target,HereFloor());if(travel.Length>0)return travel;
     if(step==KeeperStep.HelpPartner){string job=ObjectiveDirector.Job(partnerStep),key=job==WatchState.GeneratorStation?"generator":job==WatchState.PipeStation?"pipe":job==WatchState.RadioStation?"radio":job==WatchState.BeaconStation||job=="SHIP"?"beacon":"";if(key.Length>0)return KeeperStrings.Get("survival.partner."+key);}
@@ -139,6 +141,7 @@ namespace LighthouseKeepers.WatchDemo
    }
    if(s.Director!=null&&current==index&&Title(current)!=full&&completeUntil<=0)Set(current,Title(current));
    if(completeUntil>0&&Time.unscaledTime>=completeUntil)Set(nextIndex,pending??Title(current));
+   if(s.Survival&&(KeeperStep)current==KeeperStep.GrabWalkie&&kitReminders<2&&!watch.ObjectivePresentationBlocked&&Time.unscaledTime>=nextKitReminder){kitReminders++;nextKitReminder=Time.unscaledTime+14;RevealFor(5);}
    bool nag=!s.Failed&&PromptWrenchDown(s.Repaired,watch.LocalWrenchHeld);
    if(nag&&!nagging&&!radio)ShowNote(WrenchDownCaption,7);nagging=nag;
    if(wakePending&&!watch.Sleeping&&!watch.ObjectivePresentationBlocked){wakePending=false;if(!radio||HarborRadio.TonightCue(s)==0)ShowNote(TonightCaption(Title(current),FloorCaption(current)),5,true);else Reveal(5,true);}
@@ -183,7 +186,7 @@ namespace LighthouseKeepers.WatchDemo
    var nightmare=GetComponent<NightmareScene>();bool nightmareLine=s.Scare.Active&&nightmare;
    var lesson=watch.GetComponent<PossessionLesson>();bool sceneLine=s.Recovery.LessonActive&&lesson;
    var auth=watch.GetComponent<RadioAuthentication>();bool authLine=!sceneLine&&auth&&auth.Visible;
-   var helper=watch.GetComponent<CrewCompanion>();bool helperLine=!sceneLine&&helper&&helper.Active&&helper.ReportActive;
+   var helper=watch.GetComponent<CrewCompanion>();bool helperLine=!sceneLine&&helper&&helper.Active&&helper.ReportActive&&(!s.Survival||(KeeperStep)current!=KeeperStep.GrabWalkie);
    bool showVoice=!nightmareLine&&!helperLine&&!sceneLine&&!authLine&&radio&&(HarborSubtitleSettings.Enabled||radio.CaptionsOnly)&&radio.SubtitleAlpha>0;
    bool remembered=recalling&&radio&&!string.IsNullOrEmpty(radio.LastCaption);
    string words=remembered?radio.LastCaption:showVoice?radio.Subtitle:"";
@@ -211,7 +214,7 @@ namespace LighthouseKeepers.WatchDemo
    float alpha=remembered?Mathf.Clamp01((recall.Until-Time.unscaledTime)/.8f):showVoice?radio.SubtitleAlpha:1;
    bool urgent=showVoice&&radio.DangerSubtitle;
    subtitle.color=urgent?new Color(1,.78f,.42f,alpha):new Color(.98f,.98f,.94f,alpha);
-   speakerTag.text=nightmareLine?nightmare.Speaker:sceneLine?lesson.Speaker:equipmentHint?"":helperLine?KeeperStrings.Get("companion.name"):authLine?auth.Speaker:remembered?radio.LastSpeaker:showVoice?KeeperStrings.Get(urgent?"subtitle.dangerSpeaker":"subtitle.speaker"):"";speakerTag.alpha=alpha;
+   speakerTag.text=nightmareLine?nightmare.Speaker:sceneLine?lesson.Speaker:equipmentHint?"":helperLine?KeeperStrings.Get(s.Survival?"companion.partnerLabel":"companion.name"):authLine?auth.Speaker:remembered?radio.LastSpeaker:showVoice?KeeperStrings.Get(urgent?"subtitle.dangerSpeaker":"subtitle.speaker"):"";speakerTag.alpha=alpha;
    subtitleBacking.gameObject.SetActive(display.Length>0);subtitleBacking.color=new Color(.012f,.018f,.023f,.8f*alpha);
 
    float dangerLevel=s.Survival?s.WaterDanger:s.Danger;

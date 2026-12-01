@@ -55,10 +55,15 @@ namespace LighthouseKeepers.Net.Tests
    var step=Type.GetType("LighthouseKeepers.WatchDemo.KeeperStep, Assembly-CSharp",true);
    string Title(string name)=>(string)Call(hud,"Title",Convert.ToInt32(Enum.Parse(step,name)));
    var task=(TMPro.TMP_Text)hud.GetType().GetField("task",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(hud);
-   foreach(var text in new[]{"Go to the House — walkie on the bench","Go UP to Floor 2 — generator room","Go DOWN to Floor 1 — pipe room","GRIP and hold the red valve for your partner","HOLD GRIP on START ASSIST while partner pulls","At the bunk, press GRIP to sleep"}){
+   foreach(var text in new[]{PlayerStrings.Get("survival.kit.walk"),PlayerStrings.Get("survival.kit.grip"),"Go UP to Floor 2 — generator room","Go DOWN to Floor 1 — pipe room","GRIP and hold the red valve for your partner","HOLD GRIP on START ASSIST while partner pulls","At the bunk, press GRIP to sleep"}){
     task.text=text;task.maxVisibleCharacters=int.MaxValue;task.ForceMeshUpdate();
     Assert.False(task.isTextTruncated,"Objective must fit: "+text);Assert.LessOrEqual(task.textInfo.lineCount,2,"Objective must use at most two lines: "+text);
    }
+   var kit=Find("ArrivalEquipment");var target=Get<Transform>(kit,"Target");Assert.NotNull(target);
+   rig.MoveCameraToWorldLocation(new Vector3(target.position.x+1.5f,1.6f,target.position.z));Physics.SyncTransforms();yield return null;
+   Assert.AreEqual(PlayerStrings.Get("survival.kit.walk"),Title("GrabWalkie"));
+   rig.MoveCameraToWorldLocation(new Vector3(target.position.x+.5f,1.6f,target.position.z));Physics.SyncTransforms();yield return null;
+   Assert.AreEqual(PlayerStrings.Get("survival.kit.grip"),Title("GrabWalkie"));
    rig.MoveCameraToWorldLocation(new Vector3(0,1.6f,-7));Physics.SyncTransforms();yield return null;
    Assert.AreEqual("Go UP to Floor 2 — generator room",Title("Fuel"));
    rig.MoveCameraToWorldLocation(new Vector3(0,4.9f,0));Physics.SyncTransforms();yield return null;
