@@ -17,6 +17,7 @@ namespace LighthouseKeepers.WatchDemo
         public KeeperGameMode Mode {get;}
         public bool Survival=>Mode==KeeperGameMode.Survival;
         public bool SurvivalPractice=>Survival&&Day==1&&SurvivalTuning.Current.firstDayPractice;
+        public bool NeedsGeneratorIntroduction=>Survival&&Day==1&&!IsDone(GeneratorStation);
         public float FloodHeightCap=>SurvivalPractice?SurvivalTuning.Current.practiceWaterCap:Tutorial?Master.tutorialFloodCap:float.PositiveInfinity;
         public float BeamTolerance=>Survival?SurvivalTuning.Current.Beam(Day):Sprint5.BeamTolerance(Day);
         public S4Tuning Tuning {get;}
@@ -44,7 +45,8 @@ namespace LighthouseKeepers.WatchDemo
         void BeaconChanged(){if(resetting)return;if(BeaconShining){BeaconDarkElapsed=0;if(!IsPending(BeaconStation))FinishJob(BeaconStation);}Changed?.Invoke();}
         public bool PrimeEngine()=>!TimedStarter&&!ReadOnly&&!Failed&&Engine!=null&&Engaged(Engine.Prime());
         public bool SetChoke(bool closed)=>!TimedStarter&&!ReadOnly&&!Failed&&Engine!=null&&Engaged(Engine.SetChoke(closed));
-        public void PourFuel(float seconds){if(!ReadOnly&&!Failed&&Engine!=null){float before=Engine.Fuel;Engine.Pour(seconds);if(Engine.Fuel>before)EngageWatch();if(Campaign&&Engine.Settled&&!IsPending(GeneratorStation)&&!FuelJobPending)FinishJob(GeneratorStation);}}
+        public void PourFuel(float seconds){if(!ReadOnly&&!Failed&&Engine!=null){float before=Engine.Fuel;Engine.Pour(seconds);if(Engine.Fuel>before)EngageWatch();if(Campaign&&Engine.Settled&&!IsPending(GeneratorStation)&&!FuelJobPending&&!NeedsGeneratorIntroduction)FinishJob(GeneratorStation);}}
+        public bool CompleteGeneratorIntroduction(){if(ReadOnly||Failed||!NeedsGeneratorIntroduction||!Repaired||Engine?.Running!=true)return false;FinishJob(GeneratorStation);return true;}
         void EngineChanged()
         {
             if(resetting)return;
@@ -52,7 +54,7 @@ namespace LighthouseKeepers.WatchDemo
             bool wasPowered=Power==PowerState.On;
             if(Engine.Running)StartAssist.Reset();
             Power=Engine.Running?PowerState.On:PowerState.Off;
-            if(Engine.Settled&&!IsPending(GeneratorStation)&&!FuelJobPending)FinishJob(GeneratorStation);
+            if(Engine.Settled&&!IsPending(GeneratorStation)&&!FuelJobPending&&!NeedsGeneratorIntroduction)FinishJob(GeneratorStation);
             else if(!Engine.Running&&Array.Exists(Definition.tasks,t=>t.stationId==GeneratorStation))faults.Add(GeneratorStation);
             if(Campaign&&!Engine.Running)AdvanceSchedule();
             if(Day3Balance)

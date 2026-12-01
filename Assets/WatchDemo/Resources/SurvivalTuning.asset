@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LighthouseKeepers.WatchDemo.SurvivalTuning
   soloFlood: 1
   crewFlood: 1.1
-  floodIncreasePerDay: 0.08
+  floodIncreasePerDay: 0.04
   firstBeamDegrees: 14
   minimumBeamDegrees: 4
   aimDifficultyPerDay: 0.18
@@ -24,6 +24,9 @@ MonoBehaviour:
   approachSeconds: 45
   passageSeconds: 30
   initialFuel: 0.05
+  tutorialFuel: 1
+  generatorVisitRadius: 2
+  generatorVisitSeconds: 8
   repairedSeepPerSecond: 0.0006
   firstDayFloodCushion: 0.4
   secondDayFloodCushion: 0.9

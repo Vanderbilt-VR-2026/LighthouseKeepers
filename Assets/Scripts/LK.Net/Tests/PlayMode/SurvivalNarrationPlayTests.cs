@@ -60,7 +60,7 @@ namespace LighthouseKeepers.Net.Tests
    var step=Type.GetType("LighthouseKeepers.WatchDemo.KeeperStep, Assembly-CSharp",true);
    string Title(string name)=>(string)Call(hud,"Title",Convert.ToInt32(Enum.Parse(step,name)));
    var task=(TMPro.TMP_Text)hud.GetType().GetField("task",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(hud);
-   foreach(var text in new[]{PlayerStrings.Get("survival.kit.walk"),PlayerStrings.Get("survival.kit.grip"),"Go UP to Floor 2 — generator room","Go DOWN to Floor 1 — pipe room","GRIP and hold the red valve for your partner","HOLD GRIP on START ASSIST while partner pulls","At the bunk, press GRIP to sleep"}){
+   foreach(var text in new[]{PlayerStrings.Get("survival.kit.walk"),PlayerStrings.Get("survival.kit.grip"),PlayerStrings.Get("survival.guide.generator"),"Go UP to Floor 2 — generator room","Go DOWN to Floor 1 — pipe room","GRIP and hold the red valve for your partner","HOLD GRIP on START ASSIST while partner pulls","At the bunk, press GRIP to sleep"}){
     task.text=text;task.maxVisibleCharacters=int.MaxValue;task.ForceMeshUpdate();
     Assert.False(task.isTextTruncated,"Objective must fit: "+text);Assert.LessOrEqual(task.textInfo.lineCount,2,"Objective must use at most two lines: "+text);
    }
@@ -90,11 +90,11 @@ namespace LighthouseKeepers.Net.Tests
    WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
    yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return null;
    var view=Find("WatchDemoController");var briefing=Find("InWorldBriefing");if(briefing)Call(Get<object>(briefing,"Folder"),"Skip");
-   var state=Get<object>(view,"State");var lighting=Find("LanternRoomLighting");Assert.NotNull(lighting);yield return null;
+   var state=Get<object>(view,"State");var lighting=Find("LanternRoomLighting");Assert.NotNull(lighting);var engine=Get<object>(state,"Engine");Call(engine,"Reset",1f,0f,false);yield return null;
    var bulbs=(System.Collections.Generic.List<Renderer>)lighting.GetType().GetField("bulbs",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(lighting);
    Assert.AreEqual(5,bulbs.Count);var block=new MaterialPropertyBlock();bulbs[2].GetPropertyBlock(block);float dark=block.GetColor("_BaseColor").r;
    int lights=UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).Length;
-   var engine=Get<object>(state,"Engine");Call(engine,"Reset",1f,0f,true);yield return null;
+   Call(engine,"Reset",1f,0f,true);yield return null;
    Assert.True((bool)Call(state,"HasPower",PowerCircuit.Lights));bulbs[2].GetPropertyBlock(block);float powered=block.GetColor("_BaseColor").r;
    Assert.Greater(powered,dark*5,"The powered F2 bulb must visibly brighten.");
    var emergency=Find("EmergencyLighting");Assert.NotNull(emergency);
@@ -154,6 +154,18 @@ namespace LighthouseKeepers.Net.Tests
    Assert.True(Get<bool>(briefing,"IsOpen"));Assert.False(Get<bool>(state,"BriefingHeld"),"Reopening is local and must not pause a crew's watch.");
    double before=Get<double>(state,"Elapsed");Call(state,"Tick",1d);Assert.Greater(Get<double>(state,"Elapsed"),before);
    Call(Get<object>(briefing,"Folder"),"Skip");yield return null;Assert.False(Get<bool>(briefing,"IsOpen"));
+  }
+  [UnityTest] public IEnumerator FirstDayVisitsTheRunningGeneratorAfterThePipe()
+  {
+   WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
+   yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return null;
+   var view=Find("WatchDemoController");var state=Get<object>(view,"State");var briefing=Find("InWorldBriefing");Call(Get<object>(briefing,"Folder"),"Skip");
+   var engine=Get<object>(state,"Engine");Assert.True(Get<bool>(engine,"Running"));Assert.True(Get<bool>(state,"NeedsGeneratorIntroduction"));
+   Assert.True((bool)Call(state,"CompleteRepair"));var generator=Find("WatchGenerator");var rig=UnityEngine.Object.FindAnyObjectByType<XROrigin>();
+   rig.MoveCameraToWorldLocation(generator.transform.position+new Vector3(0,1.5f,-.5f));Physics.SyncTransforms();
+   yield return new WaitForSeconds(8.5f);
+   Assert.False(Get<bool>(state,"NeedsGeneratorIntroduction"),"Approaching the running generator should finish the shared introduction.");
+   Assert.True(Get<bool>(engine,"Running"),"The tutorial must not stop the generator.");
   }
  }
 }

@@ -2862,7 +2862,7 @@
     },
     {
       "key": "survival.briefing.body.0",
-      "text": "Welcome to Kettle Rock Light. Your two-person crew keeps the station working and guides supply ships past the rocks. Playing alone? Owen is your partner and helps with repairs. Start the generator, stop the leak, clear a ship by radio, then guide it with the beacon."
+      "text": "Welcome to Kettle Rock Light. Your two-person crew keeps the station working and guides supply ships past the rocks. Playing alone? Owen is your partner. The generator is running, but the pipe is leaking. Fix it, then use the radio and beacon to guide a ship."
     },
     {
       "key": "survival.briefing.footer.0",
@@ -2874,7 +2874,7 @@
     },
     {
       "key": "survival.briefing.body.1",
-      "text": "<b>FLOOR 1 · PIPE AND PUMP</b>\nHold the red valve while your partner tightens the bolts.\n<b>FLOOR 2 · GENERATOR</b>\nFill the tank. One holds START ASSIST while the other pulls.\n<b>FLOOR 3 · BEDROOM</b>\nWhen work is done, GRIP by a bunk to rest.\n<b>FLOOR 4 · RADIO AND BEACON</b>\nShare the House code, clear the ship, then aim the beacon outside."
+      "text": "<b>FLOOR 1 · PIPE AND PUMP</b>\nHold the red valve while your partner tightens the bolts.\n<b>FLOOR 2 · GENERATOR</b>\nIt powers the station. If it stops, refuel and start it together.\n<b>FLOOR 3 · BEDROOM</b>\nWhen work is done, GRIP by a bunk to rest.\n<b>FLOOR 4 · RADIO AND BEACON</b>\nShare the House code, clear the ship, then aim the beacon outside."
     },
     {
       "key": "survival.briefing.footer.1",
@@ -2976,6 +2976,9 @@
       "key": "lantern.unlimitedTeach",
       "text": "Flashlight: point the beam where you need to see. Unlimited power while testing."
     },
+    {"key": "survival.guide.generator", "text": "If stopped: fuel, hold assist, pull on GREEN"},
+    {"key": "companion.firstPipeWorker", "text": "I'll tighten the pipe on Floor 1. Hold the red valve for me."},
+    {"key": "companion.firstPipeHolder", "text": "Take the wrench to the pipe on Floor 1. I'll hold the red valve."},
     {"key": "survival.kit.walk", "text": "Push LEFT stick to walk to the walkie"},
     {"key": "survival.kit.grip", "text": "Hand on walkie; HOLD SIDE GRIP"},
     {"key": "companion.partnerLabel", "text": "OWEN — YOUR PARTNER"},

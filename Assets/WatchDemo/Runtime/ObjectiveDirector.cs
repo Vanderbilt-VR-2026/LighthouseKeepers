@@ -142,6 +142,7 @@ namespace LighthouseKeepers.WatchDemo
                 return;
             }
             if(!state.HasPower(PowerCircuit.Pump)){First=BreakerStep(PowerCircuit.Pump);if(actorB!=0)Second=First;return;}
+            if(state.NeedsGeneratorIntroduction){First=KeeperStep.CheckFuel;if(actorB!=0)Second=First;return;}
             if(state.Tutorial&&state.IsPending(WatchState.GeneratorStation)){First=KeeperStep.CheckFuel;if(actorB!=0)Second=First;return;}
             if(state.Tutorial&&(!state.IsDone(WatchState.BeaconStation)||state.IsPending(WatchState.BeaconStation))){First=BeaconStep();if(First==KeeperStep.None)First=KeeperStep.BeaconLight;if(actorB!=0)Second=First;return;}
             if(state.Tutorial&&state.IsPending(WatchState.RadioStation)){First=KeeperStep.RadioPower;if(actorB!=0)Second=First;return;}

@@ -4,7 +4,9 @@ The user wants the briefing easy to re-read and an introductory Day 1 with the g
 
 Done: the watch menu's existing **READ THE DUTY BRIEFING** action now appears prominently on the main page, with the controls page explaining how to reopen it. Reopening is local and does not pause the watch. Muted tests: 26/26 focused Edit Mode and 2/2 Play Mode, including reopening and continuing the clock.
 
-Next: implement the staged Survival day definitions and the on-site generator introduction while keeping Day 1 powered, then verify solo and co-op host snapshots, radio/ship/bed progression and later-day flood increase. Re-enable only accurate recordings if their timing and captions are verified. Bump the network version for changed synchronized rules. Build after verification; the Quest is currently in an active game, so do not interrupt it or launch automatically.
+Day 1 now starts with the generator running and the pipe leaking. After the pipe, the crew visits the working generator for an explanation, then learns the radio, beacon, ship and bunk. Day 2 starts with the generator and pipe broken; Day 3 adds radio and beacon faults. From Day 4, the base flood rate rises by four percentage points per day; Day 1 remains protected practice. The host owns progression and the existing task snapshot carries it. Source protocol: **LK-S5-SURVIVALTUTORIAL1 / LK-Lab-Coop-v62**; both keepers must update together. Muted checks: 98/98 focused Edit Mode, 6/6 staged Play Mode. A generator visit is an explanation, not a hands-on restart: the actual restart is introduced on Day 2.
+
+Next: re-enable only accurate human-recorded lines with relevant, spaced triggers, then rerun focused tests, verify live solo/co-op progression, build and update PR #89. The Quest is connected but currently running the game: do not interrupt it or launch automatically.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3

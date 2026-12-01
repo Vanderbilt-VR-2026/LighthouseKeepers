@@ -101,8 +101,11 @@ namespace LighthouseKeepers.WatchDemo {
     CheckRoute();return;
    }
    if(command==CompanionCommand.Wait){Release();if(statusKey!="companion.blocked")statusKey="companion.wait";return;}
-   if((s.Day>1||s.Survival)&&!dutyExplained&&!s.Recovery.LessonActive&&!s.Recovery.AnyDown){dutyExplained=true;Report(KeeperStrings.Get(Duty==CrewDuty.Machinist?"companion.dutyMachinist":"companion.dutyLightkeeper"));}
+   if((s.Day>1||s.Survival)&&!dutyExplained&&!s.Recovery.LessonActive&&!s.Recovery.AnyDown){dutyExplained=true;Report(KeeperStrings.Get(s.Survival&&s.Day==1?(Duty==CrewDuty.Machinist?"companion.firstPipeWorker":"companion.firstPipeHolder"):Duty==CrewDuty.Machinist?"companion.dutyMachinist":"companion.dutyLightkeeper"));}
    bool support=command==CompanionCommand.Work||command==CompanionCommand.Help;
+   // Follow the player to the generator lesson instead of completing the next
+   // station off-screen while the first watch is still being introduced.
+   if(s.NeedsGeneratorIntroduction&&s.Repaired){if(holding||workStep!=KeeperStep.None)Release();support=false;}
    if(support&&AssistEngine()){CheckRoute();return;}
    if(support&&WorkStation()){CheckRoute();return;}
    if(support&&s.Pressure?.CrewRequired==true&&!s.Repaired&&valve&&(watch.CurrentInstruction==KeeperStep.TightenBolt||Vector3.Distance(head.position,valve.transform.position)<3)){
