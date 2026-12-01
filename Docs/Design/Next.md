@@ -8,13 +8,16 @@ Walkie pickup now uses a larger solid collider that the Quest near-hand caster c
 
 Two muted Editors joined over Photon and each grabbed, auto-clipped, re-gripped and re-clipped a separate walkie; both peers retained the correct ownership. Staged generator/valve, flood and guest restart also passed. A final Play Mode run passed 5/5, and full Edit Mode passed 724/729 with the same five prior failures. Inspected opening screenshots confirm the walk/grip instructions, and the partner-job line is hidden until pickup. [Evidence](../Verification/S5/HallwayStart/README.md).
 
-Next: build the Quest APK. Do not interrupt an active Quest playtest or launch the game without the user's request.
+The verified Quest APK `Builds/LighthouseKeepers-SurvivalStart-d0df8a7b.apk` was built from clean source `d0df8a7b`. SHA-256: `25bff8208ac01cbe19b79e48c076f7e8d676d3ae628e4502b28e743ae4462d63`. It has not been installed because the Quest was in an open play session. [Evidence](../Verification/S5/HallwayStart/README.md).
+
+Next: when the user finishes that session, install the APK and verify its installed hash, without launching it. Ask a first-time player to try the opening without coaching; check the source of the reported loud audio and the perceived hand size. Both players need the v61 build for co-op.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
 git status --short --branch
 # Before every Editor Play/test: UnityEditor.EditorUtility.audioMasterMute=true
 /Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb install -r Builds/LighthouseKeepers-SurvivalStart-d0df8a7b.apk
 ```
 
 DEVICE CHECKS PENDING: first-time left-stick and side-grip learning, physical walkie reach/holster/regrab, Owen introduction and role handoff, hand size, full solo/two-human run, powered-room brightness and sustained Quest performance.
