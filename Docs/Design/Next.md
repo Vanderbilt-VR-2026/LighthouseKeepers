@@ -10,14 +10,14 @@ Selected existing human recordings now cover the first wrench stroke, pipe repai
 
 Two muted Editors joined a real Photon crew and received the same pipe-repair voice cue. With staged station actions and test-teleported rigs they completed the shared generator visit, radio, ship and bunk votes into Days 2 and 3. A follow-up makes the generator visit explicitly say to walk up and stay together. The floor guide names the two-person restart, the wrench recording waits until the tool is held at the pipe, and Owen's pipe message clears when the repair is complete. Final focused checks: 55/55 Edit Mode and 8/8 Play Mode. Full Edit Mode: 727/732, the same five known failures. [Evidence](../Verification/S5/SurvivalTutorial/README.md). This is not a physical or full human playthrough.
 
-Inspected the reopened briefing and generator-instruction captures; the staged camera is obstructed, so headset room visibility is still pending. The verified Quest release APK was built from clean source `76576df9` at `Builds/LighthouseKeepers-SurvivalTutorial-76576df9.apk`, SHA-256 `e04152878fcc12c9b33523aef38cc5a813704cce71cfce0693274d622e70e25f`. PR #89 is updated. The Quest was connected but a game session was active, so the new APK was not installed or launched. Install only after the session is finished.
+Inspected the reopened briefing and generator-instruction captures; the staged camera is obstructed, so headset room visibility is still pending. The verified Quest release APK was built from clean source `76576df9` at `Builds/LighthouseKeepers-SurvivalTutorial-76576df9.apk`, SHA-256 `e04152878fcc12c9b33523aef38cc5a813704cce71cfce0693274d622e70e25f`. PR #89 is updated. At the user's request, the APK was installed on the Quest 3 and its installed hash matched. The game was not launched. Next: headset playtest the first three days and briefing recall.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
 git status --short --branch
 # Mute each Editor before Play/test: UnityEditor.EditorUtility.audioMasterMute=true
 /Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
-# Once the current game session is finished; installation will close it:
+# To reinstall the verified APK:
 /Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb install -r Builds/LighthouseKeepers-SurvivalTutorial-76576df9.apk
 ```
 
