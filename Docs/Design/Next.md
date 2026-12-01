@@ -6,7 +6,9 @@ Done: the watch menu's existing **READ THE DUTY BRIEFING** action now appears pr
 
 Day 1 now starts with the generator running and the pipe leaking. After the pipe, the crew visits the working generator for an explanation, then learns the radio, beacon, ship and bunk. Day 2 starts with the generator and pipe broken; Day 3 adds radio and beacon faults. From Day 4, the base flood rate rises by four percentage points per day; Day 1 remains protected practice. The host owns progression and the existing task snapshot carries it. Source protocol: **LK-S5-SURVIVALTUTORIAL1 / LK-Lab-Coop-v62**; both keepers must update together. Muted checks: 98/98 focused Edit Mode, 6/6 staged Play Mode. A generator visit is an explanation, not a hands-on restart: the actual restart is introduced on Day 2.
 
-Next: re-enable only accurate human-recorded lines with relevant, spaced triggers, then rerun focused tests, verify live solo/co-op progression, build and update PR #89. The Quest is connected but currently running the game: do not interrupt it or launch automatically.
+Selected existing human recordings now cover the first wrench stroke, pipe repair, a slipped valve, an incorrect code, ship sighting, water danger, early bed, end-of-work and flood loss. The host sends the existing cue/age snapshot; obsolete primer/choke, countdown, routine status, ship-pass and the uncertain P7 valve recording stay off. Lines wait for voice chat and stale instructions are discarded; typed instructions remain. Muted tests: 72/72 voice/controls Edit Mode, 6/6 Play Mode, and 21/21 staged Survival/voice tests including solo and two-keeper state progression through Day 4. These are staged, not full human playthroughs.
+
+Next: verify live solo/co-op progression and shared speech, run final regression, build and update PR #89. The Quest is connected but currently running the game: do not interrupt it or launch automatically.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3

@@ -28,7 +28,7 @@ namespace LighthouseKeepers.Net.Tests
    hadBriefing=PlayerPrefs.HasKey(CrewBriefing.Preference);priorBriefing=PlayerPrefs.GetInt(CrewBriefing.Preference);priorMode=WatchModeSelection.Selected;yield return null;
   }
   [UnityTearDown] public IEnumerator Cleanup(){if(hadBriefing)PlayerPrefs.SetInt(CrewBriefing.Preference,priorBriefing);else PlayerPrefs.DeleteKey(CrewBriefing.Preference);PlayerPrefs.Save();WatchModeSelection.Selected=priorMode;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;yield return null;}
-  [UnityTest] public IEnumerator FloodWarningStaysVisibleWithoutOldNarration()
+  [UnityTest] public IEnumerator FloodWarningStaysVisibleWithTheMatchingRecordedWarning()
   {
 #if UNITY_EDITOR
    UnityEditor.EditorUtility.audioMasterMute=true;
@@ -42,12 +42,15 @@ namespace LighthouseKeepers.Net.Tests
    var flood=Find("FloodController");Assert.NotNull(flood);Call(flood,"SetHeight",.30f);
    var radio=Find("HarborRadio");Assert.NotNull(radio);
    for(int i=0;i<120&&Get<float>(state,"WaterDanger")<.5f;i++)yield return null;
-   Assert.GreaterOrEqual(Get<float>(state,"WaterDanger"),.5f);Assert.AreEqual(0,Get<int>(radio,"Cue"));Assert.True(Get<bool>(radio,"CaptionsOnly"));
+   Assert.GreaterOrEqual(Get<float>(state,"WaterDanger"),.5f);
+   for(int i=0;i<120&&Get<int>(radio,"Cue")!=27;i++)yield return null;
+   Assert.AreEqual(27,Get<int>(radio,"Cue"));Assert.False(Get<bool>(radio,"CaptionsOnly"));
    var intercom=radio.GetType().GetField("intercom",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(radio);
    Assert.NotNull(intercom,"The normal world-space PA should be present.");
    var sources=(AudioSource[])intercom.GetType().GetField("voice",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(intercom);
-   yield return new WaitForSecondsRealtime(.4f);
-   foreach(var source in sources)Assert.False(source.isPlaying,"Survival should not play old Harbor Master recordings.");
+   yield return new WaitForSecondsRealtime(.5f);
+   foreach(var source in sources)Assert.True(source.isPlaying,"The matching recorded warning should play through the PA.");
+   Assert.AreEqual(PlayerStrings.Get("radio.27"),Get<string>(radio,"Subtitle"));
    var tracker=GameObject.Find("Transient objective tracker");Assert.NotNull(tracker);
    var warning=tracker.transform.Find("Danger cause");Assert.True(warning.gameObject.activeSelf);Assert.AreEqual("HIGH WATER",warning.GetComponent<TMPro.TMP_Text>().text);
   }
