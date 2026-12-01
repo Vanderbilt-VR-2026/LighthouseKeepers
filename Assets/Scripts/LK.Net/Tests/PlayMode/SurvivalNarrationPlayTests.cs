@@ -54,6 +54,11 @@ namespace LighthouseKeepers.Net.Tests
    var hud=Find("ObjectiveHud");var rig=UnityEngine.Object.FindAnyObjectByType<XROrigin>();Assert.NotNull(hud);Assert.NotNull(rig);
    var step=Type.GetType("LighthouseKeepers.WatchDemo.KeeperStep, Assembly-CSharp",true);
    string Title(string name)=>(string)Call(hud,"Title",Convert.ToInt32(Enum.Parse(step,name)));
+   var task=(TMPro.TMP_Text)hud.GetType().GetField("task",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(hud);
+   foreach(var text in new[]{"Go to the House — walkie on the bench","Go UP to Floor 2 — generator room","Go DOWN to Floor 1 — pipe room","GRIP and hold the red valve for your partner","HOLD GRIP on START ASSIST while partner pulls","At the bunk, press GRIP to sleep"}){
+    task.text=text;task.maxVisibleCharacters=int.MaxValue;task.ForceMeshUpdate();
+    Assert.False(task.isTextTruncated,"Objective must fit: "+text);Assert.LessOrEqual(task.textInfo.lineCount,2,"Objective must use at most two lines: "+text);
+   }
    rig.MoveCameraToWorldLocation(new Vector3(0,1.6f,-7));Physics.SyncTransforms();yield return null;
    Assert.AreEqual("Go UP to Floor 2 — generator room",Title("Fuel"));
    rig.MoveCameraToWorldLocation(new Vector3(0,4.9f,0));Physics.SyncTransforms();yield return null;
@@ -80,9 +85,19 @@ namespace LighthouseKeepers.Net.Tests
    var engine=Get<object>(state,"Engine");Call(engine,"Reset",1f,0f,true);yield return null;
    Assert.True((bool)Call(state,"HasPower",PowerCircuit.Lights));bulbs[2].GetPropertyBlock(block);float powered=block.GetColor("_BaseColor").r;
    Assert.Greater(powered,dark*5,"The powered F2 bulb must visibly brighten.");
+   var emergency=Find("EmergencyLighting");Assert.NotNull(emergency);
+   var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+   var materials=(System.Collections.Generic.List<Material>)emergency.GetType().GetField("materials",flags).GetValue(emergency);
+   var rooms=(System.Collections.Generic.List<int>)emergency.GetType().GetField("rooms",flags).GetValue(emergency);
+   var proximity=(System.Collections.Generic.List<int>)emergency.GetType().GetField("bulbProximity",flags).GetValue(emergency);
+   for(int room=1;room<=4;room++){
+    float litSurface=0;for(int i=0;i<materials.Count;i++)if(rooms[i]==room&&proximity[i]>0&&materials[i].HasProperty("_EmissionColor"))litSurface=Mathf.Max(litSurface,materials[i].GetColor("_EmissionColor").maxColorComponent);
+    Assert.Greater(litSurface,.001f,"Surfaces near the powered Floor "+room+" bulb should receive a visible lift.");
+   }
    Assert.AreEqual(lights,UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).Length,"Power restoration must not create additional realtime lights.");
    Call(engine,"Reset",1f,0f,false);yield return null;bulbs[2].GetPropertyBlock(block);
    Assert.That(block.GetColor("_BaseColor").r,Is.EqualTo(dark).Within(.001f));
+   for(int i=0;i<materials.Count;i++)if(rooms[i]==2&&materials[i].HasProperty("_EmissionColor"))Assert.Less(materials[i].GetColor("_EmissionColor").maxColorComponent,.001f,"The lift must turn off during blackout.");
   }
  }
 }

@@ -1,17 +1,18 @@
 # Active checkpoint — Survival playtest clarity (#141)
 
-The Survival briefing welcomes the crew and lists Floors 1–4 in order. The objective directs each player to the right floor before showing the control action; it identifies the pipe valve, generator, partner work and gripping the bunk. Grabbing a walkie displays the existing right-hip clip instruction. Survival now uses the existing first-time typed instructions and typewriter sound without the mismatched Harbor Master recordings; Campaign is unchanged. Powered bulbs and their existing baked light are brighter without adding realtime lights.
+The Survival briefing welcomes the crew and lists Floors 1–4 in order. The objective directs each player to the right floor before showing the control action; it identifies the pipe valve, generator, partner work and gripping the bunk. Grabbing a walkie displays the existing right-hip clip instruction. Survival now uses the existing first-time typed instructions and typewriter sound without the mismatched Harbor Master recordings; Campaign is unchanged. Powered bulbs and nearby textured surfaces are brighter without adding realtime lights; the tracker now fits the longer directions on two lines.
 
-Network versions: **LK-S5-SURVIVALGUIDE1 / LK-Lab-Coop-v60**; both players need the same build. Muted Edit Mode: 82/82 focused and 723/728 full, with the same five failures as the prior baseline. Muted Play Mode: 5/5 focused (navigation, bunk, belt hint, bulb, warning, recall and lobby). [Verification](../Verification/S5/SurvivalClarity/README.md).
+Network versions: **LK-S5-SURVIVALGUIDE1 / LK-Lab-Coop-v60**; both players need the same build. Muted Edit Mode: 82/82 focused and 723/728 full, with the same five failures as the prior baseline. Muted Play Mode: 5/5 focused (navigation, bunk, belt hint, bulb, warning, recall and lobby), plus 4/4 after the layout and lighting refinement. A staged two-Editor Photon crew passed paired generator/valve, flood and guest retry with old narration silent on both. [Verification](../Verification/S5/SurvivalClarity/README.md).
 
-Next: run the two-Editor Photon regression with both Editors muted, build the release APK, and install only when the Quest is connected and no play session is running. Do not launch it without the user's request.
+Next: build the release APK and install only when the Quest is connected and no play session is running. Do not launch it without the user's request.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
 git status --short --branch
 # Before every Play/test: UnityEditor.EditorUtility.audioMasterMute=true
 /Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
-python3 /tmp/lk-survival-guide-build.py
+LK_APK_OUTPUT="$PWD/Builds/LighthouseKeepers-SurvivalGuide-$(git rev-parse --short=8 HEAD).apk" \
+  /Applications/Unity/Hub/Editor/6000.3.23f1/Unity.app/Contents/MacOS/Unity -batchmode --burst-disable-compilation -quit -projectPath "$PWD" -buildTarget Android -executeMethod LighthouseKeepers.Net.Editor.MultiplayerBuild.BuildReleaseQuest -logFile "$PWD/artifacts/s5/survival-clarity/build.log"
 ```
 
 DEVICE CHECKS PENDING: briefing and objective readability, floor directions and role handoff, right-hip walkie clip, powered-room brightness and headlamp visibility, typing sound, bed grip, full solo/two-human Survival and sustained Quest performance.

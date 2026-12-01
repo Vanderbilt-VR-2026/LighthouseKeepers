@@ -63,12 +63,12 @@ namespace LighthouseKeepers.WatchDemo
    icon=Rect(root,"Objective line icon",new Vector2(-240,10),new Vector2(40,42)).gameObject.AddComponent<ObjectiveLineIcon>();icon.color=new Color(.76f,.62f,.36f);icon.material=material;icon.raycastTarget=false;
    cueSound=new GameObject("Soft objective completion").AddComponent<AudioSource>();cueSound.transform.SetParent(transform,false);cueSound.playOnAwake=false;cueSound.volume=.08f;cueSound.clip=Resources.Load<AudioClip>("Hands/clunk");
    typeSound=new GameObject("Objective typewriter").AddComponent<AudioSource>();typeSound.transform.SetParent(transform,false);typeSound.playOnAwake=false;typeSound.spatialBlend=0;typeSound.volume=.16f;typeClick=MakeTypeClick();KeeperAudioMix.Route(typeSound,"SFX_World");
-   task=Text("Objective task",new Vector2(-15,10),new Vector2(450,50),28,new Color(.93f,.91f,.83f));task.transform.localScale=new Vector3(.90f,1,1);task.overflowMode=TextOverflowModes.Ellipsis;task.maxVisibleLines=2;
+   task=Text("Objective task",new Vector2(-15,8),new Vector2(450,64),26,new Color(.93f,.91f,.83f));task.transform.localScale=new Vector3(.90f,1,1);task.overflowMode=TextOverflowModes.Ellipsis;task.maxVisibleLines=2;
    inputIcon=Rect(root,"Nearby controller button",new Vector2(274,8),new Vector2(34,42)).gameObject.AddComponent<ObjectiveInputIcon>();inputIcon.material=material;inputIcon.raycastTarget=false;
    inputLabel=Text("Exact input button",new Vector2(274,-23),new Vector2(68,18),14,new Color(.94f,.79f,.47f));inputLabel.alignment=TextAlignmentOptions.Center;
-   floor=Text("Relative floor",new Vector2(10,-28),new Vector2(470,25),16,new Color(.76f,.7f,.56f));
-   recallTip=Text("Recall tutorial",new Vector2(0,-52),new Vector2(560,26),20,new Color(.93f,.86f,.65f));
-   partner=Text("Partner job",new Vector2(10,-48),new Vector2(470,20),14,new Color(.76f,.7f,.56f));
+   floor=Text("Relative floor",new Vector2(10,-37),new Vector2(470,20),16,new Color(.76f,.7f,.56f));
+   recallTip=Text("Recall tutorial",new Vector2(0,-60),new Vector2(560,26),20,new Color(.93f,.86f,.65f));
+   partner=Text("Partner job",new Vector2(10,-60),new Vector2(470,20),14,new Color(.76f,.7f,.56f));
    subtitleBacking=Rect(root,"Subtitle soft backing",new Vector2(0,-126),new Vector2(850,145)).gameObject.AddComponent<RawImage>();subtitleBacking.color=new Color(.012f,.018f,.023f,.8f);subtitleBacking.material=material;subtitleBacking.raycastTarget=false;
    subtitleTexture=new Texture2D(64,32,TextureFormat.RGBA32,true);var shade=new Color[64*32];
    for(int y=0;y<32;y++)for(int x=0;x<64;x++){float edge=Mathf.Min(Mathf.Min(x,63-x)/5f,Mathf.Min(y,31-y)/4f);shade[y*64+x]=new Color(1,1,1,Mathf.SmoothStep(0,1,Mathf.Clamp01(edge)));}

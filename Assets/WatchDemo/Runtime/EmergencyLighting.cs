@@ -16,7 +16,7 @@ namespace LighthouseKeepers.WatchDemo
         WatchState state;
         Material[][] originals;
         readonly List<Material> materials=new();
-        readonly List<Color> baseColours=new();readonly List<int> rooms=new();
+        readonly List<Color> baseColours=new();readonly List<int> rooms=new(),bulbProximity=new();
         Color[] normalLightColours;float[] normalIntensities;
         float warm=1,outageStart,recoveryStart=-100;
         bool power=true,initialized;
@@ -32,18 +32,24 @@ namespace LighthouseKeepers.WatchDemo
             bakedLighting.ApplyNow();
             bakedLighting.enabled=false;
             originals=new Material[interiorSurfaces.Length][];
-            var copies=new Dictionary<(Material,int),Material>();
+            var copies=new Dictionary<(Material,int,int),Material>();
             for(int i=0;i<interiorSurfaces.Length;i++)
             {
                 var renderer=interiorSurfaces[i];if(!renderer)continue;
-                int room=LanternRoomLighting.Room(renderer.bounds.center);var source=renderer.sharedMaterials;originals[i]=source;var assigned=(Material[])source.Clone();
+                int room=LanternRoomLighting.Room(renderer.bounds.center);
+                // Group a few distance bands per floor so the light's effect is
+                // local to the bulb without adding per-room realtime lights.
+                float distance=Mathf.Sqrt(renderer.bounds.SqrDistance(LanternRoomLighting.RoomLights[room]));
+                int proximity=Mathf.RoundToInt(4*Mathf.Clamp01(1-distance/2.5f));
+                var source=renderer.sharedMaterials;originals[i]=source;var assigned=(Material[])source.Clone();
                 for(int j=0;j<source.Length;j++)
                 {
                     var original=source[j];if(!original||!original.HasProperty("_BaseColor"))continue;
-                    if(!copies.TryGetValue((original,room),out var copy))
+                    if(!copies.TryGetValue((original,room,proximity),out var copy))
                     {
-                        copy=new Material(original){name=original.name+" / central emergency"};copies.Add((original,room),copy);materials.Add(copy);rooms.Add(room);
+                        copy=new Material(original){name=original.name+" / central emergency"};copies.Add((original,room,proximity),copy);materials.Add(copy);rooms.Add(room);bulbProximity.Add(proximity);
                         copy.EnableKeyword("_EMISSION");
+                        if(original.HasProperty("_BaseMap")&&copy.HasProperty("_EmissionMap"))copy.SetTexture("_EmissionMap",original.GetTexture("_BaseMap"));
                         baseColours.Add(original.GetColor("_BaseColor"));
                     }
                     assigned[j]=copy;
@@ -82,7 +88,8 @@ namespace LighthouseKeepers.WatchDemo
             float sputter=state.FuelSputtering?.85f+.15f*Mathf.Cos((float)state.FuelRunoutRemaining*Mathf.PI*2/1.5f):1;
             float dread=state.Sprint5&&state.Sprint5.groundedHorror?DrownedMotion.LampDip(state.Elapsed,state.Day,2):1;
             atmosphere*=dread;
-            // Illumination comes from the selected bake and carried lamps, not glowing wall materials.
+            // A subtle, texture-preserving lift near each powered Survival bulb
+            // supplements the bake without additional realtime lights.
 
             var survival=state.Survival&&power?SurvivalTuning.Current:null;
             for(int i=0;i<materials.Count;i++)
@@ -92,7 +99,8 @@ namespace LighthouseKeepers.WatchDemo
                 var colour=baseColours[i]*illumination;colour.a=baseColours[i].a;materials[i].SetColor("_BaseColor",colour);
                 if(materials[i].HasProperty("_EmissionColor"))
                 {
-                    materials[i].SetColor("_EmissionColor",Color.black);
+                    float lift=survival&&rooms[i]>0?survival.poweredBulbSurfaceGlow*(bulbProximity[i]/4f)*filament:0;
+                    materials[i].SetColor("_EmissionColor",baseColours[i]*lift);
                 }
             }
             for(int i=0;i<interiorLights.Length;i++)
