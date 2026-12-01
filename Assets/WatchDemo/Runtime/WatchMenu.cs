@@ -22,7 +22,7 @@ namespace LighthouseKeepers.WatchDemo
         Canvas canvas;
         Text status;
         Text retryLabel;
-        Button retry, replay, leave, close, nightmareSkip;
+        Button retry, replay, leave, close, nightmareSkip, briefing;
         Button mute,turnMode,nightmareDev,rescueDev;
         LighthouseKeepers.Lobby.ICrewVoice voice;
         bool previousMenu, exiting;
@@ -100,7 +100,7 @@ namespace LighthouseKeepers.WatchDemo
             rescueDev.GetComponent<RectTransform>().sizeDelta=new Vector2(550,40);
             ((RectTransform)panel.transform).sizeDelta=new Vector2(600,640);
 #endif
-            var briefing=Action("ReadDutyBriefing",KeeperStrings.Get("briefing.reopen"),-414,()=>{Close();watch.GetComponent<InWorldBriefing>()?.Open();});
+            briefing=Action("ReadDutyBriefing",KeeperStrings.Get("briefing.reopen"),10,()=>{Close();watch.GetComponent<InWorldBriefing>()?.Open();});
             briefing.GetComponent<RectTransform>().sizeDelta=new Vector2(550,46);
             ((RectTransform)panel.transform).sizeDelta=new Vector2(600,1040);
             panel.SetActive(false);
@@ -202,6 +202,7 @@ namespace LighthouseKeepers.WatchDemo
             // Host snapshots can refresh every frame. Do not bring main-page controls
             // back over the active Sound page when the watch state changes.
             bool settingsOpen=soundPage&&soundPage.gameObject.activeSelf||(companionPage&&companionPage.gameObject.activeSelf);
+            if(briefing){var rect=(RectTransform)briefing.transform;rect.anchoredPosition=new Vector2(0,state.Failed||state.Complete&&!state.HasNextDay?-414:10);}
             retry.gameObject.SetActive(!settingsOpen && !state.NetworkRehearsal && state.Failed);
             close.gameObject.SetActive(!settingsOpen && (!Book||!state.Failed));
             replay.gameObject.SetActive(!settingsOpen && !state.NetworkRehearsal && state.Complete && !state.HasNextDay && !state.Failed);

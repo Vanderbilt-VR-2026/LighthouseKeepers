@@ -11,6 +11,7 @@ using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Interactors.Casters;
+using UnityEngine.UI;
 
 namespace LighthouseKeepers.Net.Tests
 {
@@ -139,6 +140,20 @@ namespace LighthouseKeepers.Net.Tests
    }
    Assert.AreNotEqual("GrabWalkie",Get<object>(kit,"Step").ToString(),"The first job should advance after pickup.");
    UnityEngine.Object.Destroy(hand.gameObject);UnityEngine.Object.Destroy(probe);
+  }
+  [UnityTest] public IEnumerator DutyBriefingCanBeReopenedWithoutPausingTheWatch()
+  {
+   WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
+   yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return null;
+   var view=Find("WatchDemoController");var briefing=Find("InWorldBriefing");Assert.NotNull(briefing);
+   Call(Get<object>(briefing,"Folder"),"Skip");var state=Get<object>(view,"State");Call(state,"EngageWatch");
+   var menu=Find("WatchMenu");Assert.NotNull(menu);Call(menu,"Open");yield return null;
+   var button=GameObject.Find("ReadDutyBriefing").GetComponent<Button>();Assert.True(button.interactable);
+   Assert.That(button.GetComponent<RectTransform>().anchoredPosition.y,Is.EqualTo(10).Within(.01f),"The briefing should be prominent in the main watch menu.");
+   button.onClick.Invoke();yield return null;
+   Assert.True(Get<bool>(briefing,"IsOpen"));Assert.False(Get<bool>(state,"BriefingHeld"),"Reopening is local and must not pause a crew's watch.");
+   double before=Get<double>(state,"Elapsed");Call(state,"Tick",1d);Assert.Greater(Get<double>(state,"Elapsed"),before);
+   Call(Get<object>(briefing,"Folder"),"Skip");yield return null;Assert.False(Get<bool>(briefing,"IsOpen"));
   }
  }
 }

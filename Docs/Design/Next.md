@@ -1,3 +1,22 @@
+# Active checkpoint — Survival staged introduction (#141)
+
+The user wants the briefing easy to re-read and an introductory Day 1 with the generator running and only the pipe broken, Day 2 with pipe and generator faults, Day 3 with all stations, then endless play with a gentler flood increase. Day 1 should still teach the working radio, beacon, ship and sleep. Use only older human-recorded lines that accurately match the current actions; keep spoken guidance sparse.
+
+Done: the watch menu's existing **READ THE DUTY BRIEFING** action now appears prominently on the main page, with the controls page explaining how to reopen it. Reopening is local and does not pause the watch. Muted tests: 26/26 focused Edit Mode and 2/2 Play Mode, including reopening and continuing the clock.
+
+Next: implement the staged Survival day definitions and the on-site generator introduction while keeping Day 1 powered, then verify solo and co-op host snapshots, radio/ship/bed progression and later-day flood increase. Re-enable only accurate recordings if their timing and captions are verified. Bump the network version for changed synchronized rules. Build after verification; the Quest is currently in an active game, so do not interrupt it or launch automatically.
+
+```sh
+cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
+git status --short --branch
+# Mute each Editor before Play/test: UnityEditor.EditorUtility.audioMasterMute=true
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+```
+
+DEVICE CHECKS PENDING: re-open briefing, first-timer Day 1–3 tutorial, co-op handoffs, voice clarity and headset performance.
+
+---
+
 # Active checkpoint — first-time Survival opening (#141)
 
 A hallway tester needed personal help to walk to and grip the first walkie, did not know who Owen was, and encountered Owen’s later generator instructions before taking the radio. The tester successfully used the existing hip clip, but stopped before the generator. [Playtest notes](../Playtests/2026-11-30-hallway-first-time.md).
