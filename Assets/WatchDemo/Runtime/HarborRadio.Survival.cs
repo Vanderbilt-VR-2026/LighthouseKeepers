@@ -22,6 +22,9 @@ namespace LighthouseKeepers.WatchDemo
         void UpdateSurvival()
         {
             var s=watch.State;if(day!=s.Day)BeginSurvivalNarration();
+            // PA speakers stop their own hiss; the simpler wall/belt fallback
+            // also needs to close its static after the recorded clip ends.
+            if(Cue>0&&Age>PresentationSeconds(Cue)+Extra+.2f)StopStatic();
             bool voiceChat=KeeperAudioMix.Instance&&KeeperAudioMix.Instance.VoiceActive;
             if(s.Failed)
             {

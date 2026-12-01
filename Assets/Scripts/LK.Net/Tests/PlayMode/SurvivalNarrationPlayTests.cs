@@ -93,6 +93,24 @@ namespace LighthouseKeepers.Net.Tests
    rig.MoveCameraToWorldLocation(new Vector3(0,8.2f,0));Physics.SyncTransforms();yield return null;
    Assert.AreEqual("At the bunk, press GRIP to sleep",Title("Sleep"));
   }
+  [UnityTest] public IEnumerator FirstWrenchInstructionWaitsForTheHeldToolAtThePipe()
+  {
+   WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
+   yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return null;
+   var briefing=Find("InWorldBriefing");Call(Get<object>(briefing,"Folder"),"Skip");
+   var helper=Find("CrewCompanion");if(helper)((Behaviour)helper).enabled=false;
+   var pipe=Find("WatchPipeRepair");Assert.NotNull(pipe);var wrench=(XRGrabInteractable)pipe.GetType().GetField("wrench").GetValue(pipe);
+   var radio=Find("HarborRadio");var manager=UnityEngine.Object.FindAnyObjectByType<XRInteractionManager>();
+   var hand=new GameObject("Test wrench hand").AddComponent<XRDirectInteractor>();hand.transform.position=Get<Vector3>(pipe,"ActivePosition");
+   var collider=hand.gameObject.AddComponent<SphereCollider>();collider.isTrigger=true;collider.radius=.04f;
+   wrench.transform.position=hand.transform.position;Physics.SyncTransforms();yield return new WaitForSeconds(.5f);
+   Assert.AreEqual(0,Get<int>(radio,"Cue"),"Do not tell the valve holder to use a wrench that no keeper has picked up.");
+   hand.transform.position=Get<Vector3>(pipe,"ActivePosition");wrench.transform.position=hand.transform.position;Physics.SyncTransforms();
+   manager.SelectEnter((IXRSelectInteractor)hand,(IXRSelectInteractable)wrench);
+   for(int i=0;i<120&&Get<int>(radio,"Cue")!=3;i++)yield return null;
+   Assert.AreEqual(3,Get<int>(radio,"Cue"),"The recorded wrench tutorial should play when the held wrench reaches the pipe.");
+   manager.SelectExit((IXRSelectInteractor)hand,(IXRSelectInteractable)wrench);UnityEngine.Object.Destroy(hand.gameObject);
+  }
   [UnityTest] public IEnumerator PoweredBulbsBrightenAndReturnToBlackoutWithoutNewLights()
   {
    WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;

@@ -8,7 +8,8 @@ Survival uses selected existing human-recorded lines for the wrench stroke, pipe
 
 ## Checks
 
-- Muted Unity Editor: 98/98 focused Edit Mode checks for staged rules, objectives, snapshots and captions; 72/72 voice and interaction checks; 21/21 staged progression and voice checks; and 6/6 Play Mode checks on the final generator guidance, briefing reopen, navigation, recorded water warning, lights and walkie pickup. Test runs overlap; these counts are not unique tests.
+- Muted Unity Editor: 98/98 focused Edit Mode checks for staged rules, objectives, snapshots and captions; 72/72 voice and interaction checks; 21/21 staged progression and voice checks; 55/55 final voice, Survival and briefing checks; and 7/7 Play Mode checks on the generator guidance, briefing reopen, navigation, recorded water warning, wrench tutorial trigger, lights and walkie pickup. Test runs overlap; these counts are not unique tests.
+- The full Edit Mode run passed 727/732, with the same five previously recorded failures: stair-liner clearance, an older story-caption assertion, two Campaign sabotage checks and an architecture dependency check. No new failures appeared.
 - Two muted Editors joined a Photon crew. Both saw complementary pipe roles and the same recorded pipe-repair cue, physically visited the running generator with test-teleported rigs, completed the staged radio and ship, and voted at the bunk to wake on Day 2. The generator, pipe, radio and ship were staged and both woke on Day 3. The test muted the Editors' microphones to isolate the recorded cue. [Events](two-peer-events.jsonl) · [Result](two-peer-result.json) · [Fixture](two-peer.py).
 - The domain progression tests also stage solo and two-keeper runs through Day 3 and verify the next day and replica snapshot. Neither the scripted Editor test nor the domain tests establish physical hand/controller use, headset comfort, unattended Owen behavior, or a full human playthrough.
 
