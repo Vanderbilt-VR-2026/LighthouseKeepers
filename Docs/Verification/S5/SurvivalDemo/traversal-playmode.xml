@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-29 07:01:10Z" end-time="2026-11-29 07:01:17Z" duration="6.407624">
+  <test-suite type="TestSuite" id="1140" name="Lighthouse Keepers" fullname="Lighthouse Keepers" runstate="Runnable" testcasecount="96" result="Passed" start-time="2026-11-29 07:01:10Z" end-time="2026-11-29 07:01:17Z" duration="6.407624" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1036" name="LK.Environment.PlayModeTests.dll" fullname="/Users/aneeshvasamreddy/LighthouseKeepers-M3/Library/ScriptAssemblies/LK.Environment.PlayModeTests.dll" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-11-29 07:01:10Z" end-time="2026-11-29 07:01:17Z" duration="6.398530" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="6718" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1037" name="LighthouseKeepers" fullname="LighthouseKeepers" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-11-29 07:01:10Z" end-time="2026-11-29 07:01:17Z" duration="6.397266" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1038" name="Presentation" fullname="LighthouseKeepers.Presentation" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-11-29 07:01:10Z" end-time="2026-11-29 07:01:17Z" duration="6.396798" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1039" name="Environment" fullname="LighthouseKeepers.Presentation.Environment" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-11-29 07:01:10Z" end-time="2026-11-29 07:01:17Z" duration="6.396219" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1040" name="Tests" fullname="LighthouseKeepers.Presentation.Environment.Tests" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-11-29 07:01:10Z" end-time="2026-11-29 07:01:17Z" duration="6.395580" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1029" name="ShellTraversalTests" fullname="LighthouseKeepers.Presentation.Environment.Tests.ShellTraversalTests" classname="LighthouseKeepers.Presentation.Environment.Tests.ShellTraversalTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-29 07:01:10Z" end-time="2026-11-29 07:01:17Z" duration="6.394318" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1030" name="ExistingRigWalksAuthoredHouseToGalleryRoute" fullname="LighthouseKeepers.Presentation.Environment.Tests.ShellTraversalTests.ExistingRigWalksAuthoredHouseToGalleryRoute" methodname="ExistingRigWalksAuthoredHouseToGalleryRoute" classname="LighthouseKeepers.Presentation.Environment.Tests.ShellTraversalTests" runstate="Runnable" seed="1883401706" result="Passed" start-time="2026-11-29 07:01:10Z" end-time="2026-11-29 07:01:17Z" duration="6.387353" asserts="0">
+                  <properties>
+                    <property name="_JOINTYPE" value="UnityCombinatorial" />
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[HAND_DIAG awake RightHand device= tracked=False grip=(0.00, 0.00, 0.00) controllerLocal=(0.00, 0.00, 0.00) gripCorrection=(0.00, 0.00, 0.00) measured=False rootLocal=(0.00, 0.00, 0.00) visualLocal=(0.00, 0.00, 0.00) fingerInController=(0.00, 0.00, 1.00) pipeline=QuestPipeline (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset) graphics=Metal
+HAND_LIGHT awake RightHand probeUsage=Off center=(-0.89, 1.35, -8.40)
+HAND_DIAG RightHand renderer=Pinch_Pointer_LOD0 type=SkinnedMeshRenderer enabled=False active=True material=FresnelHighlight shader=Shader Graphs/Unlit_Fresnel supported=True base=RGBA(0.753, 0.753, 0.753, 0.333) color=none propertyBlock=False keywords=_RECEIVE_SHADOWS_OFF
+HAND_DIAG RightHand renderer=LineVisual type=LineRenderer enabled=False active=True material=Default-Line shader=Legacy Shaders/Particles/Alpha Blended Premultiply supported=True base=none color=none propertyBlock=True keywords=
+HAND_DIAG RightHand renderer=Teleport Interactor type=LineRenderer enabled=True active=True material=Default-Line shader=Legacy Shaders/Particles/Alpha Blended Premultiply supported=True base=none color=none propertyBlock=True keywords=
+HAND_DIAG RightHand renderer=Bumper type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG RightHand renderer=Button_Home type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG RightHand renderer=Controller_Base type=MeshRenderer enabled=False active=True material=Controller_White shader=Universal Render Pipeline/Lit supported=True base=RGBA(1.000, 1.000, 1.000, 1.000) color=RGBA(1.000, 1.000, 1.000, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG RightHand renderer=TouchPad type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG RightHand renderer=Trigger type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG RightHand renderer=Button_A type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG RightHand renderer=Button_B type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG RightHand renderer=ThumbStick type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG RightHand renderer=ThumbStick_Base type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG RightHand renderer=Stylized floating glove type=MeshRenderer enabled=False active=True material=LK_Hands shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.460, 0.560, 0.520, 1.000) color=RGBA(0.460, 0.560, 0.520, 1.000) propertyBlock=False keywords=_EMISSION
+HAND_DIAG RightHand renderer=Glove thumb type=MeshRenderer enabled=False active=True material=LK_Hands shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.460, 0.560, 0.520, 1.000) color=RGBA(0.460, 0.560, 0.520, 1.000) propertyBlock=False keywords=_EMISSION
+HAND_DIAG RightHand renderer=Skinned glove type=SkinnedMeshRenderer enabled=True active=True material=M_Glove shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.776, 0.557, 0.416, 1.000) color=RGBA(0.776, 0.557, 0.416, 1.000) propertyBlock=False keywords=_ENVIRONMENTREFLECTIONS_OFF,_SPECULARHIGHLIGHTS_OFF
+HAND_DIAG awake LeftHand device= tracked=False grip=(0.00, 0.00, 0.00) controllerLocal=(0.00, 0.00, 0.00) gripCorrection=(0.00, 0.00, 0.00) measured=False rootLocal=(0.00, 0.00, 0.00) visualLocal=(0.00, 0.00, 0.00) fingerInController=(0.00, 0.00, 1.00) pipeline=QuestPipeline (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset) graphics=Metal
+HAND_LIGHT awake LeftHand probeUsage=Off center=(-0.89, 1.35, -8.40)
+HAND_DIAG LeftHand renderer=Pinch_Pointer_LOD0 type=SkinnedMeshRenderer enabled=False active=True material=FresnelHighlight shader=Shader Graphs/Unlit_Fresnel supported=True base=RGBA(0.753, 0.753, 0.753, 0.333) color=none propertyBlock=False keywords=_RECEIVE_SHADOWS_OFF
+HAND_DIAG LeftHand renderer=LineVisual type=LineRenderer enabled=False active=True material=Default-Line shader=Legacy Shaders/Particles/Alpha Blended Premultiply supported=True base=none color=none propertyBlock=True keywords=
+HAND_DIAG LeftHand renderer=Teleport Interactor type=LineRenderer enabled=True active=True material=Default-Line shader=Legacy Shaders/Particles/Alpha Blended Premultiply supported=True base=none color=none propertyBlock=True keywords=
+HAND_DIAG LeftHand renderer=Bumper type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG LeftHand renderer=Button_Home type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG LeftHand renderer=Controller_Base type=MeshRenderer enabled=False active=True material=Controller_White shader=Universal Render Pipeline/Lit supported=True base=RGBA(1.000, 1.000, 1.000, 1.000) color=RGBA(1.000, 1.000, 1.000, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG LeftHand renderer=TouchPad type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG LeftHand renderer=Trigger type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG LeftHand renderer=Button_A type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG LeftHand renderer=Button_B type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG LeftHand renderer=ThumbStick type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG LeftHand renderer=ThumbStick_Base type=MeshRenderer enabled=False active=True material=Controller_Grey shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.753, 0.753, 0.753, 1.000) color=RGBA(0.753, 0.753, 0.753, 1.000) propertyBlock=False keywords=_OCCLUSIONMAP
+HAND_DIAG LeftHand renderer=Stylized floating glove type=MeshRenderer enabled=False active=True material=LK_Hands shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.460, 0.560, 0.520, 1.000) color=RGBA(0.460, 0.560, 0.520, 1.000) propertyBlock=False keywords=_EMISSION
+HAND_DIAG LeftHand renderer=Glove thumb type=MeshRenderer enabled=False active=True material=LK_Hands shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.460, 0.560, 0.520, 1.000) color=RGBA(0.460, 0.560, 0.520, 1.000) propertyBlock=False keywords=_EMISSION
+HAND_DIAG LeftHand renderer=Skinned glove type=SkinnedMeshRenderer enabled=True active=True material=M_Glove shader=Universal Render Pipeline/Lit supported=True base=RGBA(0.776, 0.557, 0.416, 1.000) color=RGBA(0.776, 0.557, 0.416, 1.000) propertyBlock=False keywords=_ENVIRONMENTREFLECTIONS_OFF,_SPECULARHIGHLIGHTS_OFF
+WATCH_DAY day=1 power=On tasks=4 duration=315
+[HarborVoice] host night=1 time=86.61 cue=1 serial=1 age=0.00 previous=0 remaining=0.00
+WATCH_HEIGHT requested=Floor actual=Unknown origin=(-0.90, 0.04, -8.40) offset=(0.00, 0.00, 0.00) headLocal=(0.00, 1.65, 0.00) headWorld=(-0.90, 1.69, -8.40)
+Saving results to: /Users/aneeshvasamreddy/Library/Application Support/Lighthouse Keepers Team/Lighthouse Keepers/TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

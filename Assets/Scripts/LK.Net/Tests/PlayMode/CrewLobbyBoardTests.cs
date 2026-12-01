@@ -18,12 +18,14 @@ namespace LighthouseKeepers.Net.Tests
     public sealed class CrewLobbyBoardTests
     {
         GameObject root, createdEvents;
+        LighthouseKeepers.Core.KeeperGameMode priorMode;
         LobbyScreen screen;
         const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
         TMP_InputField Code => root.GetComponentsInChildren<TMP_InputField>(true).Single(input => input.name == "CrewCodeInput");
         Button Button(string name) => root.GetComponentsInChildren<Button>(true).Single(button => button.name == name);
         [UnitySetUp] public IEnumerator Setup()
         {
+            priorMode=LighthouseKeepers.Core.WatchModeSelection.Selected;
             bool hadEvents = Object.FindAnyObjectByType<EventSystem>();
             root = new GameObject("Alphanumeric crew board fixture"); root.SetActive(false);
             var fusion = root.AddComponent<FusionLobbyTransport>();
@@ -39,7 +41,7 @@ namespace LighthouseKeepers.Net.Tests
             if (!hadEvents) createdEvents = EventSystem.current.gameObject;
         }
         [UnityTearDown] public IEnumerator Cleanup()
-        { Object.Destroy(root); if (createdEvents) Object.Destroy(createdEvents); yield return null; }
+        { LighthouseKeepers.Core.WatchModeSelection.Selected=priorMode;Object.Destroy(root); if (createdEvents) Object.Destroy(createdEvents); yield return null; }
         void Click(Button button, PointerEventData data = null)
         {
             Assert.IsTrue(button.IsActive() && button.IsInteractable(), button.name);
@@ -66,6 +68,15 @@ namespace LighthouseKeepers.Net.Tests
             Canvas.ForceUpdateCanvases();
             foreach (var text in root.GetComponentsInChildren<TMP_Text>())
             { text.ForceMeshUpdate(); Assert.IsFalse(text.isTextOverflowing, text.name + ": " + text.text); }
+        }
+        [UnityTest] public IEnumerator PlayStartsSurvivalAndCampaignIsClearlyMarkedInSettings()
+        {
+            LighthouseKeepers.Core.WatchModeSelection.Selected=LighthouseKeepers.Core.KeeperGameMode.Campaign;
+            Assert.IsFalse(Button("CampaignWip").IsActive());AssertTextFits();
+            Click(Button("Play"));Assert.AreEqual(LighthouseKeepers.Core.KeeperGameMode.Survival,LighthouseKeepers.Core.WatchModeSelection.Selected);Assert.IsTrue(Button("HostPlay").IsActive());Assert.IsTrue(Button("JoinChoice").IsActive());AssertTextFits();
+            Click(Button("FlowBack"));Click(Button("Settings"));Assert.IsTrue(Button("CampaignWip").IsActive());StringAssert.Contains("WORK IN PROGRESS",Button("CampaignWip").GetComponentInChildren<TMP_Text>().text);AssertTextFits();
+            Click(Button("CampaignWip"));Assert.AreEqual(LighthouseKeepers.Core.KeeperGameMode.Campaign,LighthouseKeepers.Core.WatchModeSelection.Selected);Assert.IsTrue(Button("HostPlay").IsActive());
+            Click(Button("FlowBack"));Click(Button("Play"));Assert.AreEqual(LighthouseKeepers.Core.KeeperGameMode.Survival,LighthouseKeepers.Core.WatchModeSelection.Selected);yield return null;
         }
         [UnityTest] public IEnumerator ExistingAlphanumericPadSupportsSixCharactersAndBackspaceWithoutKeyboard()
         {

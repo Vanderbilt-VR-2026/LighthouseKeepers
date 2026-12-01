@@ -16,6 +16,30 @@ namespace LighthouseKeepers.WatchDemo
   }
   public bool Visible(float now)=>Held||now<Until;
  }
+ // Local presentation history: a complete instruction is animated only the first
+ // time this player sees it. It is never part of the authoritative watch state.
+ public sealed class ObjectiveTypewriter
+ {
+  readonly HashSet<string> seen=new();
+  string text="";float elapsed,duration;
+  public int Visible {get;private set;}
+  public bool Revealing=>Visible<text.Length;
+  public void Begin(string value)
+  {
+   text=value??"";elapsed=0;
+   duration=System.Math.Min(1.8f,System.Math.Max(.35f,text.Length/42f));
+   Visible=seen.Contains(text)?text.Length:0;
+  }
+  public int Advance(float seconds,bool shown)
+  {
+   if(!shown||!Revealing)return Visible;
+   if(!float.IsNaN(seconds)&&!float.IsInfinity(seconds)&&seconds>0)elapsed+=seconds;
+   Visible=System.Math.Min(text.Length,(int)(text.Length*System.Math.Min(1,elapsed/duration)));
+   if(!Revealing)seen.Add(text);
+   return Visible;
+  }
+  public void RevealImmediately(){Visible=text.Length;seen.Add(text);}
+ }
  public sealed class HarborRecallHistory
  {
   readonly List<int> cues=new(3);

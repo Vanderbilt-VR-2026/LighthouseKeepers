@@ -1,0 +1,17 @@
+{
+  "summary": {
+    "total": 720,
+    "passed": 715,
+    "failed": 5,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "failures": [
+    "LighthouseKeepers.Editor.Environment.Tests.ShellGeometryTests.GeometryClearanceAgainstImportedColliders",
+    "LighthouseKeepers.Net.Tests.StoryScopeTests.SelectedClipsAreShortMonoAndCaptionedExactly",
+    "LighthouseKeepers.Tests.M3.SabotageTests.FuelWarningAndRepairEvidenceReplicateInRealWatchAndRetry",
+    "LighthouseKeepers.Tests.M3.SabotageTests.SchedulerGivesFullWarningBeforeFaultAndDoesNotDuplicate",
+    "LighthouseKeepers.Tests.Simulation.NoNetworkingLeakageTest.GameplayLayersKeepNetworkingInsideApprovedAdapters"
+  ],
+  "note": "Same five named failures as the preceding baseline; Unity 6000.3.23f1, Editor muted."
+}

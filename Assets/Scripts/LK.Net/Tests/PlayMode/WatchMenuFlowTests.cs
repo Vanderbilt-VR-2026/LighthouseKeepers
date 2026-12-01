@@ -7,6 +7,7 @@ using System.Reflection;
 using LighthouseKeepers.Networking;
 using LighthouseKeepers.StormWatch;
 using NUnit.Framework;
+using TMPro;
 using Unity.XR.CoreUtils;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -41,6 +42,7 @@ namespace LighthouseKeepers.Net.Tests
         [UnityTearDown] public IEnumerator Cleanup()
         {
             SoloWatchSession.Cancel(); WatchDayLaunch.RequestedDay = 1;
+            LighthouseKeepers.Core.WatchModeSelection.Selected=LighthouseKeepers.Core.KeeperGameMode.Campaign;
             if (placementWall) Object.Destroy(placementWall);
             var sessions = Object.FindObjectsByType<FusionLobbyTransport>(FindObjectsSortMode.None);
             foreach (var session in sessions) session.LeaveGame();
@@ -130,6 +132,41 @@ namespace LighthouseKeepers.Net.Tests
             Assert.AreEqual("Off", Value<object>(State, "Power").ToString());
             Assert.IsFalse(Value<bool>(menu, "IsOpen"));
             yield return null;
+        }
+
+        [UnityTest] public IEnumerator SurvivalFloodReportsCompletedDaysAndStartsFreshRun()
+        {
+            LighthouseKeepers.Core.WatchModeSelection.Selected=LighthouseKeepers.Core.KeeperGameMode.Survival;
+            yield return LoadLab(3);
+            Call(State,"HoldBriefing",false);Call(State,"EngageWatch");Call(State,"Tick",120d);
+            Call(State,"ObserveWater",10d,1f);
+            Assert.IsTrue(Value<bool>(State,"Failed"));
+            yield return new WaitForSecondsRealtime(1.2f);
+            Assert.IsTrue(Value<bool>(menu,"IsOpen"));
+            StringAssert.Contains("survived 2 days",GameObject.Find("Watch action menu").transform.Find("Status").GetComponent<Text>().text);
+            Assert.AreEqual("START A NEW RUN",Button("RetryWatchDay").GetComponentInChildren<Text>().text);
+            Assert.IsFalse(GameObject.Find("Watch action menu").transform.Find("DevRescueDrill").gameObject.activeSelf);
+            Assert.IsFalse(GameObject.Find("Watch action menu").transform.Find("CompanionOrders").gameObject.activeSelf);
+            Button("RetryWatchDay").onClick.Invoke();
+            Assert.AreEqual(1,Value<int>(State,"Day"));Assert.IsFalse(Value<bool>(State,"Failed"));
+            Assert.IsTrue(Value<bool>(State,"SurvivalPractice"));Assert.IsFalse(Value<bool>(menu,"IsOpen"));
+        }
+
+        [UnityTest] public IEnumerator SurvivalHighWaterWarningStaysAfterTheObjectiveFades()
+        {
+            LighthouseKeepers.Core.WatchModeSelection.Selected=LighthouseKeepers.Core.KeeperGameMode.Survival;
+            yield return LoadLab(2);
+            var briefing=Component("InWorldBriefing");Call(Value<object>(briefing,"Folder"),"Skip");
+            Component("CrewCompanion").enabled=false;Call(State,"EngageWatch");Call(State,"Tick",120d);
+            var water=Component("FloodController");Call(water,"SetHeight",.33f);
+            yield return new WaitForSecondsRealtime(7f);
+            var tracker=GameObject.Find("Transient objective tracker");Assert.NotNull(tracker);
+            var warning=tracker.transform.Find("Danger cause");Assert.IsTrue(warning.gameObject.activeSelf);
+            Assert.AreEqual("HIGH WATER",warning.GetComponent<TMP_Text>().text);
+            Assert.Greater(tracker.GetComponent<CanvasGroup>().alpha,.9f);
+            Assert.Less(tracker.transform.Find("Objective content").GetComponent<CanvasGroup>().alpha,.05f,"Warning must not keep the objective always on.");
+            Call(water,"SetHeight",.02f);yield return null;yield return null;
+            Assert.IsFalse(warning.gameObject.activeSelf,"The warning clears when water falls.");
         }
 
         [UnityTest] public IEnumerator OfflineMenuReturnButtonLoadsLobbyWithXrUiAvailable()
