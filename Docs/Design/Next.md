@@ -2,14 +2,16 @@
 
 Survival objectives and unvoiced hints now type in with a soft synthesized mechanical key sound only the first time each local player sees that instruction. B recall, partner codes and danger indicators remain immediately readable; the reveal waits while the briefing or menu hides it. Selected existing human-recorded, voice-converted Harbor Master clips are restored for events that match Survival. Old controls, timed-dawn and horror lines remain off; Campaign stays caption-only and no story TTS is used. [Voice verification](../Verification/S5/SurvivalVoice/README.md).
 
-Muted EditMode: 55/55 focused, 719/724 full with the same five prior baseline failures; muted PlayMode 1/1 confirmed the water warning through actual PA sources. A live two-Editor Photon session confirmed matching engine-start, critical-flood and loss voice cues on both keepers, paired tasks and guest-requested restart; actions were staged. Headset listening remains to be done. The Quest was not connected; no new APK has been built for this source yet. Network versions: **LK-S5-SURVIVALVOICE1 / LK-Lab-Coop-v59**; update both keepers together.
+Muted EditMode: 55/55 focused, 719/724 full with the same five prior baseline failures; muted PlayMode 1/1 confirmed the water warning through actual PA sources. A live two-Editor Photon session confirmed matching engine-start, critical-flood and loss voice cues on both keepers, paired tasks and guest-requested restart; actions were staged. Headset listening remains to be done. The new release APK was built from clean source `9e0545a0`, but the Quest was not connected, so it has not been installed or launched. Network versions: **LK-S5-SURVIVALVOICE1 / LK-Lab-Coop-v59**; update both keepers together.
 
-Next: build from clean committed source, and install if an authorized Quest is connected. Do not launch it. Check the flagged P7 “bolt/boat” transcription by ear; record new tutorial lines later for instructions the old clips cannot describe.
+Next: install `Builds/LighthouseKeepers-SurvivalVoice-9e0545a0.apk` when the Quest is connected. Do not launch it without the user's request. Check the flagged P7 “bolt/boat” transcription by ear; record new tutorial lines later for instructions the old clips cannot describe. APK SHA-256: `daa26b93a8f6fe39ca7c9c31bc59e5acd09bb9f7a69cdb9096fbad0b3d863ad6`.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
 git status --short --branch
 /Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+# Only if authorized and no headset session is in progress:
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb install -r Builds/LighthouseKeepers-SurvivalVoice-9e0545a0.apk
 # Mute the Editor with UnityEditor.EditorUtility.audioMasterMute=true before Play or tests.
 ```
 

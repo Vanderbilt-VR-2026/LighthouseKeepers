@@ -17,3 +17,5 @@ New objective text and unvoiced companion/hint instructions are revealed once pe
 - Full muted Edit Mode: 719/724 passed. The five failures match the previous baseline: stair-liner clearance, the older story-caption assertion, two Campaign sabotage warnings, and the architecture dependency boundary.
 
 Network versions: `LK-S5-SURVIVALVOICE1` / `LK-Lab-Coop-v59`. All human players must use the updated build. Headset listening and a complete solo or two-human Survival watch still need confirmation. The Quest was not connected during these checks.
+
+The release Quest APK was built from clean source `9e0545a0` and passed ARM64, Quest manifest, APK signature and archive checks. [Build receipt](release-build.json). Local file: `Builds/LighthouseKeepers-SurvivalVoice-9e0545a0.apk`, SHA-256 `daa26b93a8f6fe39ca7c9c31bc59e5acd09bb9f7a69cdb9096fbad0b3d863ad6`. It has not been installed or launched; an older APK remains on the Quest.
