@@ -4,15 +4,16 @@ The Survival briefing welcomes the crew and lists Floors 1–4 in order. The obj
 
 Network versions: **LK-S5-SURVIVALGUIDE1 / LK-Lab-Coop-v60**; both players need the same build. Muted Edit Mode: 82/82 focused and 723/728 full, with the same five failures as the prior baseline. Muted Play Mode: 5/5 focused (navigation, bunk, belt hint, bulb, warning, recall and lobby), plus 4/4 after the layout and lighting refinement. A staged two-Editor Photon crew passed paired generator/valve, flood and guest retry with old narration silent on both. [Verification](../Verification/S5/SurvivalClarity/README.md).
 
-Next: build the release APK and install only when the Quest is connected and no play session is running. Do not launch it without the user's request.
+The release APK was built from clean source `2fe13211` and installed on Quest 3; the installed SHA-256 matches `d15867477e619e151eecf2e89f445d5b5e254087be475a5267bff227310a1bec`. The game was not launched. [Build and install evidence](../Verification/S5/SurvivalClarity/README.md).
+
+Next: let the player launch and assess the updated Survival build; adjust directions and powered-light brightness based on the headset playtest. The APK is `Builds/LighthouseKeepers-SurvivalGuide-2fe13211.apk`. Update both players before co-op. Do not launch on the Quest without the user's request.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
 git status --short --branch
-# Before every Play/test: UnityEditor.EditorUtility.audioMasterMute=true
+# Before every Editor Play/test: UnityEditor.EditorUtility.audioMasterMute=true
 /Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
-LK_APK_OUTPUT="$PWD/Builds/LighthouseKeepers-SurvivalGuide-$(git rev-parse --short=8 HEAD).apk" \
-  /Applications/Unity/Hub/Editor/6000.3.23f1/Unity.app/Contents/MacOS/Unity -batchmode --burst-disable-compilation -quit -projectPath "$PWD" -buildTarget Android -executeMethod LighthouseKeepers.Net.Editor.MultiplayerBuild.BuildReleaseQuest -logFile "$PWD/artifacts/s5/survival-clarity/build.log"
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb install -r Builds/LighthouseKeepers-SurvivalGuide-2fe13211.apk
 ```
 
 DEVICE CHECKS PENDING: briefing and objective readability, floor directions and role handoff, right-hip walkie clip, powered-room brightness and headlamp visibility, typing sound, bed grip, full solo/two-human Survival and sustained Quest performance.
