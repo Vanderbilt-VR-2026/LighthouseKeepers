@@ -2,9 +2,9 @@
 
 Survival objectives and unvoiced hints now type in with a soft synthesized mechanical key sound only the first time each local player sees that instruction. B recall, partner codes and danger indicators remain immediately readable; the reveal waits while the briefing or menu hides it. Selected existing human-recorded, voice-converted Harbor Master clips are restored for events that match Survival. Old controls, timed-dawn and horror lines remain off; Campaign stays caption-only and no story TTS is used. [Voice verification](../Verification/S5/SurvivalVoice/README.md).
 
-Muted EditMode: 55/55 focused, 719/724 full with the same five prior baseline failures; muted PlayMode 1/1 confirmed the water warning through actual PA sources. The snapshot test confirmed the same recorded cue on host and guest and clearing it at watch reset. A live two-Editor session and headset listening remain to be done. The Quest was not connected; no new APK has been built for this source yet. Network versions: **LK-S5-SURVIVALVOICE1 / LK-Lab-Coop-v59**; update both keepers together.
+Muted EditMode: 55/55 focused, 719/724 full with the same five prior baseline failures; muted PlayMode 1/1 confirmed the water warning through actual PA sources. A live two-Editor Photon session confirmed matching engine-start, critical-flood and loss voice cues on both keepers, paired tasks and guest-requested restart; actions were staged. Headset listening remains to be done. The Quest was not connected; no new APK has been built for this source yet. Network versions: **LK-S5-SURVIVALVOICE1 / LK-Lab-Coop-v59**; update both keepers together.
 
-Next: confirm the new narration in a live two-Editor crew, build from clean committed source, and install if an authorized Quest is connected. Do not launch it. Check the flagged P7 “bolt/boat” transcription by ear; record new tutorial lines later for instructions the old clips cannot describe.
+Next: build from clean committed source, and install if an authorized Quest is connected. Do not launch it. Check the flagged P7 “bolt/boat” transcription by ear; record new tutorial lines later for instructions the old clips cannot describe.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
