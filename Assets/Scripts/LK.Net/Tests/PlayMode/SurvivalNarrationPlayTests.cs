@@ -63,7 +63,7 @@ namespace LighthouseKeepers.Net.Tests
    var step=Type.GetType("LighthouseKeepers.WatchDemo.KeeperStep, Assembly-CSharp",true);
    string Title(string name)=>(string)Call(hud,"Title",Convert.ToInt32(Enum.Parse(step,name)));
    var task=(TMPro.TMP_Text)hud.GetType().GetField("task",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(hud);
-   foreach(var text in new[]{PlayerStrings.Get("survival.kit.walk"),PlayerStrings.Get("survival.kit.grip"),PlayerStrings.Get("survival.guide.generator"),"Go UP to Floor 2 — generator room","Go DOWN to Floor 1 — pipe room","GRIP and hold the red valve for your partner","HOLD GRIP on START ASSIST while partner pulls","At the bunk, press GRIP to sleep"}){
+   foreach(var text in new[]{PlayerStrings.Get("survival.kit.walk"),PlayerStrings.Get("survival.kit.grip"),PlayerStrings.Get("survival.guide.visitGenerator"),PlayerStrings.Get("survival.guide.generator"),PlayerStrings.Get("survival.guide.generatorCrew"),"Go UP to Floor 2 — generator room","Go DOWN to Floor 1 — pipe room","GRIP and hold the red valve for your partner","HOLD GRIP on START ASSIST while partner pulls","At the bunk, press GRIP to sleep"}){
     task.text=text;task.maxVisibleCharacters=int.MaxValue;task.ForceMeshUpdate();
     Assert.False(task.isTextTruncated,"Objective must fit: "+text);Assert.LessOrEqual(task.textInfo.lineCount,2,"Objective must use at most two lines: "+text);
    }
@@ -78,6 +78,11 @@ namespace LighthouseKeepers.Net.Tests
    Assert.AreEqual("Go UP to Floor 2 — generator room",Title("Fuel"));
    rig.MoveCameraToWorldLocation(new Vector3(0,4.9f,0));Physics.SyncTransforms();yield return null;
    Assert.AreEqual("GRIP red can; tilt into generator tank",Title("Fuel"));
+   var generator=Find("WatchGenerator");Assert.NotNull(generator);
+   rig.MoveCameraToWorldLocation(generator.transform.position+new Vector3(3,1.5f,0));Physics.SyncTransforms();yield return null;
+   Assert.AreEqual(PlayerStrings.Get("survival.guide.visitGenerator"),Title("CheckFuel"));
+   rig.MoveCameraToWorldLocation(generator.transform.position+new Vector3(0,1.5f,-.5f));Physics.SyncTransforms();yield return null;
+   Assert.AreEqual(PlayerStrings.Get("survival.guide.generator"),Title("CheckFuel"));
    Assert.AreEqual("Go DOWN to Floor 1 — pipe room",Title("HoldValve"));
    Assert.AreEqual("Go UP to Floor 3 — bedroom",Title("Sleep"));
    Call(hud,"ShowEquipmentHint",PlayerStrings.Get("radio.belt"),8f);yield return null;

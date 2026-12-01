@@ -10,12 +10,13 @@ namespace LighthouseKeepers.WatchDemo {
   public void DrownedViewers(out int a,out Vector3 p,out Vector3 f,out int b,out Vector3 q,out Vector3 g){a=b=0;p=q=head.position;f=g=head.forward;if(coop is ICoopKeeperLocations locations){locations.Locations(out a,out p,out b,out q);if(a==0){p=head.position;f=head.forward;}if(coop is ICoopKeeperViews views){if(a!=0)views.View(a,out f);if(b!=0)views.View(b,out g);}}}
   void InitializeDirector(){if(state.Director==null)return;state.Director.StationPosition=StationPosition;state.Director.DutyForActor=actor=>(coop as ICoopKeeperDuties)?.Duty(actor)??CrewDuties.Preference;state.Director.CompanionStep=()=>GetComponent<CrewCompanion>()?.WorkingStep??KeeperStep.None;UpdateDirector();DirectorPresentation.Create(this,head);StationObjectiveGuidance.Create(this);}
   Vector3 StationPosition(string id)=>id=="STN_PRESSURE_VALVE"&&pressureValve?pressureValve.transform.position:id==WatchState.PipeStation?pipeRepair.ActivePosition:id==WatchState.GeneratorStation?generator.transform.position+Vector3.up:id==WatchState.RadioStation?radio.transform.position+Vector3.up:beaconStation?beaconStation.transform.position+Vector3.up:head.position;
+  public bool NearGeneratorLesson(Vector3 position)=>generator&&Vector3.Distance(position,generator.transform.position+Vector3.up)<=SurvivalTuning.Current.generatorVisitRadius;
   void UpdateDirector(){if(state==null||state.ReadOnly)return;int a=0,b=0;var p=head.position;var q=p;if(coop is ICoopKeeperLocations locations)locations.Locations(out a,out p,out b,out q);if(a==0)p=head.position;if(state.ScriptedPartner&&LocalWrenchHeld)state.PipeWorkerActor=a>0?a:1;state.Director?.Tick(Time.time,a,p,b,q,WrenchHeld);UpdateGeneratorIntroduction(p,b,q);if(!sleeping)state.ObserveKeepers(Time.deltaTime,a,p,b,q);}
   void UpdateGeneratorIntroduction(Vector3 first,int b,Vector3 second){
    if(!state.NeedsGeneratorIntroduction||!state.Repaired||state.BriefingHeld||!generator){generatorVisitSeconds=0;return;}
-   var tuning=SurvivalTuning.Current;var target=generator.transform.position+Vector3.up;
+   var tuning=SurvivalTuning.Current;
    // In a human crew, each keeper should see the generator lesson before it advances.
-   bool close=Vector3.Distance(first,target)<=tuning.generatorVisitRadius&&(b<=0||Vector3.Distance(second,target)<=tuning.generatorVisitRadius);
+   bool close=NearGeneratorLesson(first)&&(b<=0||NearGeneratorLesson(second));
    generatorVisitSeconds=close?generatorVisitSeconds+Time.deltaTime:0;
    if(generatorVisitSeconds>=tuning.generatorVisitSeconds){state.CompleteGeneratorIntroduction();generatorVisitSeconds=0;}
   }

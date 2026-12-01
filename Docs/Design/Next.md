@@ -8,7 +8,9 @@ Day 1 now starts with the generator running and the pipe leaking. After the pipe
 
 Selected existing human recordings now cover the first wrench stroke, pipe repair, a slipped valve, an incorrect code, ship sighting, water danger, early bed, end-of-work and flood loss. The host sends the existing cue/age snapshot; obsolete primer/choke, countdown, routine status, ship-pass and the uncertain P7 valve recording stay off. Lines wait for voice chat and stale instructions are discarded; typed instructions remain. Muted tests: 72/72 voice/controls Edit Mode, 6/6 Play Mode, and 21/21 staged Survival/voice tests including solo and two-keeper state progression through Day 4. These are staged, not full human playthroughs.
 
-Next: verify live solo/co-op progression and shared speech, run final regression, build and update PR #89. The Quest is connected but currently running the game: do not interrupt it or launch automatically.
+Two muted Editors joined a real Photon crew and received the same pipe-repair voice cue. With staged station actions and test-teleported rigs they completed the shared generator visit, radio, ship and bunk votes into Days 2 and 3. A follow-up makes the generator visit explicitly say to walk up and stay together. [Evidence](../Verification/S5/SurvivalTutorial/README.md). This is not a physical or full human playthrough.
+
+Next: final regression, build and update PR #89. The Quest is connected but currently running the game: do not interrupt it or launch automatically.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
