@@ -1,0 +1,128 @@
+{
+    "shotName": "06-crew-c",
+    "scene": "Assets/Scenes/Lab/LK_Lab_Environment.unity",
+    "kind": 5,
+    "night": 3,
+    "stormStage": 4,
+    "floodLevel": 0.0,
+    "powerState": true,
+    "timeOfDay": "storm night",
+    "cameraPosition": {
+        "x": -1.7000000476837159,
+        "y": 4.099999904632568,
+        "z": 1.0
+    },
+    "cameraRotation": {
+        "x": 353.8414611816406,
+        "y": 52.30575942993164,
+        "z": 0.0
+    },
+    "focalLength": 50.0,
+    "fieldOfView": 60.0,
+    "focusDistance": 2.796426296234131,
+    "aperture": 4.0,
+    "postExposureOverride": 0.44999998807907107,
+    "dofEnabled": true,
+    "hideHighlights": true,
+    "resolution": {
+        "x": 2560,
+        "y": 1440
+    },
+    "supersample": 2,
+    "avatarPoses": [
+        {
+            "avatar": "PF_CompanionKeeper",
+            "position": {
+                "x": 0.949999988079071,
+                "y": 3.299999952316284,
+                "z": 1.7000000476837159
+            },
+            "headEuler": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "leftHand": {
+                "x": 1.600000023841858,
+                "y": 4.550000190734863,
+                "z": 2.299999952316284
+            },
+            "rightHand": {
+                "x": 1.2407450675964356,
+                "y": 4.480000019073486,
+                "z": 2.235027313232422
+            },
+            "leftEuler": {
+                "x": 70.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "rightEuler": {
+                "x": 70.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "pose": "WrapGrip",
+            "propInHand": "starter T-handle"
+        },
+        {
+            "avatar": "PF_CompanionKeeper",
+            "position": {
+                "x": -0.36000001430511477,
+                "y": 3.299999952316284,
+                "z": 2.0
+            },
+            "headEuler": {
+                "x": 0.0,
+                "y": 35.0,
+                "z": 0.0
+            },
+            "leftHand": {
+                "x": -0.3499999940395355,
+                "y": 4.199999809265137,
+                "z": 2.4000000953674318
+            },
+            "rightHand": {
+                "x": 0.3499999940395355,
+                "y": 4.400000095367432,
+                "z": 2.4000000953674318
+            },
+            "leftEuler": {
+                "x": 70.0,
+                "y": 35.0,
+                "z": 0.0
+            },
+            "rightEuler": {
+                "x": 70.0,
+                "y": 35.0,
+                "z": 0.0
+            },
+            "pose": "WrapGrip",
+            "propInHand": "start-assist lever"
+        }
+    ],
+    "keyPosition": {
+        "x": 1.7000000476837159,
+        "y": 5.599999904632568,
+        "z": 1.149999976158142
+    },
+    "keyTarget": {
+        "x": 0.5,
+        "y": 4.400000095367432,
+        "z": 2.700000047683716
+    },
+    "rimPosition": {
+        "x": -0.699999988079071,
+        "y": 5.300000190734863,
+        "z": 3.3499999046325685
+    },
+    "keyIntensity": 35.0,
+    "rimIntensity": 4.0,
+    "keyColor": {
+        "r": 1.0,
+        "g": 0.6499999761581421,
+        "b": 0.3400000035762787,
+        "a": 1.0
+    },
+    "notes": "Staged in-engine capture, desktop-only lighting and post. Not Quest appearance or co-op transport evidence."
+}

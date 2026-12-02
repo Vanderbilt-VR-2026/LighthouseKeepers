@@ -1,4 +1,32 @@
-# Active checkpoint — powered rooms and Day 1 route (#141)
+# Active checkpoint — poster Part A, waiting for image review (#151)
+
+The user requested a new showcase poster with a **hard stop between Part A captures and Part B layout**. Part A is implemented: an Editor-only capture assembly, dedicated URP/renderer/profile, non-Android `PosterCapture` quality level, fourteen full-resolution PNGs in `Docs/Poster/img/`, serialized cameras and avatar poses, a menu and tested batch entry point. Source captured: `9db0a8b6` on this `sprint-5` worktree. No main merge or root-worktree branch change. No APK build/install/launch for this poster task.
+
+Open [the contact sheet](../Poster/contact-sheet.png), [all fourteen variants](../Poster/contact-sheet-all.png) and [the candid review](../Poster/review.md). Preferred: hero C, beacon, generator A, radio. Pipe needs a closer re-shoot; crew A needs more light on the helper's hand; stairs shows only one enclosed flight; House is a backup. Do not claim every image is finished. No AI imagery. Full-resolution images have been inspected.
+
+Muted verification: **unchanged QualityBaselineTests 3/3**, capture isolation tests **2/2**, fourteen successful game-state restores, filtered native batch capture exit **0**. Seven protected source files match their original hashes, including the Lab scene, Quest pipeline/renderer, graphics/player settings, QuestQuality.md and checked avatar material. Android default quality remains 0. No runtime/network changes: **LK-S5-ROOMLIGHT1 / LK-Lab-Coop-v63**. Capture indicator changes stay Editor-only; shipping follow-up [#151](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/issues/151) is open.
+
+**Next:** wait for the user's reply as required by Part A8. Then address image selections/re-shoots before Part B. Main final deliverable is one editable **48 × 36 inch PowerPoint poster**, plus requested HTML/PDF/PNG/light-body PDF. Read `Docs/Poster/README.md` first. Audit actual main/build facts before writing poster copy: WWII vs older 1923 lore, WIP campaign vs Survival, and Floor 3 bedroom / Floor 4 radio+beacon. Team roles must use the user's exact roster with repository-supported contributions. The supplied poster references and Spellbound PDF still need the Part B extraction. Ask for the QR destination before final exports. Keep body text spacious and above the specified minimum sizes.
+
+**Print gate:** the 5120-pixel hero cannot meet 300 DPI at 48 inches. After selecting the composition, render native 14400-pixel-wide hero/appropriately sized tiles (tile-render if needed), and make the poster build reject insufficient DPI. Current PNGs are Part A compositions, not full-width print masters. M2 Pro supports 4× HDR MSAA despite the dedicated asset requesting 8×; interiors use 2× supersampling. Encoder output is 8-bit PNG. Do not silently upscale or claim the fallback is 8×/16-bit.
+
+```sh
+cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
+# Close only this worktree's Editor before a batch capture. The runner mutes audio.
+/Applications/Unity/Hub/Editor/6000.3.23f1/Unity.app/Contents/MacOS/Unity \
+  -batchmode --burst-disable-compilation -projectPath "$PWD" -buildTarget StandaloneOSX \
+  -executeMethod PosterCapture.Batch.RunAll -posterFilter 01-hero-c \
+  -logFile /tmp/lighthouse-poster-capture.log
+# Omit -posterFilter for all shots; add -posterPreview for small reviews.
+# Do not add -quit or -nographics.
+/tmp/lk-poster-venv/bin/python Docs/Poster/contact_sheet.py
+```
+
+The gameplay/headset checkpoint below remains pending and unchanged. The capture tool has exited Play and the batch Editor has closed.
+
+---
+
+# Previous checkpoint — powered rooms and Day 1 route (#141)
 
 The player got stuck at the Day 1 generator-visit objective. The running generator now starts ready and the repaired pipe advances to the Floor 4 radio, with the other keeper retaining the code-reader role. The bench wrench, selected recorded lines, typed HUD, and Day 2 and Day 3 fault sets are retained. Muted verification: 92/92 focused Edit Mode and 8/8 Play Mode. The new network versions are `LK-S5-ROOMLIGHT1 / LK-Lab-Coop-v63`; both players need the same build.
 
