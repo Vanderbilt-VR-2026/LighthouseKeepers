@@ -1,4 +1,26 @@
-# Active checkpoint — poster Part A, waiting for image review (#151)
+# Active checkpoint — Sprint 5 final release and grading handoff
+
+The latest user request is to finalize PR #150 as Sprint 5, make the correct APK obvious, and publish the supplied gameplay video. Final release is `sprint5-final`, titled **Sprint 5 — Lighthouse Keepers: Survival**. Primary links are at the top of README.md; older submissions are collapsed into history. `Docs/Sprint5.md`, the install guide, Survival guide and two-Quest instructions match the current build. Screenshots come directly from the user's video, not the enhanced poster renders.
+
+Fresh release APK built from clean `851b0e232538408f51fa1ec87e9480601afc7021`: `Builds/Sprint5Final/LighthouseKeepers-Sprint5.apk`. IL2CPP ARM64, both shipping scenes, 0 errors / 10 warnings, VR manifest / ZIP / signature checks passed. SHA-256 `77c089c9ee7fc65c95c3efc9126ee369c1a4a4e0edbffef94fe9655bf76292ba`. Signing certificate matches the earlier installed RoomLight APK. No gameplay changes for this publication; protocol remains **LK-S5-ROOMLIGHT1 / LK-Lab-Coop-v63**. Both players should install the final release download. This new binary was not installed or launched during this task.
+
+The supplied video is **11:50** (710.34 seconds), not exactly 11:30. Published as `LighthouseKeepers-Sprint5-Gameplay.mp4`; only remuxed for fast opening. Original file unchanged, video/audio stream hashes match. See [final release evidence](../Verification/S5/FinalRelease/README.md) and [media receipt](../Verification/S5/FinalRelease/video.json).
+
+PR #150 is the Sprint 5 handoff into main and must be approved/merged by a teammate. Do not merge or approve it yourself. The source checkout remains sprint-5; main and the main-folder coop/two-headsets checkout are untouched. The release APK is accessible independently of PR merge; the new default-branch README appears after the teammate merges it.
+
+Next user action: share the final APK with both testers and have a teammate review/merge #150. Pending engineering acceptance remains #142 (a full natural two-Quest run and sustained performance). New dialogue is optional future work; typed instructions and selected existing human recordings serve the Survival submission. Do not mark unperformed headset checks done. Poster Part A remains separately checkpointed below; no final PowerPoint/PDF has been produced yet.
+
+```sh
+cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
+# Confirm the downloaded final APK before installing:
+shasum -a 256 Builds/Sprint5Final/LighthouseKeepers-Sprint5.apk
+# Install only for a requested headset update; do not launch automatically:
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb install -r Builds/Sprint5Final/LighthouseKeepers-Sprint5.apk
+```
+
+---
+
+# Previous checkpoint — poster Part A review (#151)
 
 The user requested a new showcase poster with a **hard stop between Part A captures and Part B layout**. Part A is implemented: an Editor-only capture assembly, dedicated URP/renderer/profile, non-Android `PosterCapture` quality level, fourteen full-resolution PNGs in `Docs/Poster/img/`, serialized cameras and avatar poses, a menu and tested batch entry point. Source captured: `9db0a8b6` on this `sprint-5` worktree. No main merge or root-worktree branch change. No APK build/install/launch for this poster task.
 

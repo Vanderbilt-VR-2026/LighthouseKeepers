@@ -1,37 +1,47 @@
-# Survival demo
+# Survival — play guide
 
-Two keepers keep a storm-bound lighthouse running and guide ships through the rocks. The aim is to survive as many days as possible. The first day is practice: the flood cannot end the run while the crew learns the jobs. From Day 2, the water rises faster on later days; if it stays too high, the run ends and the log shows the completed days.
+Two keepers keep a storm-bound lighthouse running and guide ships past the rocks. Repair, relay, guide, rest, repeat. Later watches bring a faster flood and more demanding beacon aiming.
 
-## Start
+**[Download the final Sprint 5 APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5.apk)** · [Gameplay video · 11:50](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5-Gameplay.mp4) · [Install help](INSTALL.md)
 
-Use the same current Survival build on both headsets. The host selects **PLAY → HOST / PLAY ALONE** and shares the crew code. The second keeper selects **PLAY → JOIN CREW**, enters it and joins; the host presses **START**. Both headsets must show network version **LK-S5-SURVIVAL1**. Hosting and joining need an internet connection.
+## Start a crew
 
-For one player, choose **HOST / PLAY ALONE** and start. If the network is unavailable, choose the offline start; Owen takes the other duty. The earlier published APKs do not contain the latest demo changes.
+Install the same APK on both Quests. Both lobbies must show **LK-S5-ROOMLIGHT1** (gameplay protocol **LK-Lab-Coop-v63**).
 
-## One watch
+Host: **PLAY → HOST / PLAY ALONE**. Friend: **PLAY → JOIN CREW**, enter the host's code. Choose complementary **Lightkeeper** and **Machinist** duties; when both names appear, the host presses **START**. Internet is needed for the online crew. There is no READY step.
 
-1. Read the in-game briefing. Pick **Lightkeeper** or **Machinist** in the lobby. Press **B** to recall the current job.
-2. At the Floor 2 generator, the Machinist fills the tank while the partner holds **START ASSIST**. Pull the starter in its timing window.
-3. At the Floor 1 pipe, one keeper holds the pressure valve while the other grips the wrench and tightens the bolts. Power the pump so the water drains.
-4. At the House and Floor 4 radio, one keeper reads the code to the other. Enter it, grip the microphone and hold its trigger to transmit.
-5. Go outside on Floor 4. Turn the beacon wheel and keep the beam on the ship as it passes.
-6. When the work is complete, both keepers go to the Floor 3 bunk and rest to begin the next day. A solo keeper rests with Owen as the partner.
+Playing alone: host and START immediately. Owen takes the other duty. Without internet, use START on **No connection — Play offline**.
 
-The on-screen instruction is the source of the current task; use it if the station order changes. **HIGH WATER** remains visible while the flood is dangerous. If the lighthouse floods, choose **START A NEW RUN** to begin at Day 1, or return to the lobby.
+## Day 1 — learn the lighthouse
 
-## Controls
+The generator is already running; only the pipe is broken. The first day protects the crew from a flood loss while learning.
 
-| Input | Use |
-| --- | --- |
-| Left stick | Move |
-| Right stick | Turn |
-| Grip | Hold tools and operate physical controls |
-| Trigger | Select menu buttons; hold while gripping the radio microphone to transmit |
-| B | Show the current objective |
-| Left menu button | Open the watch menu |
+1. Read the briefing, use the **left stick to move**, and take the walkie from the bench with the **side grip**. Release it to return it to your right-hip clip.
+2. Follow your own objective: one keeper picks up the bench wrench, while the other holds the red pressure valve at the **Floor 1 pipe**. The wrench keeper tightens the three bolts. Owen supplies the other part in solo play.
+3. Once the pipe holds, follow the instructions to the **Floor 4 radio**. The partner reads the House clue. Power the radio, tune to the displayed frequency, enter the complete code, then **grip the microphone and hold trigger** to transmit. This is a button action, not speech recognition.
+4. Go **outside on Floor 4** to the beacon wheel. Turn it to keep the beam on the ship during its passage.
+5. When the watch is complete, both keepers **grip the bed on Floor 3** to rest. A solo player rests with Owen as the partner.
 
-The light on each keeper's hard hat follows their gaze. Instructions are text for now; final recorded dialogue is still pending.
+There is no generator-visit gate on Day 1. It is working already; restart it when it actually fails on a later watch.
 
-## Verification status
+## Day 2 — bring the power back
 
-The current source has passed rules tests and staged two-Editor crew checks for complementary tasks, radio assignment, shared sleep and flood/retry. The [verification record](Verification/S5/SurvivalDemo/README.md) distinguishes those checks from a complete two-person headset run. Headset readability, physical interaction, voice and sustained performance are still to be checked.
+Now the generator and pipe need repair. Follow your assigned instructions at **Floor 2**: fill the generator from the red can, then one keeper holds **START ASSIST** while the other pulls the starter at the indicated time. Complete the timed pulls. The power and room lighting return; headlamps switch off automatically. Repair the pipe together, relay the code, guide the ship and rest.
+
+## Day 3 and beyond
+
+All stations enter the loop. The objectives coordinate each keeper's job and give the floor and action. A radio clearance brings the ship into the passage. Finish the work and rest together to advance; there is no fixed last day. From Day 4, the flood multiplier rises by four percentage points per day, and the aiming tolerance tightens toward its lower limit.
+
+From Day 2, severe flooding can end the run. The log records completed days and offers **START A NEW RUN** or the lobby. Ship guidance is a shared job; a ship error is not a separate Survival game-over condition.
+
+## If you lose your place
+
+- **B:** instantly re-read your current objective. This is the fastest way to find the next action.
+- **LEFT MENU → READ THE DUTY BRIEFING:** reopen the three-page guide at any time.
+- **Side grip:** pick up tools and hold physical controls. Bring your virtual hand close to the object.
+- **Trigger:** choose menu buttons; hold it while gripping the fixed radio microphone to transmit.
+- **Left stick / right stick:** walk / snap-turn. Physical room obstacles do not require you to walk into them.
+
+The powered room lights help you see. Hardhat lights automatically provide backup illumination when the shared lights circuit is dark. Selected existing recordings supplement typed on-screen guidance.
+
+[Build and verification record](Verification/S5/FinalRelease/README.md) distinguishes the packaged APK, staged tests, actual gameplay video and pending two-person headset checks.

@@ -1,5 +1,7 @@
 # Play together on two Quests
 
+**Use [LighthouseKeepers-Sprint5.apk](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5.apk) on both headsets.** Lobby version: **LK-S5-ROOMLIGHT1**; gameplay protocol: **LK-Lab-Coop-v63**.
+
 1. On each paired phone, enable the Quest’s Developer Mode in Meta Horizon. Connect the headset by USB and accept Allow USB debugging.
 2. On each computer, use SideQuest’s Install APK button (or drag the APK in). Install the **same release APK on both headsets**. [Detailed install help](INSTALL.md).
 3. Open Lighthouse Keepers from Library → Unknown Sources. Both headsets need internet. Check their lobby NETWORK VERSION matches.
