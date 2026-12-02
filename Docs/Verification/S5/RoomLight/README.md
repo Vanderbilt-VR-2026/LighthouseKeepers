@@ -11,3 +11,5 @@ The Survival soundtrack previously faded to silence for more than 20 seconds in 
 Both players need **LK-S5-ROOMLIGHT1 / LK-Lab-Coop-v63**. Keep the Editor muted for every Play Mode or test run; do not launch on the headset without the player's request.
 
 Verification: 92/92 focused Edit Mode and 8/8 Play Mode for the Day 1 route; after lighting and music changes, 11/11 focused Play Mode. Full Edit Mode passed 727/732 with the same five known failures as the preceding build (stair clearance, one old caption check, two Campaign sabotage checks and an architecture boundary check). The tests exercise simulated progression, replica state, automatic light transitions and the former music-silence interval; they do not replace a physical two-player playthrough.
+
+The release APK was built from clean source `2c45dce2` and passed package, Quest device, archive and signature checks. At the user's request it was installed on Quest 3, the installed hash matched, and the game was not launched. [Install receipt](quest-install.json). Local APK: `Builds/LighthouseKeepers-RoomLight-2c45dce2.apk`, SHA-256 `50ba6cc447e85a4890275bf4af08a3c80efc3bbb8928bc8602dbc8e4fb6d5a81`.

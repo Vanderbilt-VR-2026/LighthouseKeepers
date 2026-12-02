@@ -2,7 +2,19 @@
 
 The player got stuck at the Day 1 generator-visit objective. The running generator now starts ready and the repaired pipe advances to the Floor 4 radio, with the other keeper retaining the code-reader role. The bench wrench, selected recorded lines, typed HUD, and Day 2 and Day 3 fault sets are retained. Muted verification: 92/92 focused Edit Mode and 8/8 Play Mode. The new network versions are `LK-S5-ROOMLIGHT1 / LK-Lab-Coop-v63`; both players need the same build.
 
-Powered rooms now have a brighter textured fill and a single pooled, shadowless room light. Both keepers' headlamps automatically turn on when the shared lights circuit is dark. Inspected Editor images are in [RoomLight](../Verification/S5/RoomLight/README.md); headset brightness and performance still need a worn test. Survival music no longer deliberately fades to silence during its recurring storm-rest window, and the music source has higher priority than incidental effects. Muted final verification: 11/11 focused Play Mode and 727/732 full Edit Mode, with the same five failures as before this change. Next: build a clean APK, install without launching (the user approved closing the current session), then document and push the result.
+Powered rooms now have a brighter textured fill and a single pooled, shadowless room light. Both keepers' headlamps automatically turn on when the shared lights circuit is dark. Inspected Editor images are in [RoomLight](../Verification/S5/RoomLight/README.md); headset brightness and performance still need a worn test. Survival music no longer deliberately fades to silence during its recurring storm-rest window, and the music source has higher priority than incidental effects. Muted final verification: 11/11 focused Play Mode and 727/732 full Edit Mode, with the same five failures as before this change.
+
+Built clean source `2c45dce2` and installed `Builds/LighthouseKeepers-RoomLight-2c45dce2.apk` on the Quest after the user approved closing their session. Its installed SHA-256 matches `50ba6cc447e85a4890275bf4af08a3c80efc3bbb8928bc8602dbc8e4fb6d5a81`; it was not launched. Draft PR [#150](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/150) holds the unmerged changes. Next: a headset playtest of the Day 1 bench, pipe, Floor 4 handoff, powered rooms, blackout headlamp and continuous music; then a two-player run with both players on v63. Do not launch the headset without the user's request.
+
+```sh
+cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
+# Mute the Editor before every Play/test run.
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+# Reinstall only when the current Quest session is finished:
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb install -r Builds/LighthouseKeepers-RoomLight-2c45dce2.apk
+```
+
+DEVICE CHECKS PENDING: room brightness and contrast on all floors; headlamp during generator failure and after restart; music through several minutes and voice/chat; Day 1 wrench and Floor 4 route; Day 2–3 progression; real two-player role handoff and network join; sustained Quest GPU/frame time with the pooled light.
 
 ---
 
