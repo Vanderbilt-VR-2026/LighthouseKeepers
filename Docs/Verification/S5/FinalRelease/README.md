@@ -2,6 +2,8 @@
 
 Release: [sprint5-final](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint5-final). Review: [PR #150](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/150). The handoff is the Survival game; Campaign remains WIP. Main is changed only by teammate approval and merge.
 
+Published and verified anonymously: release page, branch README and PR return HTTP 200; the MP4 responds to range requests; the checksum file matches; a complete public APK download matches the SHA-256 below. GitHub identifies `sprint5-final` as the latest release. PR #150 is Ready for review and mergeable, with **REVIEW_REQUIRED** as the merge gate. [Publication receipt](publication.json).
+
 ## Final APK
 
 | Field | Value |

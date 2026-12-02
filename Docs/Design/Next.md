@@ -8,6 +8,8 @@ The supplied video is **11:50** (710.34 seconds), not exactly 11:30. Published a
 
 PR #150 is the Sprint 5 handoff into main and must be approved/merged by a teammate. Do not merge or approve it yourself. The source checkout remains sprint-5; main and the main-folder coop/two-headsets checkout are untouched. The release APK is accessible independently of PR merge; the new default-branch README appears after the teammate merges it.
 
+Publication is complete: GitHub marks `sprint5-final` as Latest, with APK + MP4 + SHA256SUMS. Anonymous HTTP checks passed and a full public APK download matched the local hash. PR #150 is Ready for review, mergeable, and blocked only by `REVIEW_REQUIRED`; there are no status-check contexts reported for its head. The optional repository About-link update was rejected by GitHub with HTTP 404, so those settings remain unchanged. The README's release links work now on sprint-5 and become the default after teammate merge.
+
 Next user action: share the final APK with both testers and have a teammate review/merge #150. Pending engineering acceptance remains #142 (a full natural two-Quest run and sustained performance). New dialogue is optional future work; typed instructions and selected existing human recordings serve the Survival submission. Do not mark unperformed headset checks done. Poster Part A remains separately checkpointed below; no final PowerPoint/PDF has been produced yet.
 
 ```sh
