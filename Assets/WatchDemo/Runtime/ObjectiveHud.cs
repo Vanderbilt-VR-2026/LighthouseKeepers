@@ -116,7 +116,7 @@ namespace LighthouseKeepers.WatchDemo
   }
   void TypeClick(int before,int after)
   {if(after>before&&Time.unscaledTime>=nextTypeClick&&typeSound&&typeClick){typeSound.pitch=.96f+(after%5)*.02f;typeSound.PlayOneShot(typeClick);nextTypeClick=Time.unscaledTime+.065f;}}
-  string ActionTitle(int value)=>value==(int)KeeperStep.CheckFuel&&watch.State.NeedsGeneratorIntroduction?KeeperStrings.Get("survival.guide.generator"):value==(int)KeeperStep.RadioCode&&watch.State.ScriptedPartner&&GetComponent<CrewCompanion>() is CrewCompanion helper&&!helper.CodeDelivered?KeeperStrings.Get("radio.askOwen"):watch.State.Director!=null?watch.State.Director.Instruction((KeeperStep)value):value== -2?KeeperStrings.Get("hud.complete"):value<0?KeeperStrings.Get("hud.rest"):watch.State.Definition.tasks[value].taskText;
+  string ActionTitle(int value)=>value==(int)KeeperStep.RadioCode&&watch.State.ScriptedPartner&&GetComponent<CrewCompanion>() is CrewCompanion helper&&!helper.CodeDelivered?KeeperStrings.Get("radio.askOwen"):watch.State.Director!=null?watch.State.Director.Instruction((KeeperStep)value):value== -2?KeeperStrings.Get("hud.complete"):value<0?KeeperStrings.Get("hud.rest"):watch.State.Definition.tasks[value].taskText;
   string Title(int value){
    if(watch.State.Scare.Active&&GetComponent<NightmareScene>() is NightmareScene scene)return scene.Instruction;
    var step=(KeeperStep)value;
@@ -124,7 +124,6 @@ namespace LighthouseKeepers.WatchDemo
     if(step==KeeperStep.GrabWalkie&&HereFloor()==0&&GetComponent<ArrivalEquipment>() is ArrivalEquipment kit&&kit.Target){var delta=kit.Target.position-head.position;delta.y=0;nearWalkie=WalkieWithinReach(nearWalkie,delta.magnitude);return KeeperStrings.Get(nearWalkie?"survival.kit.grip":"survival.kit.walk");}
     var partnerStep=watch.PartnerInstruction;var travelStep=step==KeeperStep.HelpPartner&&partnerStep!=KeeperStep.None?partnerStep:step;
     int target=watch.InstructionFloor(travelStep);string travel=SurvivalTravel(travelStep,target,HereFloor());if(travel.Length>0)return travel;
-    if(step==KeeperStep.CheckFuel&&watch.State.NeedsGeneratorIntroduction){if(!watch.NearGeneratorLesson(head.position))return KeeperStrings.Get("survival.guide.visitGenerator");return KeeperStrings.Get(watch.State.HumanKeeperCount>1?"survival.guide.generatorCrew":"survival.guide.generator");}
     if(step==KeeperStep.HelpPartner){string job=ObjectiveDirector.Job(partnerStep),key=job==WatchState.GeneratorStation?"generator":job==WatchState.PipeStation?"pipe":job==WatchState.RadioStation?"radio":job==WatchState.BeaconStation||job=="SHIP"?"beacon":"";if(key.Length>0)return KeeperStrings.Get("survival.partner."+key);}
    }
    if(!watch.State.Survival&&ObjectiveDirector.Job(step)==WatchState.RadioStation&&step!=KeeperStep.ReadCode&&ObjectiveHud.FloorAt(head.position.y)!=4)return KeeperStrings.Get("radio.goF4");return ActionTitle(value);

@@ -1,4 +1,10 @@
-# Active checkpoint — Survival staged introduction (#141)
+# Active checkpoint — powered rooms and Day 1 route (#141)
+
+The player got stuck at the Day 1 generator-visit objective. The running generator now starts ready and the repaired pipe advances to the Floor 4 radio, with the other keeper retaining the code-reader role. The bench wrench, selected recorded lines, typed HUD, and Day 2 and Day 3 fault sets are retained. Muted verification: 92/92 focused Edit Mode and 8/8 Play Mode. The new network versions are `LK-S5-ROOMLIGHT1 / LK-Lab-Coop-v63`; both players need the same build. Next: make powered rooms bright across their full area and turn the headlamps on automatically during blackout; then build and perform connected-device checks without interrupting an active session.
+
+---
+
+# Previous checkpoint — Survival staged introduction (#141)
 
 The user wants the briefing easy to re-read and an introductory Day 1 with the generator running and only the pipe broken, Day 2 with pipe and generator faults, Day 3 with all stations, then endless play with a gentler flood increase. Day 1 should still teach the working radio, beacon, ship and sleep. Use only older human-recorded lines that accurately match the current actions; keep spoken guidance sparse.
 

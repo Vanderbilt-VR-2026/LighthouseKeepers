@@ -18,8 +18,6 @@ namespace LighthouseKeepers.WatchDemo
         [Min(1)] public float approachSeconds=45,passageSeconds=30;
         [Range(0,1)] public float initialFuel=.05f;
         [Range(.5f,1)] public float tutorialFuel=1f;
-        [Min(.5f)] public float generatorVisitRadius=2f;
-        [Min(.1f)] public float generatorVisitSeconds=8f;
         [Range(.28f,.9f)] public float poweredBulbMinimum=.58f;
         [Range(.65f,1.5f)] public float poweredBulbGlow=1.1f;
         [Range(0f,.35f)] public float poweredBulbSurfaceGlow=.16f;
