@@ -60,10 +60,13 @@ namespace LighthouseKeepers.WatchDemo
    }
    bool wantedHorror=!continuous&&drownedScore&&s.Drowned!=null&&DrownedHorror.ScoreWanted(s.Drowned.Phase,DrownedAppearance.Sightings,watch.Sleeping||s.Failed);
    if(wantedHorror!=horrorDeck){horrorDeck=wantedHorror;if(horrorDeck)SetDeck(drownedScore,(float)System.Math.Max(0,s.Elapsed-s.Drowned.Since));else if(mode>=0)SetDeck(clips[mode],(float)System.Math.Max(0,s.Elapsed-since));}
-   if(continuous){PollIntenseBeats();bedOverlayGain=Mathf.MoveTowards(bedOverlayGain,OverlayPlaying?.85f:1,Time.unscaledDeltaTime*(OverlayPlaying?2:.25f));deck[0].volume=settings.providedMusicVolume*bedOverlayGain;deck[1].volume=settings.intenseOverlayVolume;}
+   if(continuous){if(!deck[0].isPlaying&&deck[0].clip)deck[0].Play();PollIntenseBeats();bedOverlayGain=Mathf.MoveTowards(bedOverlayGain,OverlayPlaying?.85f:1,Time.unscaledDeltaTime*(OverlayPlaying?2:.25f));deck[0].volume=settings.providedMusicVolume*bedOverlayGain;deck[1].volume=settings.intenseOverlayVolume;}
    else {
    fadeAge+=Time.unscaledDeltaTime;float t=Mathf.Clamp01(fadeAge/settings.crossfadeSeconds);
-   float restTarget=!horrorDeck&&StormRest(s.Day,s.Elapsed,mode)?(settings.demoSoundtrack&&!survivalScore?.3f:0):1;restGain=Mathf.MoveTowards(restGain,restTarget,Time.unscaledDeltaTime/(mode==2?.5f:2));float rest=restGain;
+   // Survival keeps its score throughout the watch; the old storm-rest window
+   // otherwise muted it for 20+ seconds every three minutes.
+   float restTarget=!survivalScore&&!horrorDeck&&StormRest(s.Day,s.Elapsed,mode)?(settings.demoSoundtrack?.3f:0):1;restGain=Mathf.MoveTowards(restGain,restTarget,Time.unscaledDeltaTime/(mode==2?.5f:2));float rest=restGain;
+   if(mode>=0&&!deck[active].isPlaying&&deck[active].clip)deck[active].Play();
    deck[active].volume=rest*settings.musicVolume*Mathf.Sin(t*Mathf.PI*.5f);deck[1-active].volume=rest*settings.musicVolume*Mathf.Cos(t*Mathf.PI*.5f);
    if(t>=1)deck[1-active].Stop();
    }

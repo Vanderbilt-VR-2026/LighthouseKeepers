@@ -35,7 +35,9 @@ namespace LighthouseKeepers.Core
   {
    if(!source||!groups.TryGetValue(bus,out var group))return;
    if(SceneManager.GetActiveScene().name=="LK_NetworkLobby"&&source.clip&&source.clip.name.StartsWith("Placeholder_"))source.Stop();
-   source.outputAudioMixerGroup=group;source.priority=bus=="VoiceChat"?0:bus=="Radio"?10:bus=="SFX_Critical"?40:bus=="SFX_World"?90:bus=="Ambience"?140:200;
+   // Keep the score ahead of incidental world sounds when Quest reaches its
+   // real-voice limit, while preserving priority for speech and critical cues.
+   source.outputAudioMixerGroup=group;source.priority=bus=="VoiceChat"?0:bus=="Radio"?10:bus=="SFX_Critical"?40:bus=="Music"?65:bus=="SFX_World"?90:bus=="Ambience"?140:200;
    var fearFilter=source.GetComponent<FearWorldFilter>();bool filterWorld=bus=="SFX_World"||bus=="Ambience";if(filterWorld&&!fearFilter&&FearWorldFilter.CanAttach(source))fearFilter=source.gameObject.AddComponent<FearWorldFilter>();if(fearFilter)fearFilter.FilterBus=filterWorld;
    if(!routed.Add(source.GetInstanceID()))return;
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
