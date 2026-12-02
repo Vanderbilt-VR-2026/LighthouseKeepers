@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using LighthouseKeepers.Core;
 using LighthouseKeepers.Core.Progression;
 using LighthouseKeepers.Gameplay.Interaction;
 using LighthouseKeepers.Lobby;
@@ -75,7 +76,9 @@ namespace LighthouseKeepers.WatchDemo
             var s=watch.State; var tune=s.Sprint5; if(!tune){local.enabled=partner.enabled=false;return;}
             var horror=HorrorTuning.Current;
             foreach(var l in Lights){l.range=tune.lanternHighRange;l.intensity=tune.lanternHighIntensity;l.spotAngle=horror.lanternHighBeamAngle;l.innerSpotAngle=horror.lanternHighBeamInner;}
-            bool active=!watch.Sleeping&&!s.Failed;
+            // The room lights are the primary working light. The helmet beam is
+            // automatic backup for an outage, disabled circuit, or blackout scene.
+            bool active=!watch.Sleeping&&!s.Failed&&!s.HasPower(PowerCircuit.Lights);
             local.enabled=active;
             watch.DrownedViewers(out int a,out var p,out var f,out int b,out var q,out var g);
             var locations=s.Coop as ICoopKeeperLocations;int localActor=locations?.LocalActor??0;

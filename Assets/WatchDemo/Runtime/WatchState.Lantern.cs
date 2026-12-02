@@ -5,8 +5,8 @@ namespace LighthouseKeepers.WatchDemo
   public LanternState Lanterns {get;private set;}
   LanternState NewLanterns(DayDefinition day){
    if(!Master||!Sprint5||!Sprint5.oilLanterns||day.scenario?.configured!=true)return null;
-   // Reuse the existing replicated frame and host-owned stun timers. Helmet lamps
-   // are always on and have no fuel or hand-held switch in either game mode.
+   // Keep the existing replicated equipment and stun timers. Helmet lamps have
+   // no fuel or hand-held switch and provide light when the room circuit is out.
    var lights=new LanternState(Sprint5.lanternHighSeconds,Sprint5.lanternLowSeconds,Sprint5.lanternPourSeconds,Sprint5.lanternStunSeconds,Sprint5.lanternStunCost,true,true);
    lights.Cycle(0);lights.Cycle(1);lights.ReadOnly=ReadOnly;return lights;
   }

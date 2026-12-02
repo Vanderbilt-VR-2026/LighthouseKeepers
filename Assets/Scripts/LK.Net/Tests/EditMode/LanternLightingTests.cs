@@ -16,7 +16,7 @@ namespace LighthouseKeepers.Net.Tests
   object New(int day,KeeperGameMode mode){var c=Resources.Load("M3Campaign");var s=Activator.CreateInstance(T("WatchState"),c.GetType().GetField("nights").GetValue(c),day,Resources.Load("S4Tuning"),Resources.Load("S4M2Tuning"),Resources.Load("ImmersionTuning"),mode);watches.Add(s);return s;}
   [TearDown]public void Cleanup(){foreach(var s in watches)Call(s,"DisposeSurvival");watches.Clear();}
   [TestCase(KeeperGameMode.Campaign)][TestCase(KeeperGameMode.Survival)]
-  public void EveryNightStartsBothHeadlampsAndReplicasKeepThemOn(KeeperGameMode mode){
+  public void EveryNightEquipsBothBackupHeadlampsAndReplicasKeepThem(KeeperGameMode mode){
    for(int day=1;day<=5;day++){
     var host=New(day,mode);var lamps=Get<LanternState>(host,"Lanterns");Assert.NotNull(lamps);Assert.True(lamps.UnlimitedOil);Assert.True(lamps.FocusOnly);
     Assert.AreEqual(LanternWick.High,lamps.Wick(0));Assert.AreEqual(LanternWick.High,lamps.Wick(1));

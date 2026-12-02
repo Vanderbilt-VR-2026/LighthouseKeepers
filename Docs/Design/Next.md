@@ -1,6 +1,8 @@
 # Active checkpoint — powered rooms and Day 1 route (#141)
 
-The player got stuck at the Day 1 generator-visit objective. The running generator now starts ready and the repaired pipe advances to the Floor 4 radio, with the other keeper retaining the code-reader role. The bench wrench, selected recorded lines, typed HUD, and Day 2 and Day 3 fault sets are retained. Muted verification: 92/92 focused Edit Mode and 8/8 Play Mode. The new network versions are `LK-S5-ROOMLIGHT1 / LK-Lab-Coop-v63`; both players need the same build. Next: make powered rooms bright across their full area and turn the headlamps on automatically during blackout; then build and perform connected-device checks without interrupting an active session.
+The player got stuck at the Day 1 generator-visit objective. The running generator now starts ready and the repaired pipe advances to the Floor 4 radio, with the other keeper retaining the code-reader role. The bench wrench, selected recorded lines, typed HUD, and Day 2 and Day 3 fault sets are retained. Muted verification: 92/92 focused Edit Mode and 8/8 Play Mode. The new network versions are `LK-S5-ROOMLIGHT1 / LK-Lab-Coop-v63`; both players need the same build.
+
+Powered rooms now have a brighter textured fill and a single pooled, shadowless room light. Both keepers' headlamps automatically turn on when the shared lights circuit is dark. Inspected Editor images are in [RoomLight](../Verification/S5/RoomLight/README.md); headset brightness and performance still need a worn test. Survival music no longer deliberately fades to silence during its recurring storm-rest window, and the music source has higher priority than incidental effects. Muted final verification: 11/11 focused Play Mode and 727/732 full Edit Mode, with the same five failures as before this change. Next: build a clean APK, install without launching (the user approved closing the current session), then document and push the result.
 
 ---
 
