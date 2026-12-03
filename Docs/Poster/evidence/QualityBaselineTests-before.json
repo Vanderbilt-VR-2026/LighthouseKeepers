@@ -1,0 +1,34 @@
+{
+  "status": "completed",
+  "duration": 1.57,
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "LighthouseKeepers.Editor.Environment.Tests.QualityBaselineTests.AndroidQuestSettingsAndWorldTextureImportsMatchFieldManual",
+      "Status": "Passed",
+      "Duration": 0.0144998,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "LighthouseKeepers.Editor.Environment.Tests.QualityBaselineTests.AuthoredLabHasBakedFixturesAndRouteProbes",
+      "Status": "Passed",
+      "Duration": 1.4088558,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "LighthouseKeepers.Editor.Environment.Tests.QualityBaselineTests.RuntimeNeverUsesViewportScalingAndEnablesFixedFoveation",
+      "Status": "Passed",
+      "Duration": 0.1262422,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

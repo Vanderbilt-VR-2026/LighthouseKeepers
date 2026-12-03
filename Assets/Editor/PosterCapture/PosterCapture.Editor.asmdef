@@ -1,0 +1,7 @@
+{
+  "name": "PosterCapture.Editor",
+  "rootNamespace": "PosterCapture",
+  "references": ["Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime", "LK.Net", "LK.Gameplay.Interaction", "LK.Presentation", "Unity.TextMeshPro", "UnityEngine.UI", "Unity.XR.CoreUtils", "Unity.XR.Interaction.Toolkit", "Unity.InputSystem"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

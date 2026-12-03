@@ -11,7 +11,7 @@ namespace LighthouseKeepers.WatchDemo {
   public bool Active=>actor&&actor.activeSelf;
   public string LearnedCode=>learnedCode;public bool CodeDelivered {get;private set;}
   public string Status=>KeeperStrings.Get(statusKey);
-  bool dutyExplained,generatorIntroStarted;bool wantsCode;float reportUntil,radioPoseUntil,nextReport;string reportLine="";GameObject radioProp;
+  bool dutyExplained,firstPipeMessageCleared;bool wantsCode;float reportUntil,radioPoseUntil,nextReport;string reportLine="";GameObject radioProp;
   public bool ReportActive=>Time.unscaledTime<reportUntil;public string ReportLine=>reportLine;
   public void RequestReport(){if(!Active||Time.unscaledTime<nextReport)return;if(RequestClearance())return;nextReport=Time.unscaledTime+tuning.reportCooldown;if(watch.State.HasRadioRelay&&learnedCode.Length==0){wantsCode=true;SetCommand(CompanionCommand.Work);Report(KeeperStrings.Get("companion.fetchReply"));}else Report(learnedCode.Length>0?learnedCode:KeeperStrings.Get("companion.readyReply"));}
   void Report(string text){if(learnedCode.Length>0&&text.Contains(learnedCode))CodeDelivered=true;reportLine=text;reportUntil=Time.unscaledTime+tuning.reportSeconds;radioPoseUntil=Time.unscaledTime+tuning.radioGestureSeconds;var n=FindAnyObjectByType<HarborRadio>();if(n)n.RecordSilentLine(text,KeeperStrings.Get("companion.name"));watch.GetComponent<ObjectiveHud>()?.RevealFor(tuning.reportSeconds);}
@@ -72,7 +72,7 @@ namespace LighthouseKeepers.WatchDemo {
    if(!watch||watch.State==null)return;var s=watch.State;
    if(s.ReadOnly||s.HumanKeeperCount>1||!tuning.enabled){if(Active)Retire();return;}
    if(!Active){if(Time.time<nextPath)return;nextPath=Time.time+3;if(!Spawn())return;}
-   if(night!=s.Day||s.Elapsed<lastWatchElapsed){ClearStationMemory();dutyExplained=generatorIntroStarted=false;night=s.Day;learnedCode="";wantsCode=false;reportUntil=0;SetCommand(CompanionCommand.Work);}
+   if(night!=s.Day||s.Elapsed<lastWatchElapsed){ClearStationMemory();dutyExplained=firstPipeMessageCleared=false;night=s.Day;learnedCode="";wantsCode=false;reportUntil=0;SetCommand(CompanionCommand.Work);}
    lastWatchElapsed=s.Elapsed;if(s.BriefingHeld){Release();return;}
    // The first solo keeper learns movement and takes a radio before Owen
    // starts work or describes controls on a different floor.
@@ -103,12 +103,8 @@ namespace LighthouseKeepers.WatchDemo {
    if(command==CompanionCommand.Wait){Release();if(statusKey!="companion.blocked")statusKey="companion.wait";return;}
    if((s.Day>1||s.Survival)&&!dutyExplained&&!s.Recovery.LessonActive&&!s.Recovery.AnyDown){dutyExplained=true;Report(KeeperStrings.Get(s.Survival&&s.Day==1?(Duty==CrewDuty.Machinist?"companion.firstPipeWorker":"companion.firstPipeHolder"):Duty==CrewDuty.Machinist?"companion.dutyMachinist":"companion.dutyLightkeeper"));}
    bool support=command==CompanionCommand.Work||command==CompanionCommand.Help;
-   // Follow the player to the generator lesson instead of completing the next
-   // station off-screen while the first watch is still being introduced.
-   if(s.NeedsGeneratorIntroduction&&s.Repaired){
-    if(!generatorIntroStarted){generatorIntroStarted=true;reportUntil=radioPoseUntil=0;var voice=FindAnyObjectByType<HarborRadio>();if(voice)voice.ClearSilentLine(KeeperStrings.Get("companion.name"));}
-    if(holding||workStep!=KeeperStep.None)Release();support=false;
-   }
+   // The initial pipe instruction is obsolete as soon as the joint is fixed.
+   if(s.Survival&&s.Day==1&&s.Repaired&&!firstPipeMessageCleared){firstPipeMessageCleared=true;reportUntil=radioPoseUntil=0;var voice=FindAnyObjectByType<HarborRadio>();if(voice)voice.ClearSilentLine(KeeperStrings.Get("companion.name"));}
    if(support&&AssistEngine()){CheckRoute();return;}
    if(support&&WorkStation()){CheckRoute();return;}
    if(support&&s.Pressure?.CrewRequired==true&&!s.Repaired&&valve&&(watch.CurrentInstruction==KeeperStep.TightenBolt||Vector3.Distance(head.position,valve.transform.position)<3)){

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dede1d3e2cba485aae3bba58e41401a, type: 3}
+  m_Name: 06-crew-c
+  m_EditorClassIdentifier: PosterCapture.Editor::PosterCapture.PosterShot
+  shotName: 06-crew-c
+  scene: Assets/Scenes/Lab/LK_Lab_Environment.unity
+  kind: 5
+  night: 3
+  stormStage: 4
+  floodLevel: 0
+  powerState: 1
+  timeOfDay: storm night
+  cameraPosition: {x: -1.7, y: 4.1, z: 1}
+  cameraRotation: {x: 353.84146, y: 52.30576, z: 0}
+  focalLength: 50
+  fieldOfView: 60
+  focusDistance: 2.7964263
+  aperture: 4
+  postExposureOverride: 0.45
+  dofEnabled: 1
+  hideHighlights: 1
+  resolution: {x: 2560, y: 1440}
+  supersample: 2
+  avatarPoses:
+  - avatar: PF_CompanionKeeper
+    position: {x: 0.95, y: 3.3, z: 1.7}
+    headEuler: {x: 0, y: 0, z: 0}
+    leftHand: {x: 1.6, y: 4.55, z: 2.3}
+    rightHand: {x: 1.2407451, y: 4.48, z: 2.2350273}
+    leftEuler: {x: 70, y: 0, z: 0}
+    rightEuler: {x: 70, y: 0, z: 0}
+    pose: WrapGrip
+    propInHand: starter T-handle
+  - avatar: PF_CompanionKeeper
+    position: {x: -0.36, y: 3.3, z: 2}
+    headEuler: {x: 0, y: 35, z: 0}
+    leftHand: {x: -0.35, y: 4.2, z: 2.4}
+    rightHand: {x: 0.35, y: 4.4, z: 2.4}
+    leftEuler: {x: 70, y: 35, z: 0}
+    rightEuler: {x: 70, y: 35, z: 0}
+    pose: WrapGrip
+    propInHand: start-assist lever
+  keyPosition: {x: 1.7, y: 5.6, z: 1.15}
+  keyTarget: {x: 0.5, y: 4.4, z: 2.7}
+  rimPosition: {x: -0.7, y: 5.3, z: 3.35}
+  keyIntensity: 35
+  rimIntensity: 4
+  keyColor: {r: 1, g: 0.65, b: 0.34, a: 1}
+  notes: Staged in-engine capture, desktop-only lighting and post. Not Quest appearance
+    or co-op transport evidence.

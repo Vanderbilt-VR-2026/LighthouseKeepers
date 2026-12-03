@@ -1,0 +1,80 @@
+{
+  "release": {
+    "url": "https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint5-final",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "finalHost": "github.com",
+    "bytes": 150730
+  },
+  "readme": {
+    "url": "https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/blob/sprint-5/README.md",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "finalHost": "github.com",
+    "bytes": 254469
+  },
+  "pull_request": {
+    "url": "https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/150",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "finalHost": "github.com",
+    "bytes": 279330
+  },
+  "video": {
+    "url": "https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5-Gameplay.mp4",
+    "status": 206,
+    "contentType": "application/octet-stream",
+    "finalHost": "release-assets.githubusercontent.com",
+    "mp4Header": true
+  },
+  "checksum": {
+    "url": "https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/SHA256SUMS.txt",
+    "status": 200,
+    "contentType": "application/octet-stream",
+    "finalHost": "release-assets.githubusercontent.com",
+    "matchesLocal": true
+  },
+  "apk": {
+    "url": "https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5.apk",
+    "status": 200,
+    "contentType": "application/vnd.android.package-archive",
+    "finalHost": "release-assets.githubusercontent.com",
+    "bytes": 122701048,
+    "sha256": "77c089c9ee7fc65c95c3efc9126ee369c1a4a4e0edbffef94fe9655bf76292ba"
+  },
+  "releaseMetadata": {
+    "id": 467031813,
+    "latestTag": "sprint5-final",
+    "publishedAt": "2026-12-02T23:33:27Z",
+    "assets": [
+      {
+        "name": "LighthouseKeepers-Sprint5-Gameplay.mp4",
+        "bytes": 253343995,
+        "digest": "sha256:97773b6e57f509d08329d62ac6f429a1d1e9aab14d70d5ce61a5136cb8db64ff"
+      },
+      {
+        "name": "LighthouseKeepers-Sprint5.apk",
+        "bytes": 122701048,
+        "digest": "sha256:77c089c9ee7fc65c95c3efc9126ee369c1a4a4e0edbffef94fe9655bf76292ba"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "bytes": 201,
+        "digest": "sha256:9238ad919db9244a771d54a771de6aeab9c0d0e8918346f9541a1edefbc89111"
+      }
+    ]
+  },
+  "prMetadata": {
+    "number": 150,
+    "draft": false,
+    "state": "open",
+    "title": "Sprint 5 \u2014 Lighthouse Keepers: Survival (Quest APK + gameplay video)",
+    "head": "aa6f49bed2d577671698c8c2456372170a013029",
+    "base": "cdb5e574f576324dc2e160ed043b704fa8d48529",
+    "mergeable": true,
+    "mergeableState": "blocked",
+    "reviewDecision": "REVIEW_REQUIRED",
+    "statusCheckRollup": null
+  },
+  "repositoryAbout": "Optional homepage/description update rejected with HTTP 404; existing settings left unchanged. README becomes default after teammate merge."
+}

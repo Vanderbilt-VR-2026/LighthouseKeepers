@@ -14,7 +14,7 @@ namespace LighthouseKeepers.Presentation.Environment.Tests
 {
     public sealed class HeadlampPlayModeTests
     {
-        [UnityTest] public IEnumerator GameplayStartsWithAHeadTrackedBeamAndNoHandheldFlashlights()
+        [UnityTest] public IEnumerator HeadTrackedBeamIsAutomaticBackupWhenRoomPowerFails()
         {
             UnityEditor.EditorUtility.audioMasterMute=true;
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/Scenes/Lab/LK_Lab_Environment.unity",new LoadSceneParameters(LoadSceneMode.Single));
@@ -24,10 +24,16 @@ namespace LighthouseKeepers.Presentation.Environment.Tests
             Assert.NotNull(controller);Assert.NotNull(rig);Assert.NotNull(rig.Camera);
             var beams=((System.Collections.Generic.IEnumerable<Light>)controller.GetType().GetProperty("Lights").GetValue(controller)).ToArray();
             Assert.AreEqual(2,beams.Length);var mine=beams.Single(l=>l.transform.IsChildOf(rig.Camera.transform));
-            Assert.IsTrue(mine.enabled);Assert.AreEqual(LightType.Spot,mine.type);Assert.AreEqual(LightShadows.None,mine.shadows);
+            var watch=UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).First(c=>c.GetType().Name=="WatchDemoController");
+            var state=watch.GetType().GetProperty("State").GetValue(watch);var engine=state.GetType().GetProperty("Engine").GetValue(state);
+            Assert.NotNull(engine);var reset=engine.GetType().GetMethod("Reset");reset.Invoke(engine,new object[]{1f,0f,true});yield return null;
+            Assert.IsFalse(mine.enabled,"Working room lights make the headlamp unnecessary.");
+            reset.Invoke(engine,new object[]{1f,0f,false});yield return null;
+            Assert.IsTrue(mine.enabled,"An outage automatically turns on the headlamp.");Assert.AreEqual(LightType.Spot,mine.type);Assert.AreEqual(LightShadows.None,mine.shadows);
             Assert.That(mine.intensity,Is.EqualTo(48.6f).Within(.001f));
             var original=rig.Camera.transform.localRotation;rig.Camera.transform.localRotation=Quaternion.Euler(12,37,0);yield return null;
             Assert.That(Vector3.Angle(mine.transform.forward,rig.Camera.transform.forward),Is.LessThan(.01f));rig.Camera.transform.localRotation=original;
+            reset.Invoke(engine,new object[]{1f,0f,true});yield return null;Assert.IsFalse(mine.enabled,"Restoring room power turns the beam back off.");
             Assert.IsFalse(UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).Any(c=>c.GetType().Name=="WatchLantern"));
             Assert.IsFalse(UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Any(t=>t.name.Contains("flashlight hook")));
             var kit=UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).First(c=>c.GetType().Name=="ArrivalEquipment");

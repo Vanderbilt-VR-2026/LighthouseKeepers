@@ -24,6 +24,11 @@ namespace LighthouseKeepers.Core
         [Min(.05f)] public float fuelFillRadius = .25f;
         [Range(30, 100)] public float fuelPourTiltDegrees = 60;
         [Range(.1f, 1)] public float interiorLightMultiplier = .6f;
+        [Min(1)] public float poweredRoomLightRange = 12f;
+        [Min(0)] public float poweredRoomLightIntensity = 30f;
+        [Range(0, 1)] public float poweredHouseLightScale = .4f;
+        [Range(0, 1)] public float poweredRoomSurfaceGlow = .55f;
+        [Range(.5f, .9f)] public float poweredRoomFlickerMinimum = .8f;
         [Range(0, 1)] public float atmosphereVolume = .12f;
         [Min(1)] public float dawnWashSeconds = 6;
         [Range(0, .5f)] public float dawnWashIntensity = .22f;
@@ -47,7 +52,7 @@ namespace LighthouseKeepers.Core
     public static class CrewNetworkVersion
     {
         // One identity for matchmaking, lobby display and the shared payload contract.
-        public const string Matchmaking = "LK-S5-SURVIVALTUTORIAL1";
-        public const string Snapshot = "LK-Lab-Coop-v62";
+        public const string Matchmaking = "LK-S5-ROOMLIGHT1";
+        public const string Snapshot = "LK-Lab-Coop-v63";
     }
 }

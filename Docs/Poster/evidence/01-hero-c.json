@@ -1,0 +1,57 @@
+{
+    "shotName": "01-hero-c",
+    "scene": "Assets/Scenes/Lab/LK_Lab_Environment.unity",
+    "kind": 0,
+    "night": 3,
+    "stormStage": 4,
+    "floodLevel": 0.0,
+    "powerState": true,
+    "timeOfDay": "storm night",
+    "cameraPosition": {
+        "x": 24.0,
+        "y": 4.0,
+        "z": -36.0
+    },
+    "cameraRotation": {
+        "x": 355.5076599121094,
+        "y": 315.0,
+        "z": 1.0705058883786478e-7
+    },
+    "focalLength": 50.0,
+    "fieldOfView": 32.0,
+    "focusDistance": 46.62842559814453,
+    "aperture": 3.5,
+    "postExposureOverride": 0.30000001192092898,
+    "dofEnabled": false,
+    "hideHighlights": true,
+    "resolution": {
+        "x": 5120,
+        "y": 2160
+    },
+    "supersample": 1,
+    "avatarPoses": [],
+    "keyPosition": {
+        "x": -5.599999904632568,
+        "y": 11.5,
+        "z": -0.6499999761581421
+    },
+    "keyTarget": {
+        "x": -5.0,
+        "y": 10.100000381469727,
+        "z": 0.0
+    },
+    "rimPosition": {
+        "x": -3.9000000953674318,
+        "y": 11.200000762939454,
+        "z": 0.5
+    },
+    "keyIntensity": 18.0,
+    "rimIntensity": 4.0,
+    "keyColor": {
+        "r": 1.0,
+        "g": 0.6499999761581421,
+        "b": 0.3400000035762787,
+        "a": 1.0
+    },
+    "notes": "Staged in-engine capture, desktop-only lighting and post. Not Quest appearance or co-op transport evidence."
+}

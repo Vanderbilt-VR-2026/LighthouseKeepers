@@ -1,4 +1,76 @@
-# Active checkpoint — Survival staged introduction (#141)
+# Active checkpoint — Sprint 5 final release and grading handoff
+
+The latest user request is to finalize PR #150 as Sprint 5, make the correct APK obvious, and publish the supplied gameplay video. Final release is `sprint5-final`, titled **Sprint 5 — Lighthouse Keepers: Survival**. Primary links are at the top of README.md; older submissions are collapsed into history. `Docs/Sprint5.md`, the install guide, Survival guide and two-Quest instructions match the current build. Screenshots come directly from the user's video, not the enhanced poster renders.
+
+Fresh release APK built from clean `851b0e232538408f51fa1ec87e9480601afc7021`: `Builds/Sprint5Final/LighthouseKeepers-Sprint5.apk`. IL2CPP ARM64, both shipping scenes, 0 errors / 10 warnings, VR manifest / ZIP / signature checks passed. SHA-256 `77c089c9ee7fc65c95c3efc9126ee369c1a4a4e0edbffef94fe9655bf76292ba`. Signing certificate matches the earlier installed RoomLight APK. No gameplay changes for this publication; protocol remains **LK-S5-ROOMLIGHT1 / LK-Lab-Coop-v63**. Both players should install the final release download. This new binary was not installed or launched during this task.
+
+The supplied video is **11:50** (710.34 seconds), not exactly 11:30. Published as `LighthouseKeepers-Sprint5-Gameplay.mp4`; only remuxed for fast opening. Original file unchanged, video/audio stream hashes match. See [final release evidence](../Verification/S5/FinalRelease/README.md) and [media receipt](../Verification/S5/FinalRelease/video.json).
+
+PR #150 is the Sprint 5 handoff into main and must be approved/merged by a teammate. Do not merge or approve it yourself. The source checkout remains sprint-5; main and the main-folder coop/two-headsets checkout are untouched. The release APK is accessible independently of PR merge; the new default-branch README appears after the teammate merges it.
+
+Publication is complete: GitHub marks `sprint5-final` as Latest, with APK + MP4 + SHA256SUMS. Anonymous HTTP checks passed and a full public APK download matched the local hash. PR #150 is Ready for review, mergeable, and blocked only by `REVIEW_REQUIRED`; there are no status-check contexts reported for its head. The optional repository About-link update was rejected by GitHub with HTTP 404, so those settings remain unchanged. The README's release links work now on sprint-5 and become the default after teammate merge.
+
+Next user action: share the final APK with both testers and have a teammate review/merge #150. Pending engineering acceptance remains #142 (a full natural two-Quest run and sustained performance). New dialogue is optional future work; typed instructions and selected existing human recordings serve the Survival submission. Do not mark unperformed headset checks done. Poster Part A remains separately checkpointed below; no final PowerPoint/PDF has been produced yet.
+
+```sh
+cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
+# Confirm the downloaded final APK before installing:
+shasum -a 256 Builds/Sprint5Final/LighthouseKeepers-Sprint5.apk
+# Install only for a requested headset update; do not launch automatically:
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb install -r Builds/Sprint5Final/LighthouseKeepers-Sprint5.apk
+```
+
+---
+
+# Previous checkpoint — poster Part A review (#151)
+
+The user requested a new showcase poster with a **hard stop between Part A captures and Part B layout**. Part A is implemented: an Editor-only capture assembly, dedicated URP/renderer/profile, non-Android `PosterCapture` quality level, fourteen full-resolution PNGs in `Docs/Poster/img/`, serialized cameras and avatar poses, a menu and tested batch entry point. Source captured: `9db0a8b6` on this `sprint-5` worktree. No main merge or root-worktree branch change. No APK build/install/launch for this poster task.
+
+Open [the contact sheet](../Poster/contact-sheet.png), [all fourteen variants](../Poster/contact-sheet-all.png) and [the candid review](../Poster/review.md). Preferred: hero C, beacon, generator A, radio. Pipe needs a closer re-shoot; crew A needs more light on the helper's hand; stairs shows only one enclosed flight; House is a backup. Do not claim every image is finished. No AI imagery. Full-resolution images have been inspected.
+
+Muted verification: **unchanged QualityBaselineTests 3/3**, capture isolation tests **2/2**, fourteen successful game-state restores, filtered native batch capture exit **0**. Seven protected source files match their original hashes, including the Lab scene, Quest pipeline/renderer, graphics/player settings, QuestQuality.md and checked avatar material. Android default quality remains 0. No runtime/network changes: **LK-S5-ROOMLIGHT1 / LK-Lab-Coop-v63**. Capture indicator changes stay Editor-only; shipping follow-up [#151](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/issues/151) is open.
+
+**Next:** wait for the user's reply as required by Part A8. Then address image selections/re-shoots before Part B. Main final deliverable is one editable **48 × 36 inch PowerPoint poster**, plus requested HTML/PDF/PNG/light-body PDF. Read `Docs/Poster/README.md` first. Audit actual main/build facts before writing poster copy: WWII vs older 1923 lore, WIP campaign vs Survival, and Floor 3 bedroom / Floor 4 radio+beacon. Team roles must use the user's exact roster with repository-supported contributions. The supplied poster references and Spellbound PDF still need the Part B extraction. Ask for the QR destination before final exports. Keep body text spacious and above the specified minimum sizes.
+
+**Print gate:** the 5120-pixel hero cannot meet 300 DPI at 48 inches. After selecting the composition, render native 14400-pixel-wide hero/appropriately sized tiles (tile-render if needed), and make the poster build reject insufficient DPI. Current PNGs are Part A compositions, not full-width print masters. M2 Pro supports 4× HDR MSAA despite the dedicated asset requesting 8×; interiors use 2× supersampling. Encoder output is 8-bit PNG. Do not silently upscale or claim the fallback is 8×/16-bit.
+
+```sh
+cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
+# Close only this worktree's Editor before a batch capture. The runner mutes audio.
+/Applications/Unity/Hub/Editor/6000.3.23f1/Unity.app/Contents/MacOS/Unity \
+  -batchmode --burst-disable-compilation -projectPath "$PWD" -buildTarget StandaloneOSX \
+  -executeMethod PosterCapture.Batch.RunAll -posterFilter 01-hero-c \
+  -logFile /tmp/lighthouse-poster-capture.log
+# Omit -posterFilter for all shots; add -posterPreview for small reviews.
+# Do not add -quit or -nographics.
+/tmp/lk-poster-venv/bin/python Docs/Poster/contact_sheet.py
+```
+
+The gameplay/headset checkpoint below remains pending and unchanged. The capture tool has exited Play and the batch Editor has closed.
+
+---
+
+# Previous checkpoint — powered rooms and Day 1 route (#141)
+
+The player got stuck at the Day 1 generator-visit objective. The running generator now starts ready and the repaired pipe advances to the Floor 4 radio, with the other keeper retaining the code-reader role. The bench wrench, selected recorded lines, typed HUD, and Day 2 and Day 3 fault sets are retained. Muted verification: 92/92 focused Edit Mode and 8/8 Play Mode. The new network versions are `LK-S5-ROOMLIGHT1 / LK-Lab-Coop-v63`; both players need the same build.
+
+Powered rooms now have a brighter textured fill and a single pooled, shadowless room light. Both keepers' headlamps automatically turn on when the shared lights circuit is dark. Inspected Editor images are in [RoomLight](../Verification/S5/RoomLight/README.md); headset brightness and performance still need a worn test. Survival music no longer deliberately fades to silence during its recurring storm-rest window, and the music source has higher priority than incidental effects. Muted final verification: 11/11 focused Play Mode and 727/732 full Edit Mode, with the same five failures as before this change.
+
+Built clean source `2c45dce2` and installed `Builds/LighthouseKeepers-RoomLight-2c45dce2.apk` on the Quest after the user approved closing their session. Its installed SHA-256 matches `50ba6cc447e85a4890275bf4af08a3c80efc3bbb8928bc8602dbc8e4fb6d5a81`; it was not launched. Draft PR [#150](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/150) holds the unmerged changes. Next: a headset playtest of the Day 1 bench, pipe, Floor 4 handoff, powered rooms, blackout headlamp and continuous music; then a two-player run with both players on v63. Do not launch the headset without the user's request.
+
+```sh
+cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
+# Mute the Editor before every Play/test run.
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
+# Reinstall only when the current Quest session is finished:
+/Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb install -r Builds/LighthouseKeepers-RoomLight-2c45dce2.apk
+```
+
+DEVICE CHECKS PENDING: room brightness and contrast on all floors; headlamp during generator failure and after restart; music through several minutes and voice/chat; Day 1 wrench and Floor 4 route; Day 2–3 progression; real two-player role handoff and network join; sustained Quest GPU/frame time with the pooled light.
+
+---
+
+# Previous checkpoint — Survival staged introduction (#141)
 
 The user wants the briefing easy to re-read and an introductory Day 1 with the generator running and only the pipe broken, Day 2 with pipe and generator faults, Day 3 with all stations, then endless play with a gentler flood increase. Day 1 should still teach the working radio, beacon, ship and sleep. Use only older human-recorded lines that accurately match the current actions; keep spoken guidance sparse.
 
@@ -10,14 +82,14 @@ Selected existing human recordings now cover the first wrench stroke, pipe repai
 
 Two muted Editors joined a real Photon crew and received the same pipe-repair voice cue. With staged station actions and test-teleported rigs they completed the shared generator visit, radio, ship and bunk votes into Days 2 and 3. A follow-up makes the generator visit explicitly say to walk up and stay together. The floor guide names the two-person restart, the wrench recording waits until the tool is held at the pipe, and Owen's pipe message clears when the repair is complete. Final focused checks: 55/55 Edit Mode and 8/8 Play Mode. Full Edit Mode: 727/732, the same five known failures. [Evidence](../Verification/S5/SurvivalTutorial/README.md). This is not a physical or full human playthrough.
 
-Inspected the reopened briefing and generator-instruction captures; the staged camera is obstructed, so headset room visibility is still pending. The verified Quest release APK was built from clean source `76576df9` at `Builds/LighthouseKeepers-SurvivalTutorial-76576df9.apk`, SHA-256 `e04152878fcc12c9b33523aef38cc5a813704cce71cfce0693274d622e70e25f`. PR #89 is updated. The Quest was connected but a game session was active, so the new APK was not installed or launched. Install only after the session is finished.
+Inspected the reopened briefing and generator-instruction captures; the staged camera is obstructed, so headset room visibility is still pending. The verified Quest release APK was built from clean source `76576df9` at `Builds/LighthouseKeepers-SurvivalTutorial-76576df9.apk`, SHA-256 `e04152878fcc12c9b33523aef38cc5a813704cce71cfce0693274d622e70e25f`. PR #89 is updated. At the user's request, the APK was installed on the Quest 3 and its installed hash matched. The game was not launched. Next: headset playtest the first three days and briefing recall.
 
 ```sh
 cd /Users/aneeshvasamreddy/LighthouseKeepers-M3
 git status --short --branch
 # Mute each Editor before Play/test: UnityEditor.EditorUtility.audioMasterMute=true
 /Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb devices -l
-# Once the current game session is finished; installation will close it:
+# To reinstall the verified APK:
 /Applications/Unity/Hub/Editor/6000.3.23f1/PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb install -r Builds/LighthouseKeepers-SurvivalTutorial-76576df9.apk
 ```
 

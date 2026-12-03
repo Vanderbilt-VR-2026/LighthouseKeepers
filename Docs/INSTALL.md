@@ -4,9 +4,9 @@
 
 ## Before you start
 
-You need a Quest 3, the phone paired to it, a Mac or Windows computer, and a USB cable that transfers data. A charging-only cable will not work. Download the **APK** from the project home page; the MP4 is a video, and the source ZIP is for developers.
+You need a Quest 3, the phone paired to it, a Mac or Windows computer, and a USB cable that transfers data. A charging-only cable will not work. Download **[LighthouseKeepers-Sprint5.apk](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5.apk)**. The MP4 is the gameplay video; the source ZIP is for developers.
 
-For current co-op, install **the same Sprint 4 release APK on both headsets**. Different sprint/network versions cannot share a room.
+For current co-op, install **the same final Sprint 5 APK on both headsets**. Both lobbies must show **LK-S5-ROOMLIGHT1**. Different sprint/network versions cannot share a room.
 
 ## One-time headset setup
 

@@ -37,6 +37,11 @@ MonoBehaviour:
   fuelFillRadius: 0.25
   fuelPourTiltDegrees: 60
   interiorLightMultiplier: 0.34
+  poweredRoomLightRange: 12
+  poweredRoomLightIntensity: 30
+  poweredHouseLightScale: 0.4
+  poweredRoomSurfaceGlow: 0.55
+  poweredRoomFlickerMinimum: 0.8
   atmosphereVolume: 0.12
   dawnWashSeconds: 6
   dawnWashIntensity: 0.22

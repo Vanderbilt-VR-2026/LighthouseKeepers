@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dede1d3e2cba485aae3bba58e41401a, type: 3}
+  m_Name: 03-pipe
+  m_EditorClassIdentifier: PosterCapture.Editor::PosterCapture.PosterShot
+  shotName: 03-pipe
+  scene: Assets/Scenes/Lab/LK_Lab_Environment.unity
+  kind: 2
+  night: 3
+  stormStage: 4
+  floodLevel: 0.48
+  powerState: 1
+  timeOfDay: storm night
+  cameraPosition: {x: 2.9, y: 1.9, z: -1.4}
+  cameraRotation: {x: 47.28589, y: 49.085613, z: -0.0000025172415}
+  focalLength: 50
+  fieldOfView: 68
+  focusDistance: 1.17047
+  aperture: 5.6
+  postExposureOverride: 0.45
+  dofEnabled: 1
+  hideHighlights: 1
+  resolution: {x: 2560, y: 1440}
+  supersample: 2
+  avatarPoses:
+  - avatar: PF_CompanionKeeper
+    position: {x: 2.872919, y: 0, z: -1.0529715}
+    headEuler: {x: 0, y: 90, z: 0}
+    leftHand: {x: 3.512919, y: 0.95299995, z: -0.50297153}
+    rightHand: {x: 3.5330286, y: 1.105, z: -0.884202}
+    leftEuler: {x: 80, y: 90, z: 0}
+    rightEuler: {x: -0.0000012150468, y: 147.7495, z: 0.0000002361812}
+    pose: WrapGrip
+    propInHand: Pipe
+  keyPosition: {x: 3, y: 1.8, z: -1.4}
+  keyTarget: {x: 3.67, y: 1.03, z: -0.85}
+  rimPosition: {x: 3.7, y: 1.9, z: 0.3}
+  keyIntensity: 6
+  rimIntensity: 2
+  keyColor: {r: 1, g: 0.65, b: 0.34, a: 1}
+  notes: Staged in-engine capture, desktop-only lighting and post. Not Quest appearance
+    or co-op transport evidence.

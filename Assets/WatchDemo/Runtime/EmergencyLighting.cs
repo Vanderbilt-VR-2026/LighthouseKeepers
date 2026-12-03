@@ -88,18 +88,21 @@ namespace LighthouseKeepers.WatchDemo
             float sputter=state.FuelSputtering?.85f+.15f*Mathf.Cos((float)state.FuelRunoutRemaining*Mathf.PI*2/1.5f):1;
             float dread=state.Sprint5&&state.Sprint5.groundedHorror?DrownedMotion.LampDip(state.Elapsed,state.Day,2):1;
             atmosphere*=dread;
-            // A subtle, texture-preserving lift near each powered Survival bulb
-            // supplements the bake without additional realtime lights.
-
-            var survival=state.Survival&&power?SurvivalTuning.Current:null;
+            // Keep the baked texture across the whole powered room readable,
+            // including walls far from the bulb. The pooled light adds form to
+            // moving objects and shuts off with the same circuit.
+            bool roomPowered=power&&state.HasPower(PowerCircuit.Lights);
+            var survival=state.Survival&&roomPowered?SurvivalTuning.Current:null;
+            float minimum=state.Immersion?state.Immersion.poweredRoomFlickerMinimum:.8f;
+            float roomGlow=state.Immersion?state.Immersion.poweredRoomSurfaceGlow:.55f;
             for(int i=0;i<materials.Count;i++)
             {
-                float filament=survival?LanternRoomLighting.SurvivalFilament(Time.time,rooms[i],survival.poweredBulbMinimum):LanternRoomLighting.Filament(Time.time,rooms[i]);
+                float filament=roomPowered?LanternRoomLighting.SurvivalFilament(Time.time,rooms[i],minimum):LanternRoomLighting.Filament(Time.time,rooms[i]);
                 var illumination=Color.white*((rooms[i]==0||power)?filament:1)*(rooms[i]==0?1:sputter);
                 var colour=baseColours[i]*illumination;colour.a=baseColours[i].a;materials[i].SetColor("_BaseColor",colour);
                 if(materials[i].HasProperty("_EmissionColor"))
                 {
-                    float lift=survival&&rooms[i]>0?survival.poweredBulbSurfaceGlow*(bulbProximity[i]/4f)*filament:0;
+                    float lift=roomPowered?(roomGlow+(survival?survival.poweredBulbSurfaceGlow*(bulbProximity[i]/4f):0))*filament:0;
                     materials[i].SetColor("_EmissionColor",baseColours[i]*lift);
                 }
             }

@@ -1,0 +1,93 @@
+{
+    "shotName": "05-radio",
+    "scene": "Assets/Scenes/Lab/LK_Lab_Environment.unity",
+    "kind": 4,
+    "night": 3,
+    "stormStage": 4,
+    "floodLevel": 0.0,
+    "powerState": true,
+    "timeOfDay": "storm night",
+    "cameraPosition": {
+        "x": 0.44999998807907107,
+        "y": 11.430000305175782,
+        "z": 0.949999988079071
+    },
+    "cameraRotation": {
+        "x": 11.670223236083985,
+        "y": 321.7098388671875,
+        "z": 0.0
+    },
+    "focalLength": 50.0,
+    "fieldOfView": 62.0,
+    "focusDistance": 1.2359206676483155,
+    "aperture": 4.0,
+    "postExposureOverride": 0.44999998807907107,
+    "dofEnabled": true,
+    "hideHighlights": true,
+    "resolution": {
+        "x": 2560,
+        "y": 1440
+    },
+    "supersample": 2,
+    "avatarPoses": [
+        {
+            "avatar": "PF_CompanionKeeper",
+            "position": {
+                "x": -0.7200000286102295,
+                "y": 9.899999618530274,
+                "z": 0.9100000262260437
+            },
+            "headEuler": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "leftHand": {
+                "x": -0.949999988079071,
+                "y": 10.9399995803833,
+                "z": 1.6200000047683716
+            },
+            "rightHand": {
+                "x": -0.15000003576278687,
+                "y": 11.038999557495118,
+                "z": 1.7660000324249268
+            },
+            "leftEuler": {
+                "x": 90.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "rightEuler": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 25.0
+            },
+            "pose": "WrapGrip",
+            "propInHand": "Radio"
+        }
+    ],
+    "keyPosition": {
+        "x": -0.20000000298023225,
+        "y": 11.800000190734864,
+        "z": 0.75
+    },
+    "keyTarget": {
+        "x": -0.30000001192092898,
+        "y": 11.180000305175782,
+        "z": 1.899999976158142
+    },
+    "rimPosition": {
+        "x": 0.800000011920929,
+        "y": 11.899999618530274,
+        "z": 2.4000000953674318
+    },
+    "keyIntensity": 8.0,
+    "rimIntensity": 4.0,
+    "keyColor": {
+        "r": 1.0,
+        "g": 0.6499999761581421,
+        "b": 0.3400000035762787,
+        "a": 1.0
+    },
+    "notes": "Staged in-engine capture, desktop-only lighting and post. Not Quest appearance or co-op transport evidence."
+}

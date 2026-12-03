@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dede1d3e2cba485aae3bba58e41401a, type: 3}
+  m_Name: 04-generator-b
+  m_EditorClassIdentifier: PosterCapture.Editor::PosterCapture.PosterShot
+  shotName: 04-generator-b
+  scene: Assets/Scenes/Lab/LK_Lab_Environment.unity
+  kind: 3
+  night: 3
+  stormStage: 4
+  floodLevel: 0
+  powerState: 0
+  timeOfDay: storm night
+  cameraPosition: {x: 2.4, y: 4.8, z: 1.25}
+  cameraRotation: {x: 8.957766, y: 315.93918, z: 0}
+  focalLength: 50
+  fieldOfView: 57
+  focusDistance: 2.183598
+  aperture: 4
+  postExposureOverride: 0.45
+  dofEnabled: 1
+  hideHighlights: 1
+  resolution: {x: 2560, y: 1440}
+  supersample: 2
+  avatarPoses:
+  - avatar: PF_CompanionKeeper
+    position: {x: 1.05, y: 3.3, z: 1.3}
+    headEuler: {x: 0, y: 10, z: 0}
+    leftHand: {x: 0.883805, y: 4.23, z: 1.9225234}
+    rightHand: {x: 1.183805, y: 4.48, z: 2.0225234}
+    leftEuler: {x: 80, y: 0, z: 0}
+    rightEuler: {x: 0, y: 15.000008, z: 0}
+    pose: WrapGrip
+    propInHand: Generator
+  keyPosition: {x: 0.7, y: 4.9, z: 1.6}
+  keyTarget: {x: 0.9, y: 4.46, z: 2.8}
+  rimPosition: {x: -0.4, y: 5.5, z: 3.1}
+  keyIntensity: 13
+  rimIntensity: 3
+  keyColor: {r: 1, g: 0.65, b: 0.34, a: 1}
+  notes: Staged in-engine capture, desktop-only lighting and post. Not Quest appearance
+    or co-op transport evidence.

@@ -63,7 +63,7 @@ namespace LighthouseKeepers.Net.Tests
    var step=Type.GetType("LighthouseKeepers.WatchDemo.KeeperStep, Assembly-CSharp",true);
    string Title(string name)=>(string)Call(hud,"Title",Convert.ToInt32(Enum.Parse(step,name)));
    var task=(TMPro.TMP_Text)hud.GetType().GetField("task",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(hud);
-   foreach(var text in new[]{PlayerStrings.Get("survival.kit.walk"),PlayerStrings.Get("survival.kit.grip"),PlayerStrings.Get("survival.guide.visitGenerator"),PlayerStrings.Get("survival.guide.generator"),PlayerStrings.Get("survival.guide.generatorCrew"),"Go UP to Floor 2 — generator room","Go DOWN to Floor 1 — pipe room","GRIP and hold the red valve for your partner","HOLD GRIP on START ASSIST while partner pulls","At the bunk, press GRIP to sleep"}){
+   foreach(var text in new[]{PlayerStrings.Get("survival.kit.walk"),PlayerStrings.Get("survival.kit.grip"),"Go UP to Floor 4 — radio room","Go UP to Floor 2 — generator room","Go DOWN to Floor 1 — pipe room","GRIP and hold the red valve for your partner","HOLD GRIP on START ASSIST while partner pulls","At the bunk, press GRIP to sleep"}){
     task.text=text;task.maxVisibleCharacters=int.MaxValue;task.ForceMeshUpdate();
     Assert.False(task.isTextTruncated,"Objective must fit: "+text);Assert.LessOrEqual(task.textInfo.lineCount,2,"Objective must use at most two lines: "+text);
    }
@@ -78,11 +78,7 @@ namespace LighthouseKeepers.Net.Tests
    Assert.AreEqual("Go UP to Floor 2 — generator room",Title("Fuel"));
    rig.MoveCameraToWorldLocation(new Vector3(0,4.9f,0));Physics.SyncTransforms();yield return null;
    Assert.AreEqual("GRIP red can; tilt into generator tank",Title("Fuel"));
-   var generator=Find("WatchGenerator");Assert.NotNull(generator);
-   rig.MoveCameraToWorldLocation(generator.transform.position+new Vector3(3,1.5f,0));Physics.SyncTransforms();yield return null;
-   Assert.AreEqual(PlayerStrings.Get("survival.guide.visitGenerator"),Title("CheckFuel"));
-   rig.MoveCameraToWorldLocation(generator.transform.position+new Vector3(0,1.5f,-.5f));Physics.SyncTransforms();yield return null;
-   Assert.AreEqual(PlayerStrings.Get("survival.guide.generator"),Title("CheckFuel"));
+   Assert.AreEqual("Go UP to Floor 4 — radio room",Title("RadioPower"));
    Assert.AreEqual("Go DOWN to Floor 1 — pipe room",Title("HoldValve"));
    Assert.AreEqual("Go UP to Floor 3 — bedroom",Title("Sleep"));
    Call(hud,"ShowEquipmentHint",PlayerStrings.Get("radio.belt"),8f);yield return null;
@@ -111,7 +107,7 @@ namespace LighthouseKeepers.Net.Tests
    Assert.AreEqual(3,Get<int>(radio,"Cue"),"The recorded wrench tutorial should play when the held wrench reaches the pipe.");
    manager.SelectExit((IXRSelectInteractor)hand,(IXRSelectInteractable)wrench);UnityEngine.Object.Destroy(hand.gameObject);
   }
-  [UnityTest] public IEnumerator PoweredBulbsBrightenAndReturnToBlackoutWithoutNewLights()
+  [UnityTest] public IEnumerator PoweredRoomsAndBackupHeadlampFollowTheLightsCircuit()
   {
    WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
    yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return null;
@@ -120,8 +116,13 @@ namespace LighthouseKeepers.Net.Tests
    var bulbs=(System.Collections.Generic.List<Renderer>)lighting.GetType().GetField("bulbs",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(lighting);
    Assert.AreEqual(5,bulbs.Count);var block=new MaterialPropertyBlock();bulbs[2].GetPropertyBlock(block);float dark=block.GetColor("_BaseColor").r;
    int lights=UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).Length;
+   var roomLight=Get<Light>(lighting,"PoweredRoomLight");Assert.NotNull(roomLight);Assert.False(roomLight.enabled);
+   var rig=UnityEngine.Object.FindAnyObjectByType<XROrigin>();var lamps=Find("KeeperHeadlamps");
+   var beams=(System.Collections.Generic.IEnumerable<Light>)lamps.GetType().GetProperty("Lights").GetValue(lamps);Light headlamp=null;
+   foreach(var beam in beams)if(beam.transform.IsChildOf(rig.Camera.transform))headlamp=beam;
+   Assert.NotNull(headlamp);Assert.True(headlamp.enabled,"The headlamp should provide backup light during an outage.");
    Call(engine,"Reset",1f,0f,true);yield return null;
-   Assert.True((bool)Call(state,"HasPower",PowerCircuit.Lights));bulbs[2].GetPropertyBlock(block);float powered=block.GetColor("_BaseColor").r;
+   Assert.True((bool)Call(state,"HasPower",PowerCircuit.Lights));Assert.True(roomLight.enabled);Assert.False(headlamp.enabled);Assert.AreEqual(LightShadows.None,roomLight.shadows);bulbs[2].GetPropertyBlock(block);float powered=block.GetColor("_BaseColor").r;
    Assert.Greater(powered,dark*5,"The powered F2 bulb must visibly brighten.");
    var emergency=Find("EmergencyLighting");Assert.NotNull(emergency);
    var flags=BindingFlags.Instance|BindingFlags.NonPublic;
@@ -129,11 +130,13 @@ namespace LighthouseKeepers.Net.Tests
    var rooms=(System.Collections.Generic.List<int>)emergency.GetType().GetField("rooms",flags).GetValue(emergency);
    var proximity=(System.Collections.Generic.List<int>)emergency.GetType().GetField("bulbProximity",flags).GetValue(emergency);
    for(int room=1;room<=4;room++){
-    float litSurface=0;for(int i=0;i<materials.Count;i++)if(rooms[i]==room&&proximity[i]>0&&materials[i].HasProperty("_EmissionColor"))litSurface=Mathf.Max(litSurface,materials[i].GetColor("_EmissionColor").maxColorComponent);
-    Assert.Greater(litSurface,.001f,"Surfaces near the powered Floor "+room+" bulb should receive a visible lift.");
+    float litSurface=0,farSurface=0;for(int i=0;i<materials.Count;i++)if(rooms[i]==room&&materials[i].HasProperty("_EmissionColor")){float value=materials[i].GetColor("_EmissionColor").maxColorComponent;if(proximity[i]>0)litSurface=Mathf.Max(litSurface,value);else farSurface=Mathf.Max(farSurface,value);}
+    Assert.Greater(litSurface,.01f,"Surfaces near the powered Floor "+room+" bulb should be visible.");Assert.Greater(farSurface,.01f,"Walls far from the powered Floor "+room+" bulb should also be visible.");
    }
+   rig.MoveCameraToWorldLocation(new Vector3(0,4.9f,1.2f));yield return new WaitForSeconds(2.2f);
+   Assert.True(roomLight.enabled,"The Quest light budget must preserve the pooled room light.");Assert.That(roomLight.transform.position.y,Is.EqualTo(5.5f).Within(.01f),"The pooled light follows the local keeper to Floor 2.");
    Assert.AreEqual(lights,UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).Length,"Power restoration must not create additional realtime lights.");
-   Call(engine,"Reset",1f,0f,false);yield return null;bulbs[2].GetPropertyBlock(block);
+   Call(engine,"Reset",1f,0f,false);yield return null;Assert.False(roomLight.enabled);Assert.True(headlamp.enabled);bulbs[2].GetPropertyBlock(block);
    Assert.That(block.GetColor("_BaseColor").r,Is.EqualTo(dark).Within(.001f));
    for(int i=0;i<materials.Count;i++)if(rooms[i]==2&&materials[i].HasProperty("_EmissionColor"))Assert.Less(materials[i].GetColor("_EmissionColor").maxColorComponent,.001f,"The lift must turn off during blackout.");
   }
@@ -181,16 +184,17 @@ namespace LighthouseKeepers.Net.Tests
    double before=Get<double>(state,"Elapsed");Call(state,"Tick",1d);Assert.Greater(Get<double>(state,"Elapsed"),before);
    Call(Get<object>(briefing,"Folder"),"Skip");yield return null;Assert.False(Get<bool>(briefing,"IsOpen"));
   }
-  [UnityTest] public IEnumerator FirstDayVisitsTheRunningGeneratorAfterThePipe()
+  [UnityTest] public IEnumerator FirstDayMovesFromPipeToRadioWithoutAVisitToTheGenerator()
   {
    WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
    yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return null;
    var view=Find("WatchDemoController");var state=Get<object>(view,"State");var briefing=Find("InWorldBriefing");Call(Get<object>(briefing,"Folder"),"Skip");
-   var engine=Get<object>(state,"Engine");Assert.True(Get<bool>(engine,"Running"));Assert.True(Get<bool>(state,"NeedsGeneratorIntroduction"));
-   Assert.True((bool)Call(state,"CompleteRepair"));var generator=Find("WatchGenerator");var rig=UnityEngine.Object.FindAnyObjectByType<XROrigin>();
-   rig.MoveCameraToWorldLocation(generator.transform.position+new Vector3(0,1.5f,-.5f));Physics.SyncTransforms();
-   yield return new WaitForSeconds(8.5f);
-   Assert.False(Get<bool>(state,"NeedsGeneratorIntroduction"),"Approaching the running generator should finish the shared introduction.");
+   var engine=Get<object>(state,"Engine");Assert.True(Get<bool>(engine,"Running"));Assert.True((bool)Call(state,"IsDone","STN_GENERATOR"));
+   var helper=Find("CrewCompanion");if(helper)((Behaviour)helper).enabled=false;Call(state,"SetScriptedPartner",false);
+   var kit=Find("ArrivalEquipment");kit.GetType().GetField("radioTaken",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(kit,true);
+   Assert.True((bool)Call(state,"CompleteRepair"));var director=Get<object>(state,"Director");
+   for(int i=0;i<120&&Get<object>(director,"First").ToString()!="RadioPower";i++)yield return null;
+   Assert.AreEqual("RadioPower",Get<object>(director,"First").ToString(),"After the pipe, the next task is the Floor 4 radio.");
    Assert.True(Get<bool>(engine,"Running"),"The tutorial must not stop the generator.");
   }
   [UnityTest] public IEnumerator CompanionPipeMessageDoesNotFollowThePlayerToTheGenerator()

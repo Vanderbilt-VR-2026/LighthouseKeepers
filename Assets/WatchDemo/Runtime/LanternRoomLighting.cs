@@ -4,19 +4,23 @@ using UnityEngine.Rendering;
 using LighthouseKeepers.Core.Progression;
 namespace LighthouseKeepers.WatchDemo
 {
-    // Five dim landmarks; portable flashlights provide the usable working light.
+    // Five practical bulbs, with one shared shadowless working light at the
+    // local keeper's current floor. Existing baked surfaces fill the rest.
     // Keep authored URP materials intact: runtime shader replacement failed on Quest.
-    // Morse changes bulb emission only; baked pools remain steady.
-    // Fixed illumination is baked. This component creates no realtime lights.
+    // Morse is a soft flicker; the light is pooled instead of one per floor.
     [DefaultExecutionOrder(1800)]
     public sealed class LanternRoomLighting:MonoBehaviour
     {
-        readonly List<Renderer> bulbs=new();readonly List<(ReflectionProbe probe,float intensity)> probes=new();float oldReflection;Material bulbMaterial;MaterialPropertyBlock block;WatchDemoController watch;
+        readonly List<Renderer> bulbs=new();readonly List<(ReflectionProbe probe,float intensity)> probes=new();float oldReflection;Material bulbMaterial;MaterialPropertyBlock block;WatchDemoController watch;Transform head;Light roomLight;
+        public Light PoweredRoomLight=>roomLight;
         public static readonly Vector3[] RoomLights={new(-3.30f,2.20f,-8.20f),new(3.71f,2.20f,-.85f),new(.75f,5.50f,2.80f),new(2.60f,8.80f,.92f),new(-.50f,12.10f,1.82f)};
         // Undersides measured against the authored ceilings/floor panels and dome mesh.
         public static readonly float[] MountHeights={2.70f,3.30f,6.25f,9.55f,14.34f};
         public static int Room(Vector3 p)=>p.z< -4.4f?0:Mathf.Clamp(Mathf.FloorToInt(p.y/3.3f)+1,1,4);
-        public static void Create(WatchDemoController w){var c=w.gameObject.AddComponent<LanternRoomLighting>();c.watch=w;}
+        // The room-centred fill keeps the front of stations readable as well as
+        // the wall behind each practical bulb, without a second realtime light.
+        public static Vector3 FillPosition(int room){room=Mathf.Clamp(room,0,4);return room==0?RoomLights[0]:new Vector3(0,RoomLights[room].y,0);}
+        public static void Create(WatchDemoController w,Transform trackedHead){var c=w.gameObject.AddComponent<LanternRoomLighting>();c.watch=w;c.head=trackedHead;}
         void Awake()=>block=new MaterialPropertyBlock();
         public static readonly string[] Messages={"HELP ME","HELP ME","666","YOULL DIE HERE","DEATH"};
         static readonly MorseFilament[] Patterns={new(Messages[0],.48f),new(Messages[1],.40f),new(Messages[2],.43f),new(Messages[3],.46f),new(Messages[4],.38f)};
@@ -33,6 +37,8 @@ namespace LighthouseKeepers.WatchDemo
                 if(r.name=="Frosted service lamp")r.transform.parent.gameObject.SetActive(false);
                 if(r.name.StartsWith("SM_Lamp_")||r.name.StartsWith("SM_Fixture_")||r.name.StartsWith("SM_EmergencyLamp_")||r.name.StartsWith("SM_EmergencyFixture_"))r.enabled=false;
             }
+            roomLight=new GameObject("Powered room working light").AddComponent<Light>();roomLight.transform.SetParent(transform,false);
+            roomLight.type=LightType.Point;roomLight.shadows=LightShadows.None;roomLight.color=new Color(1,.82f,.64f);roomLight.enabled=false;
             var parts=gameObject.AddComponent<M2StationParts>();parts.Initialize();
             bulbMaterial=new Material(Shader.Find("Universal Render Pipeline/Unlit")){name="Frosted warm room bulbs"};
             for(int i=0;i<RoomLights.Length;i++){
@@ -47,8 +53,10 @@ namespace LighthouseKeepers.WatchDemo
         }
         void LateUpdate(){
             if(!watch||watch.State==null||block==null)return;
-            bool powered=watch.State.HasPower(LighthouseKeepers.Core.PowerCircuit.Lights);var scare=watch.State.Scare;var t=HorrorTuning.Current;var survival=watch.State.Survival&&powered?SurvivalTuning.Current:null;
-            for(int i=0;i<bulbs.Count;i++){var r=bulbs[i];if(!r)continue;float filament=survival?SurvivalFilament(Time.time,i,survival.poweredBulbMinimum):Filament(Time.time,i);float glow=!watch.State.Scare.Dark&&Powered(i,powered)?filament*(i==0?1.6f:survival?survival.poweredBulbGlow:.65f):0;
+            bool powered=watch.State.HasPower(LighthouseKeepers.Core.PowerCircuit.Lights);var scare=watch.State.Scare;var t=HorrorTuning.Current;var survival=watch.State.Survival&&powered?SurvivalTuning.Current:null;var immersion=watch.State.Immersion;
+            float minimum=immersion?immersion.poweredRoomFlickerMinimum:.8f;
+            if(roomLight&&head){int room=Room(head.position);roomLight.transform.position=FillPosition(room);roomLight.range=immersion?immersion.poweredRoomLightRange:12f;roomLight.intensity=(immersion?immersion.poweredRoomLightIntensity:30f)*(room==0?(immersion?immersion.poweredHouseLightScale:.4f):1)*SurvivalFilament(Time.time,room,minimum);roomLight.enabled=powered&&!watch.State.Failed&&!watch.Sleeping;}
+            for(int i=0;i<bulbs.Count;i++){var r=bulbs[i];if(!r)continue;float filament=powered?SurvivalFilament(Time.time,i,minimum):Filament(Time.time,i);float glow=!watch.State.Scare.Dark&&Powered(i,powered)?filament*(i==0?1.6f:survival?survival.poweredBulbGlow:.65f):0;
                 // One short, local bulb pop during the witnessed turn; this is
                 // emissive only, not a realtime light or a repeating flash.
                 if(i==2&&scare.Beat==ScareBeat.Turn&&scare.Age>=t.nightmareBulbBurstAt&&scare.Age<t.nightmareBulbBurstAt+t.nightmareBulbBurstSeconds)
