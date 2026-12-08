@@ -25,6 +25,7 @@ namespace LighthouseKeepers.WatchDemo
         public int SubtitlePage(int pages)=>Mathf.Clamp(1+Mathf.FloorToInt(Mathf.Max(0,SpeechAge)/Mathf.Max(.1f,PresentationSeconds(SubtitleCue))*pages),1,Mathf.Max(1,pages));
         public bool ReplayLastLocally()
         {
+            if(watch&&watch.State.Survival&&WartimeTuning.Current.typedOnly)return false;
             if(!string.IsNullOrEmpty(sceneCaption))return true;
             int id=recallHistory.Latest;var clip=catalog?catalog.Line(id):null;
             if(!catalog||!catalog.HasLine(id)||(!CaptionsOnly&&!clip)||Time.unscaledTime<nextLocalReplay)return false;

@@ -15,6 +15,7 @@ namespace LighthouseKeepers.Core
   public Vector3 tankerPosition=new(-100,-.45f,55),torpedoStart=new(-145,-.45f,-25);
   public Vector3 flareCradle=new(-2.7f,10.96f,2.7f);
   [Min(1)] public float flareSeconds=38,flareRiseSeconds=2.5f,flareAltitude=45,flareDescent=.8f;
+  [Min(0)] public int pointsPerShip=100,pointsPerMine=10,pointsPerWatch=50;
   public float battleCueSeconds=30,musicFadeSeconds=4;
   public float mountYaw=-65,yawRange=65;
   public Vector3 gunMount=new(-3.40f,9.93f,2.10f),searchMount=new(-1.65f,9.93f,3.65f);

@@ -10,6 +10,7 @@ namespace LighthouseKeepers.Core
  }
  [Serializable] public sealed class WartimeFrame
  {
+  public int shipsSaved,totalMines,watchesSurvived,bestScore,countedShips,lastWatchShips,lastWatchMines,lastWatchDay;public bool watchCounted;public float seaLevel=-.45f;
   public int flags,day=1,seed=1;public double clock;public bool struck,lessonCleared,waveStarted,attackStarted;public double attackAt;public bool flareFired;public double flareAt;public Vector3 flareOrigin,flareDirection=Vector3.up;
   public int gunActor,searchActor,shotSerial,minesDestroyed,impacts,lastHit=-1;
   public double gunSeen,searchSeen,lastShot,lastImpact;
@@ -20,7 +21,7 @@ namespace LighthouseKeepers.Core
   public static bool Time(double v)=>double.IsFinite(v)&&v>=0&&v<10000000;
   public static bool Point(Vector3 v)=>float.IsFinite(v.x)&&float.IsFinite(v.y)&&float.IsFinite(v.z)&&v.sqrMagnitude<10000000;
   public bool Valid(){
-   if(!Time(flareAt)||!Point(flareOrigin)||!Point(flareDirection)||!Time(attackAt)||flags<0||flags>31||seed<1||day<1||!Time(clock)||gunActor<0||searchActor<0||shotSerial<0||minesDestroyed<0||impacts<0||lastHit< -1||lastHit>5||!Time(gunSeen)||!Time(searchSeen)||!Time(lastShot)||!Time(lastImpact)||!Point(shotDirection))return false;
+   if(shipsSaved<0||totalMines<0||watchesSurvived<0||bestScore<0||countedShips<0||countedShips>15||lastWatchShips<0||lastWatchMines<0||lastWatchDay<0||!float.IsFinite(seaLevel)||Math.Abs(seaLevel)>100||!Time(flareAt)||!Point(flareOrigin)||!Point(flareDirection)||!Time(attackAt)||flags<0||flags>31||seed<1||day<1||!Time(clock)||gunActor<0||searchActor<0||shotSerial<0||minesDestroyed<0||impacts<0||lastHit< -1||lastHit>5||!Time(gunSeen)||!Time(searchSeen)||!Time(lastShot)||!Time(lastImpact)||!Point(shotDirection))return false;
    if(!float.IsFinite(gunYaw)||!float.IsFinite(searchYaw)||!float.IsFinite(gunPitch)||!float.IsFinite(searchPitch)||Math.Abs(gunYaw)>180||Math.Abs(searchYaw)>180||Math.Abs(gunPitch)>90||Math.Abs(searchPitch)>90||mines==null||mines.Length!=6)return false;
    foreach(var m in mines)if(m==null||!m.Valid())return false;return true;
   }
@@ -47,11 +48,11 @@ namespace LighthouseKeepers.Core
     if(Frame.searchActor!=0)Reveal(SearchPivot,Aim(Frame.searchYaw,Frame.searchPitch),tuning.searchHalfAngle);
    }
    if(FlareLight>0)foreach(var m in Frame.mines)if(m.status==1)m.revealedUntil=Frame.clock+tuning.revealSeconds;
-   return strike;
+   UpdateBest();return strike;
   }
   void Spawn(int i,bool lesson){uint h=unchecked((uint)(Frame.seed+i*19349663));h^=h<<13;h^=h>>17;h^=h<<5;float offset=(h%1000)/1000f*12-6;Frame.mines[i]=new SeaMineFrame{status=1,born=Frame.clock,lesson=lesson,start=new Vector3(lesson?-58:-76-i*5,-.45f,lesson?20:40-i*18+offset),end=new Vector3(-42,-.45f,lesson?13:35-i*18+offset*.5f)};}
   public void StartWave(){if(!Frame.Has(2)||Frame.waveStarted||Tutorial||LiveMines)return;Frame.waveStarted=true;for(int i=0;i<Math.Min(6,Frame.day);i++)Spawn(i,false);}
-  public Vector3 MinePosition(int i){var m=Frame.mines[i];float duration=Mathf.Max(tuning.minimumDriftSeconds,tuning.mineDriftSeconds-(Frame.day-1)*3);float a=(float)((m.status>=2?m.ended:Frame.clock)-m.born)/duration;var p=Vector3.Lerp(m.start,m.end,Mathf.Clamp(a,0,m.lesson?.75f:1));p.y+=.22f*Mathf.Sin((float)(m.status>=2?m.ended:Frame.clock)*.9f+i*2);return p;}
+  public Vector3 MinePosition(int i){var m=Frame.mines[i];float duration=Mathf.Max(tuning.minimumDriftSeconds,tuning.mineDriftSeconds-(Frame.day-1)*3);float a=(float)((m.status>=2?m.ended:Frame.clock)-m.born)/duration;var p=Vector3.Lerp(m.start,m.end,Mathf.Clamp(a,0,m.lesson?.75f:1));p.y=Frame.seaLevel+.22f*Mathf.Sin((float)(m.status>=2?m.ended:Frame.clock)*.9f+i*2);return p;}
   public bool CanSeeMine(int i)=>Frame.mines[i].lesson||Frame.mines[i].revealedUntil>Frame.clock;
   public void Reveal(Vector3 origin,Vector3 direction,float halfAngle){for(int i=0;i<6;i++)if(Frame.mines[i].status==1&&Vector3.Angle(direction,MinePosition(i)-origin)<=halfAngle)Frame.mines[i].revealedUntil=Frame.clock+tuning.revealSeconds;}
   public void SoloSpot(){if(!Frame.Has(2)||!LiveMines||Frame.searchActor!=0&&Frame.searchActor!=int.MaxValue-1)return;for(int i=0;i<6;i++)if(Frame.mines[i].status==1){var d=(MinePosition(i)-SearchPivot).normalized;Frame.searchYaw=Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;Frame.searchPitch=-Mathf.Asin(d.y)*Mathf.Rad2Deg;Frame.searchActor=int.MaxValue-1;Frame.searchSeen=Frame.clock;break;}}
@@ -70,9 +71,14 @@ namespace LighthouseKeepers.Core
   }
   void Fire(){Frame.lastShot=Frame.clock;Frame.shotSerial++;Frame.shotDirection=Aim(Frame.gunYaw,Frame.gunPitch);Frame.lastHit=-1;int nearest=-1;float distance=float.PositiveInfinity;
    for(int i=0;i<6;i++)if(Frame.mines[i].status==1){var delta=MinePosition(i)-GunPivot;float along=Vector3.Dot(delta,Frame.shotDirection);if(along>0&&along<distance&&(delta-Frame.shotDirection*along).sqrMagnitude<=tuning.mineHitRadius*tuning.mineHitRadius){nearest=i;distance=along;}}
-   if(nearest>=0){var mine=Frame.mines[nearest];mine.status=2;mine.ended=Frame.clock;Frame.lastHit=nearest;Frame.minesDestroyed++;if(mine.lesson)Frame.lessonCleared=true;}
+   if(nearest>=0){var mine=Frame.mines[nearest];mine.status=2;mine.ended=Frame.clock;Frame.lastHit=nearest;Frame.minesDestroyed++;if(Frame.Has(16))Frame.totalMines++;if(mine.lesson)Frame.lessonCleared=true;}
   }
   public bool ConvoyImpact(bool vulnerable){if(!vulnerable)return false;for(int i=0;i<6;i++){var m=Frame.mines[i];if(m.status!=1||m.lesson)continue;float duration=Mathf.Max(tuning.minimumDriftSeconds,tuning.mineDriftSeconds-(Frame.day-1)*3);if(Frame.clock-m.born>=duration){m.status=3;m.ended=Frame.clock;Frame.impacts++;Frame.lastImpact=Frame.clock;return true;}}return false;}
+  public int Score=>!Frame.Has(16)?0:(int)Math.Clamp((long)Frame.shipsSaved*tuning.pointsPerShip+(long)Frame.totalMines*tuning.pointsPerMine+(long)Frame.watchesSurvived*tuning.pointsPerWatch,0,int.MaxValue);
+  void UpdateBest(){if(Frame.Has(16))Frame.bestScore=Math.Max(Frame.bestScore,Score);}
+  public void ObserveShips(int passed){if(!Frame.Has(16)||passed<0||passed>15)return;int added=passed&~Frame.countedShips;for(int i=0;i<4;i++)if((added&(1<<i))!=0)Frame.shipsSaved++;Frame.countedShips|=passed;UpdateBest();}
+  public void FinishWatch(){if(!Frame.Has(16)||Frame.watchCounted)return;Frame.watchCounted=true;Frame.watchesSurvived++;Frame.lastWatchDay=Frame.day;Frame.lastWatchMines=Frame.minesDestroyed;Frame.lastWatchShips=0;for(int i=0;i<4;i++)if((Frame.countedShips&(1<<i))!=0)Frame.lastWatchShips++;UpdateBest();}
+  public void NextWatch(int day,int seed){var old=Frame;bool advance=day>old.day;Frame=new WartimeFrame{day=day,flags=old.flags,seed=Math.Max(1,seed),bestScore=old.bestScore,shipsSaved=advance?old.shipsSaved:0,totalMines=advance?old.totalMines:0,watchesSurvived=advance?old.watchesSurvived:0,lastWatchDay=advance?old.lastWatchDay:0,lastWatchShips=advance?old.lastWatchShips:0,lastWatchMines=advance?old.lastWatchMines:0};firing=false;}
   public bool FlareAvailable=>Frame.Has(8)&&(Frame.day>1||Frame.lessonCleared||!Frame.Has(2));
   public bool FlareLoaded=>FlareAvailable&&!Frame.flareFired;
   public float FlareAge=>(float)(Frame.clock-Frame.flareAt);

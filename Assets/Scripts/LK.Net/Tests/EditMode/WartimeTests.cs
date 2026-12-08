@@ -17,5 +17,18 @@ namespace LighthouseKeepers.Net.Tests
   [Test]public void OuterChannelAttackWaitsForAttentionAndNeverRepeatsOrClaimsConvoyDamage(){var t=ScriptableObject.CreateInstance<WartimeTuning>();var s=new WartimeState(t,1,4);Assert.False(s.TryAttack(true));Advance(s,35);Assert.False(s.TryAttack(false));Assert.True(s.TryAttack(true));Assert.False(s.TryAttack(true));Assert.Zero(s.Frame.impacts);Assert.Zero(s.Frame.minesDestroyed);Assert.True(s.Frame.Valid());var off=new WartimeState(t,1,0);Advance(off,100);Assert.False(off.TryAttack(true));var later=new WartimeState(t,2,4);Advance(later,100);Assert.False(later.TryAttack(true));Object.DestroyImmediate(t);}
 
   [Test]public void ParachuteFlareIsOnePerWatchAndRejectsImpossibleMuzzles(){var t=ScriptableObject.CreateInstance<WartimeTuning>();var s=new WartimeState(t,2,10);Assert.False(s.FireFlare(t.flareCradle,Vector3.down));Assert.False(s.FireFlare(Vector3.zero,Vector3.up));Assert.True(s.FireFlare(t.flareCradle,Vector3.up));Assert.False(s.FireFlare(t.flareCradle,Vector3.up));Advance(s,3);Assert.Greater(s.FlarePosition.y,t.flareCradle.y+40);Assert.Greater(s.FlareLight,.9f);float top=s.FlarePosition.y;Advance(s,5);Assert.Less(s.FlarePosition.y,top);Assert.True(s.Frame.Valid());Advance(s,40);Assert.Zero(s.FlareLight);var next=new WartimeState(t,3,8);Assert.True(next.FlareLoaded);var off=new WartimeState(t,3,0);Assert.False(off.FireFlare(t.flareCradle,Vector3.up));Object.DestroyImmediate(t);}
+
+  [Test]public void ScoreDeduplicatesShipsAndDawnThenCarriesOnlyAcrossCompletedWatches(){
+   var t=ScriptableObject.CreateInstance<WartimeTuning>();var s=new WartimeState(t,1,31);Advance(s,22);Assert.True(AimAndHold(s,1,s.MinePosition(0)));Advance(s,.1f);
+   s.ObserveShips(1);s.ObserveShips(1);s.ObserveShips(3);s.ObserveShips(0);Assert.AreEqual(2,s.Frame.shipsSaved);Assert.AreEqual(1,s.Frame.totalMines);
+   s.FinishWatch();s.FinishWatch();Assert.AreEqual(1,s.Frame.watchesSurvived);Assert.AreEqual(260,s.Score);Assert.AreEqual(260,s.Frame.bestScore);
+   s.NextWatch(2,55);Assert.AreEqual(260,s.Score);Assert.False(s.Frame.watchCounted);Assert.Zero(s.Frame.countedShips);Assert.Zero(s.Frame.gunActor);Assert.True(s.FlareLoaded);
+   s.ObserveShips(1);s.FinishWatch();Assert.AreEqual(410,s.Score);s.NextWatch(2,56);Assert.Zero(s.Score);Assert.AreEqual(410,s.Frame.bestScore);Assert.Zero(s.Frame.watchesSurvived);Object.DestroyImmediate(t);
+  }
+  [Test]public void DisabledScoreAndInvalidReplicaDoNotChangeTheRun(){
+   var t=ScriptableObject.CreateInstance<WartimeTuning>();var s=new WartimeState(t,1,2);Advance(s,22);AimAndHold(s,1,s.MinePosition(0));Advance(s,.1f);s.ObserveShips(15);s.FinishWatch();Assert.Zero(s.Score);Assert.Zero(s.Frame.totalMines);Assert.Zero(s.Frame.shipsSaved);Assert.Zero(s.Frame.watchesSurvived);
+   Assert.False(s.Apply(new WartimeFrame{shipsSaved=-1}));Assert.False(s.Apply(new WartimeFrame{countedShips=16}));Assert.False(s.Apply(new WartimeFrame{seaLevel=float.PositiveInfinity}));
+   var on=new WartimeState(t,2,18);on.StartWave();on.Frame.seaLevel=2.5f;Assert.AreEqual(2.5f,on.MinePosition(0).y,.23f);Object.DestroyImmediate(t);
+  }
  }
 }

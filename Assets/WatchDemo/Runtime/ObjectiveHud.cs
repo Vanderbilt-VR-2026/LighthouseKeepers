@@ -189,7 +189,7 @@ namespace LighthouseKeepers.WatchDemo
    var nightmare=GetComponent<NightmareScene>();bool nightmareLine=s.Scare.Active&&nightmare;
    var lesson=watch.GetComponent<PossessionLesson>();bool sceneLine=s.Recovery.LessonActive&&lesson;
    var auth=watch.GetComponent<RadioAuthentication>();bool authLine=!sceneLine&&auth&&auth.Visible;
-   var helper=watch.GetComponent<CrewCompanion>();bool helperLine=!sceneLine&&helper&&helper.Active&&helper.ReportActive&&(!s.Survival||(KeeperStep)current!=KeeperStep.GrabWalkie);
+   var helper=watch.GetComponent<CrewCompanion>();bool helperLine=!(watch.War&&watch.War.Instruction!=null)&&!sceneLine&&helper&&helper.Active&&helper.ReportActive&&(!s.Survival||(KeeperStep)current!=KeeperStep.GrabWalkie);
    bool showVoice=!nightmareLine&&!helperLine&&!sceneLine&&!authLine&&radio&&(HarborSubtitleSettings.Enabled||radio.CaptionsOnly)&&radio.SubtitleAlpha>0;
    bool remembered=recalling&&radio&&!string.IsNullOrEmpty(radio.LastCaption);
    string words=remembered?radio.LastCaption:showVoice?radio.Subtitle:"";

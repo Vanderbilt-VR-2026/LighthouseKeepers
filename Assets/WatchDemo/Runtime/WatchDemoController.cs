@@ -308,6 +308,7 @@ namespace LighthouseKeepers.WatchDemo
         public void FinishNightmare(){if(CanSleep)StartCoroutine(Sleep());}
         IEnumerator Sleep()
         {
+            if(War)War.FinishWatch();
             if(state.Scare.Beat==ScareBeat.Idle&&GetComponent<NightmareScene>() is NightmareScene nightmare&&DrownedAppearance.Sightings&&nightmare.Begin()){SetBedMask(0);yield break;}
             if(state.Tuning&&state.Tuning.nightSequence)
             {

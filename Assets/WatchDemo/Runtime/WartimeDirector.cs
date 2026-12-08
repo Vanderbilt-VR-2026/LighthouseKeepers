@@ -4,12 +4,14 @@ namespace LighthouseKeepers.WatchDemo
  public sealed partial class WartimeDirector:MonoBehaviour
  {
   public WartimeDefense Defense {get;private set;}
+  Transform ocean;int savedBest;
   WatchDemoController watch;WartimeState model;WartimeSky sky;Transform head;double lastProgress,nextReminder;string progress="";int shownDay;bool observedStrike;
   public WartimeFrame Frame=>model.Frame;public bool Active=>Frame.flags!=0;
   public static WartimeDirector Create(WatchDemoController w,Transform eyes)
   {
    if(!w.State.Survival)return null;var d=w.gameObject.AddComponent<WartimeDirector>();d.watch=w;d.head=eyes;
    d.model=new WartimeState(WartimeTuning.Current,w.State.Day,WartimeTuning.Current.Selected?WartimeTuning.Current.Flags:0,UnityEngine.Random.Range(1,int.MaxValue));
+   d.model.Frame.bestScore=d.savedBest=PlayerPrefs.GetInt("LK.Wartime.Best",0);var sea=GameObject.Find(StormSeascape.OceanName);if(sea)d.ocean=sea.transform;
    d.shownDay=w.State.Day;d.sky=WartimeSky.Create(d);d.Defense=WartimeDefense.Create(d,w);d.Defense.gameObject.SetActive(d.Frame.Has(2));WartimeSpectacle.Create(d);WartimeMusic.Create(d);WartimeFlare.Create(d);d.nextReminder=WartimeTuning.Current.idleReminderSeconds;
    if(w.State.Coop==null&&w.GalleryArrival)d.PlaceArrival(true);return d;
   }
@@ -20,25 +22,26 @@ namespace LighthouseKeepers.WatchDemo
    if(body)body.enabled=on;Physics.SyncTransforms();
   }
   public string Instruction {
-   get {if(Frame.attackStarted&&Frame.clock-Frame.attackAt<WartimeTuning.Current.torpedoSeconds+5)return Frame.clock-Frame.attackAt<WartimeTuning.Current.torpedoSeconds?"TORPEDO WAKE • Watch the outer channel.\nThat tanker is outside our shipping lane.":"OUTER CHANNEL HIT • Our convoy is still offshore.\nGo together to FLOOR 2. Restore the power.";
-    if(Frame.Has(4)&&Frame.day==1&&Frame.lessonCleared&&!Frame.attackStarted&&Frame.clock<75)return "CHANNEL CLEAR • Look out beyond the mine.\nThere is a tanker in the outer channel.";
+   get {if(Frame.attackStarted&&Frame.clock-Frame.attackAt<WartimeTuning.Current.torpedoSeconds+5)return Frame.clock-Frame.attackAt<WartimeTuning.Current.torpedoSeconds?"Torpedo in the outer channel.\nOur convoy is still offshore.":"Restore power together.\nGo downstairs to FLOOR 2.";
+    if(Frame.Has(4)&&Frame.day==1&&Frame.lessonCleared&&!Frame.attackStarted&&Frame.clock<75)return "Look beyond the mine.\nWatch the tanker offshore.";
     if(Tutorial&&Frame.clock>=WartimeTuning.Current.firstMineSeconds){
      bool spot=watch.State.Coop!=null&&watch.CurrentDuty==CrewDuty.Lightkeeper;
-     if(spot)return Frame.searchActor!=0?"SPOT THE MINE • Sweep the searchlight over the water.\nKeep it lit while your partner fires.":"USE THE SEARCHLIGHT • Grab its handle.\nSqueeze the SIDE GRIP with your middle finger.";
-     return Frame.gunActor!=0?"AIM AT THE MINE • Move both handles together.\nSqueeze either INDEX TRIGGER to fire.":"USE THE DECK GUN • Put a hand on each handle.\nSqueeze BOTH SIDE GRIPS with your middle fingers.";}
-    if(Frame.Has(2)&&Frame.lessonCleared&&Frame.day==1&&!watch.State.Engine.Running){if(ObjectiveHud.FloorAt(head.position.y)==2)return null;return "CHANNEL CLEAR • Restore power together.\nGo DOWNSTAIRS to FLOOR 2. Restart the generator.";}
-    if(model.LiveMines&&!Tutorial)return "MINES AHEAD • Return to the FLOOR 4 GALLERY.\nOne spots with the searchlight; one fires the deck gun.";
+     if(spot)return Frame.searchActor!=0?"Sweep the beam onto the mine.\nKeep it lit for your partner.":"Hold the searchlight handle.\nSqueeze a SIDE GRIP.";
+     return Frame.gunActor!=0?"Aim the ring at the marked mine.\nHold an INDEX TRIGGER to fire.":"Hold BOTH gun handles.\nSqueeze the SIDE GRIPS.";}
+    if(Frame.Has(2)&&Frame.lessonCleared&&Frame.day==1&&!watch.State.Engine.Running){if(ObjectiveHud.FloorAt(head.position.y)==2)return null;return "Restore power together.\nGo downstairs to FLOOR 2.";}
+    if(model.LiveMines&&!Tutorial)return "Return to the FLOOR 4 GALLERY.\nClear the mines before guiding.";
     if(!Frame.Has(1)||Frame.day!=1||Frame.clock>WartimeTuning.Current.openingSeconds)return null;
-    if(!Frame.struck)return "NIGHT WATCH • Stay on the gallery.\nLEFT STICK walks. SIDE GRIP holds a control.";
-    return Frame.Has(2)?"POWER LOST • Stay on the gallery.\nA mine is drifting in. Find the two gun grips.":"POWER LOST • Stay together.\nGo downstairs to FLOOR 2. Restart the generator.";}
+    if(!Frame.struck)return "1942. Protect the supply convoy.\nMove with the LEFT STICK.";
+    return Frame.Has(2)?"Power is out. Find the deck gun.\nPut a hand on each handle.":"Restore power together.\nGo downstairs to FLOOR 2.";}
   }
   public int GuidanceFloor=>Instruction==null?-1:NeedsSpotter||!Frame.struck?4:2;
-  public string Location=>Tutorial||model.LiveMines||!Frame.struck?"FLOOR 4 • GALLERY":"DOWNSTAIRS • FLOOR 2";
+  public string Location=>Tutorial||model.LiveMines||!Frame.struck||Frame.attackStarted&&Frame.clock-Frame.attackAt<WartimeTuning.Current.torpedoSeconds?"FLOOR 4 • GALLERY":"DOWNSTAIRS • FLOOR 2";
   void Update()
   {
    var s=watch.State;if(!Active&&!s.RemoteReplica)return;
    if(!s.ReadOnly){
-    if(shownDay!=s.Day){shownDay=s.Day;model=new WartimeState(WartimeTuning.Current,s.Day,Frame.flags,UnityEngine.Random.Range(1,int.MaxValue));observedStrike=false;}
+    if(shownDay!=s.Day){shownDay=s.Day;model.NextWatch(s.Day,UnityEngine.Random.Range(1,int.MaxValue));observedStrike=false;}
+    if(ocean)Frame.seaLevel=ocean.position.y;model.ObserveShips(s.Ships?.PassedMask??0);
     if(model.Tick(Time.deltaTime,s.Coop==null||s.Coop.Ready,watch.Sleeping||s.Failed||s.BriefingHeld)){s.EngageWatch();s.Engine?.Reset(Mathf.Max(.8f,s.Engine.Fuel),0,false);}
    }
    if(!s.ReadOnly&&!watch.Sleeping&&!s.Failed&&!s.BriefingHeld&&(s.Coop==null||s.Coop.Ready)){
@@ -50,6 +53,7 @@ namespace LighthouseKeepers.WatchDemo
    }
    if(Frame.struck&&!observedStrike){observedStrike=true;if(Frame.clock-WartimeTuning.Current.strikeSeconds<2)sky.Strike();}
    sky.Sample(Frame);
+   if(Frame.Has(16)&&Frame.bestScore>savedBest){savedBest=Frame.bestScore;PlayerPrefs.SetInt("LK.Wartime.Best",savedBest);PlayerPrefs.Save();}
    if(!watch.ObjectivePresentationBlocked){
     string key=watch.CurrentInstruction+"/"+s.Pipe.TurnsDone+"/"+s.Pipe.BoltsDone+"/"+(int)(s.Engine.Fuel*20)+"/"+s.Engine.Pulls+"/"+s.Radio.CodeProgress+"/"+ObjectiveHud.FloorAt(head.position.y)+"/"+Instruction;
     if(progress!=key){progress=key;lastProgress=Frame.clock;nextReminder=Frame.clock+WartimeTuning.Current.idleReminderSeconds;}
@@ -57,6 +61,10 @@ namespace LighthouseKeepers.WatchDemo
    }
   }
   bool LookingAt(Vector3 point){if(Vector3.Angle(head.forward,point-head.position)<75)return true;var positions=watch.State.Coop as ICoopKeeperLocations;var views=watch.State.Coop as ICoopKeeperViews;if(positions!=null&&views!=null){positions.Locations(out int a,out var p,out int b,out var q);if(a!=0&&views.View(a,out var f)&&Vector3.Angle(f,point-p)<75)return true;if(b!=0&&views.View(b,out var g)&&Vector3.Angle(g,point-q)<75)return true;}return false;}
+  public int Score=>model.Score;
+  public string BoardScore=>Frame.Has(16)?$"SHIPS {Frame.shipsSaved} · MINES {Frame.totalMines} · WATCHES {Frame.watchesSurvived}\nSCORE {Score} · BEST {Frame.bestScore}":null;
+  public string DawnSummary=>Frame.Has(16)?$"WATCH {Frame.lastWatchDay} COMPLETE\n{Frame.lastWatchShips} ship(s) guided\n{Frame.lastWatchMines} mines cleared\nCREW SCORE {Score} · BEST {Frame.bestScore}":null;
+  public void FinishWatch(){if(!watch.State.ReadOnly){model.ObserveShips(watch.State.Ships?.PassedMask??0);model.FinishWatch();}}
   public bool FlareAvailable=>model.FlareAvailable;
   public bool FlareLoaded=>model.FlareLoaded;
   public float FlareLight=>model.FlareLight;
@@ -69,8 +77,8 @@ namespace LighthouseKeepers.WatchDemo
   public bool CanSeeMine(int i)=>model.CanSeeMine(i);
   public bool Control(int actor,int tool,Vector3 l,Vector3 r,bool lg,bool rg,bool fire,bool held)=>!watch.State.ReadOnly&&!watch.State.Failed&&!watch.Sleeping&&!watch.State.BriefingHeld&&model.Control(actor,tool,l,r,lg,rg,fire,held);
   public void Release(int actor)=>model.Leave(actor);
-  public bool Apply(WartimeFrame value){if(!model.Apply(value))return false;Defense.gameObject.SetActive(value.Has(2));return true;}
-  public void ResetWatch(){model=new WartimeState(WartimeTuning.Current,watch.State.Day,Frame.flags,UnityEngine.Random.Range(1,int.MaxValue));shownDay=watch.State.Day;observedStrike=false;progress="";if(watch.GalleryArrival)PlaceArrival(watch.State.Coop==null||watch.CurrentDuty==CrewDuty.Machinist);nextReminder=WartimeTuning.Current.idleReminderSeconds;}
+  public bool Apply(WartimeFrame value){bool retry=value!=null&&value.day==1&&Frame.day==1&&value.clock+1<Frame.clock;if(!model.Apply(value))return false;Defense.gameObject.SetActive(value.Has(2));if(retry&&watch.GalleryArrival)PlaceArrival(watch.State.Coop==null||watch.CurrentDuty==CrewDuty.Machinist);return true;}
+  public void ResetWatch(){model.NextWatch(watch.State.Day,UnityEngine.Random.Range(1,int.MaxValue));shownDay=watch.State.Day;observedStrike=false;progress="";if(watch.GalleryArrival)PlaceArrival(watch.State.Coop==null||watch.CurrentDuty==CrewDuty.Machinist);nextReminder=WartimeTuning.Current.idleReminderSeconds;}
  }
  public sealed partial class WatchDemoController:ICoopArrivalSpawn,ICoopWartimeView
  {

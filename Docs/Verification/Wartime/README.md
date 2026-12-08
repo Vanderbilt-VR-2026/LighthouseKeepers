@@ -15,3 +15,9 @@ Eight state tests pass. A dedicated Lab Play Mode test verifies that the tanker 
 ## Parachute signal
 
 Nine state tests pass. The actual Lab test confirms an unheld pistol cannot fire, a released pistol returns to its gallery cradle, a valid upward shot raises the signal, and the sea-light global and deployed canopy are present. One-shot-per-watch, invalid/downward/indoor muzzles, descent, expiration and next-watch rearming are tested. Visual inspection caught an edge-on glow card in an alternate camera; the signal now uses a stereo-aware camera-facing shader. The existing authenticated pistol lease path is reused. A guest's local preview preference no longer overrides the host's initial placement or briefing policy.
+
+## Score and beginner guidance
+
+Fourteen Edit Mode checks passed (eleven wartime behaviors and the three unchanged Quest quality checks). The score deduplicates repeated ship outcomes and dawn callbacks, carries across watches, resets the run on retry, preserves best, and rejects invalid replicas. A Lab Play Mode check validates the two-line opening prompts for overflow, the dawn totals and full-preview-off restoration to the House briefing. Wordy opening prompts were shortened after inspection; unrelated station highlights and companion captions are suppressed during the gallery lesson. These are automated layout/state checks, not a first-time human playtest.
+
+The battle music file measures −22.05 LUFS integrated / −6.06 dBTP before runtime gain. Headset mix remains to be heard.

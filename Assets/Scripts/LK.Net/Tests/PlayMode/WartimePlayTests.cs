@@ -31,7 +31,7 @@ namespace LighthouseKeepers.Net.Tests {
    var mine=(Vector3)war.GetType().GetMethod("MinePosition").Invoke(war,new object[]{0});var d=(mine-pivot).normalized;var side=Vector3.Cross(Vector3.up,d).normalized;var mid=pivot-d*.42f;
    Assert.True((bool)war.GetType().GetMethod("Control").Invoke(war,new object[]{1,0,mid-side*.21f,mid+side*.21f,true,true,true,true}));
    yield return new WaitForSeconds(.25f);Assert.True(Get<WartimeFrame>(war,"Frame").lessonCleared);Assert.Greater(Get<WartimeFrame>(war,"Frame").shotSerial,0);
-   Assert.True(Get<string>(war,"Instruction").Contains("CHANNEL CLEAR"));
+   Assert.True(Get<string>(war,"Instruction").Contains("Look beyond"));
    var cam=Camera.main;cam.transform.rotation=Quaternion.LookRotation((pivot+Vector3.up*.1f)-cam.transform.position);Capture("defense-gallery");
   }
 
@@ -60,6 +60,24 @@ namespace LighthouseKeepers.Net.Tests {
    Assert.True((bool)war.GetType().GetMethod("FireParachute").Invoke(war,new object[]{WartimeTuning.Current.flareCradle+Vector3.up,Vector3.up}));yield return new WaitForSeconds(3);
    Assert.Greater(Shader.GetGlobalVector("_LK_WarFlare").w,.9f);var canopy=GameObject.Find("Cloth canopy and eight suspension lines");Assert.NotNull(canopy);Assert.Greater(canopy.GetComponent<Renderer>().bounds.size.magnitude,4);
    Capture("parachute-flare");
+  }
+
+  [UnityTest]public IEnumerator ScoreAndOpeningInstructionsRemainReadableAndFlagOffRestoresArrival(){
+#if UNITY_EDITOR
+   UnityEditor.EditorUtility.audioMasterMute=true;
+#endif
+   PlayerPrefs.SetInt(WartimeTuning.Preference,1);WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
+   yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return new WaitForSeconds(1);
+   var war=Find("WartimeDirector");var frame=Get<WartimeFrame>(war,"Frame");
+   foreach(double clock in new[]{1d,12d,22d}){frame.clock=clock;frame.struck=clock>10;war.GetType().GetMethod("Apply").Invoke(war,new object[]{frame});yield return new WaitForSeconds(.5f);
+    var task=GameObject.Find("Objective task").GetComponent<TMPro.TMP_Text>();task.maxVisibleCharacters=int.MaxValue;task.ForceMeshUpdate();Assert.False(task.isTextOverflowing,task.text);Assert.LessOrEqual(task.textInfo.lineCount,2,task.text);
+   }
+   frame.lessonCleared=true;frame.shipsSaved=2;frame.totalMines=3;frame.countedShips=1;frame.minesDestroyed=2;war.GetType().GetMethod("FinishWatch").Invoke(war,null);yield return new WaitForSeconds(.5f);
+   Assert.AreEqual(280,Get<int>(war,"Score"));Assert.True(Get<string>(war,"BoardScore").Contains("WATCHES 1"));Assert.True(Get<string>(war,"DawnSummary").Contains("2 mines cleared"));
+   var book=Find("ImmersionLogbook");book.GetType().GetMethod("Night").Invoke(book,new object[]{true,1,.8f});var ink=GameObject.Find("Night written in ink").GetComponent<UnityEngine.UI.Text>();Assert.True(ink.text.Contains("CREW SCORE 280"));
+   Capture("score-summary");
+   PlayerPrefs.SetInt(WartimeTuning.Preference,0);LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return new WaitForSeconds(1);
+   Assert.Less(Object.FindAnyObjectByType<XROrigin>().transform.position.y,2);Assert.True(Get<bool>(Find("InWorldBriefing"),"IsOpen"));Assert.Zero(Get<WartimeFrame>(Find("WartimeDirector"),"Frame").flags);Assert.Null(Find("WartimeDefense"));PlayerPrefs.SetInt(WartimeTuning.Preference,1);
   }
   void Capture(string name="cold-gallery"){var evidence=new GameObject("Evidence camera");var c=evidence.AddComponent<Camera>();c.CopyFrom(Camera.main);c.stereoTargetEye=StereoTargetEyeMask.None;c.transform.SetPositionAndRotation(Camera.main.transform.position,Camera.main.transform.rotation);if(name=="defense-gallery"){c.transform.position=new Vector3(-2.35f,11.8f,1.45f);c.transform.LookAt(new Vector3(-3.4f,11.15f,2.2f));}if(name=="tanker-spectacle"){c.transform.position=new Vector3(-4,11.6f,2);c.transform.LookAt(WartimeTuning.Current.tankerPosition+Vector3.up*4);c.fieldOfView=45;}if(name=="parachute-flare"){c.transform.position=new Vector3(-4,11.6f,2);c.transform.LookAt(Get<Vector3>(Find("WartimeDirector"),"FlarePosition"));c.fieldOfView=50;}var rt=new RenderTexture(1600,1000,24);var t=new Texture2D(1600,1000,TextureFormat.RGB24,false);var prior=RenderTexture.active;c.targetTexture=rt;c.Render();RenderTexture.active=rt;t.ReadPixels(new Rect(0,0,1600,1000),0,0);t.Apply();System.IO.Directory.CreateDirectory("Docs/Verification/Wartime");System.IO.File.WriteAllBytes("Docs/Verification/Wartime/"+name+".png",t.EncodeToPNG());c.targetTexture=null;RenderTexture.active=prior;rt.Release();Object.Destroy(rt);Object.Destroy(t);Object.Destroy(evidence);}
  }
