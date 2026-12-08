@@ -1,0 +1,27 @@
+using UnityEngine;
+namespace LighthouseKeepers.Core
+{
+    [CreateAssetMenu(menuName="Lighthouse Keepers/Final touches")]
+    public sealed class FinalTouchesTuning : ScriptableObject
+    {
+        [Min(.005f)] public float pumpDropPerCycleM = .035f;
+        [Min(.3f)] public float minimumPumpCycleSeconds = .9f;
+        [Min(.2f)] public float pumpLeaseSeconds = .65f;
+        [Range(0,1)] public float pumpWarningFraction = .60f;
+        [Range(0,1)] public float pumpSafeFraction = .22f;
+        [Min(.5f)] public float companionPumpCycleSeconds = 1.6f;
+        [Min(.5f)] public float routeSpacingM = 1.8f;
+        [Min(2)] public float routeVisibleM = 16f;
+        [Min(.1f)] public float routeRefreshSeconds = .5f;
+        // Floor 2, away from the stairs and both generator operating positions.
+        public Vector3 pumpPosition = new Vector3(2.007518f,4.35f,-2.867032f);
+        public float pumpYaw = -35f;
+        static FinalTouchesTuning current;
+        public static FinalTouchesTuning Current
+        {
+            get { if(!current)current=Resources.Load<FinalTouchesTuning>("FinalTouchesTuning");
+                if(!current){current=CreateInstance<FinalTouchesTuning>();current.hideFlags=HideFlags.HideAndDontSave;}return current; }
+        }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetCache()=>current=null;
+    }
+}

@@ -4,7 +4,7 @@ using LighthouseKeepers.Core;
 using LighthouseKeepers.Lobby;
 namespace LighthouseKeepers.WatchDemo
 {
-    public enum KeeperStep { None, GrabWrench, BoltA, BoltB, BoltC, Fuel, Prime, CloseChoke, Starter, OpenChoke, PumpOff, BeaconOff, RadioOff, LightsOff, PumpOn, BeaconOn, RadioOn, LightsOn, ResetBreaker, RadioPower, RadioTune, RadioCode, RadioTransmit, BeaconLight, BeaconAlign, BeaconWipe, Sleep, Complete, Lost, CheckFuel, HoldValve, ClampValve, TightenBolt, KeepLight, ReadCode, AwaitRescue, ReviveKeeper, GatherF2, WatchPartner, RescueF2, AwaitRescueF2, ChallengeCall, JudgeCall, HelpPartner, ReadyShip, GrabWalkie, GrabLantern, LanternWick, HoldStarterAssist }
+    public enum KeeperStep { None, GrabWrench, BoltA, BoltB, BoltC, Fuel, Prime, CloseChoke, Starter, OpenChoke, PumpOff, BeaconOff, RadioOff, LightsOff, PumpOn, BeaconOn, RadioOn, LightsOn, ResetBreaker, RadioPower, RadioTune, RadioCode, RadioTransmit, BeaconLight, BeaconAlign, BeaconWipe, Sleep, Complete, Lost, CheckFuel, HoldValve, ClampValve, TightenBolt, KeepLight, ReadCode, AwaitRescue, ReviveKeeper, GatherF2, WatchPartner, RescueF2, AwaitRescueF2, ChallengeCall, JudgeCall, HelpPartner, ReadyShip, GrabWalkie, GrabLantern, LanternWick, HoldStarterAssist, ManualPump }
     // Sole instruction policy. The host assigns jobs; presentation never invents a next action.
     public sealed class ObjectiveDirector
     {
@@ -23,7 +23,7 @@ namespace LighthouseKeepers.WatchDemo
         public ObjectiveDirector(WatchState owner){state=owner;}
         public KeeperStep ForActor(int actor)=>actorB!=0&&actor==actorB?Second:First;
         public KeeperStep Partner(int actor)=>actorB==0?KeeperStep.None:actor==actorB?First:Second;
-        public static bool Valid(int step)=>step>=0&&step<=(int)KeeperStep.HoldStarterAssist;
+        public static bool Valid(int step)=>step>=0&&step<=(int)KeeperStep.ManualPump;
         public void Apply(int first,int second,int a,int b)
         {if(!state.ReadOnly)return;First=(KeeperStep)first;Second=(KeeperStep)second;actorA=a;actorB=b;}
         public void Reset(){First=Second=KeeperStep.None;actorA=actorB=shipGuideActor=0;guideShip=-1;jobA=jobB=-1;assignmentUntil=0;}
@@ -65,6 +65,17 @@ namespace LighthouseKeepers.WatchDemo
                     }
                 }
             }
+            RecoveryAssignments(wrenchHeld);
+        }
+        void RecoveryAssignments(bool wrenchHeld)
+        {
+            if(!state.ManualPump.RecoveryNeeded||state.Failed||state.Complete||state.Recovery.AnyDown||state.Recovery.LessonActive)return;
+            KeeperStep preparation=state.Engine?.EnoughFuel==false?KeeperStep.Fuel:!state.Repaired&&!wrenchHeld?KeeperStep.GrabWrench:KeeperStep.HelpPartner;
+            if(state.ScriptedPartner){First=preparation;Second=KeeperStep.ManualPump;return;}
+            if(actorB==0){First=KeeperStep.ManualPump;return;}
+            int p=state.ManualPump.Holder;
+            bool first=p==actorA||p!=actorB&&(Duty(actorA)==CrewDuty.Lightkeeper||Duty(actorB)!=CrewDuty.Lightkeeper);
+            First=first?KeeperStep.ManualPump:preparation;Second=first?preparation:KeeperStep.ManualPump;
         }
         void TickCore(float now,int firstActor,Vector3 firstHead,int secondActor,Vector3 secondHead,bool wrenchHeld)
         {
@@ -224,6 +235,7 @@ namespace LighthouseKeepers.WatchDemo
         }
         public static string Job(KeeperStep step)
         {
+            if(step==KeeperStep.ManualPump)return "STN_MANUAL_BILGE_PUMP";
             if(step>=KeeperStep.GrabWalkie&&step<=KeeperStep.LanternWick)return "KIT";
             if(step>=KeeperStep.GatherF2&&step<=KeeperStep.AwaitRescueF2)return "LESSON";
             if(step==KeeperStep.AwaitRescue||step==KeeperStep.ReviveKeeper)return "RESCUE";
@@ -235,7 +247,7 @@ namespace LighthouseKeepers.WatchDemo
             if(step>=KeeperStep.BeaconLight&&step<=KeeperStep.BeaconWipe)return WatchState.BeaconStation;
             return step==KeeperStep.Sleep?"BED":"";
         }
-        public static int Floor(KeeperStep step){if(step==KeeperStep.HelpPartner||step==KeeperStep.ReadyShip)return -1;if(step>=KeeperStep.GatherF2&&step<=KeeperStep.AwaitRescueF2)return 2;if(step==KeeperStep.ReadCode||step>=KeeperStep.GrabWalkie&&step<=KeeperStep.LanternWick)return 0;string id=Job(step);return step==KeeperStep.AwaitRescue||step==KeeperStep.ReviveKeeper?1:id==WatchState.PipeStation?1:id==WatchState.GeneratorStation||id=="BREAKER"?2:id=="BED"?3:4;}
+        public static int Floor(KeeperStep step){if(step==KeeperStep.ManualPump)return 2;if(step==KeeperStep.HelpPartner||step==KeeperStep.ReadyShip)return -1;if(step>=KeeperStep.GatherF2&&step<=KeeperStep.AwaitRescueF2)return 2;if(step==KeeperStep.ReadCode||step>=KeeperStep.GrabWalkie&&step<=KeeperStep.LanternWick)return 0;string id=Job(step);return step==KeeperStep.AwaitRescue||step==KeeperStep.ReviveKeeper?1:id==WatchState.PipeStation?1:id==WatchState.GeneratorStation||id=="BREAKER"?2:id=="BED"?3:4;}
         public static string Location(KeeperStep step)
         {
             string key=step==KeeperStep.HelpPartner?"where.partner":step==KeeperStep.ReadyShip?"where.walkie":step>=KeeperStep.GrabWalkie&&step<=KeeperStep.LanternWick?"where.kit":step==KeeperStep.ReadCode?"where.telegram":step==KeeperStep.GrabWrench?"where.workbench":step==KeeperStep.Fuel?"where.fuel":"where."+Job(step);

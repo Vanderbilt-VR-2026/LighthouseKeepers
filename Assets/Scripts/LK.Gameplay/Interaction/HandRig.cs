@@ -55,6 +55,23 @@ namespace LighthouseKeepers.Gameplay.Interaction
         public int ActorId { get => actorId; set => actorId = value; }
         public XRNode Node => hand;
         public XRDirectInteractor Direct => direct;
+        public UnityEngine.Pose TrackedToolContact
+        {
+            get {
+                var rotation=transform.rotation*NaturalVisualRotation();
+                var wrist=data!=null?data.bones[0].position:Vector3.zero;
+                var origin=transform.TransformPoint(wrist)-rotation*wrist;
+                return new UnityEngine.Pose(origin+rotation*ToolGripPoint,rotation);
+            }
+        }
+        Quaternion NaturalVisualRotation()
+        {
+            var device=InputDevices.GetDeviceAtXRNode(hand);
+            bool tracked=trackingSpace&&device.TryGetFeatureValue(CommonUsages.isTracked,out bool valid)&&valid&&device.TryGetFeatureValue(CommonUsages.deviceRotation,out _);
+            var correction=Quaternion.Euler(fallbackGripPitch,0,0);
+            if(tracked){device.TryGetFeatureValue(CommonUsages.deviceRotation,out Quaternion q);correction=Quaternion.Inverse(transform.rotation)*trackingSpace.rotation*q;}
+            return correction*Quaternion.Euler(meshToGripPitch,0,0)*Quaternion.Euler(0,0,hand==XRNode.LeftHand?palmRoll:-palmRoll);
+        }
 
         void Awake()
         {

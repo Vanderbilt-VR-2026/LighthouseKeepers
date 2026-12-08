@@ -127,7 +127,7 @@ namespace LighthouseKeepers.WatchDemo
             if(!state.Survival)KettleStoryPapers.Create(this);
             WorldAudioGaps.Create(this);
             IslandSafety.Create(this);
-            GeneratorIdentity.Create();
+            GeneratorIdentity.Create();manualPump=ManualBilgePump.Create(this);ObjectiveRouteMarkers.Create(this,head);
             if(!state.Survival){SabotagePresentation.Create(this);DrownedAppearance.Create(this);}
             ConnectedMachinePresentation.Create(this);
             CrewCompanion.Create(this,head);CrewRecovery.Create(this);NightmareScene.Create(this);if(!state.Survival){PossessionLesson.Create(this);RadioAuthentication.Create(this);}recoveryView=GetComponent<CrewRecovery>();

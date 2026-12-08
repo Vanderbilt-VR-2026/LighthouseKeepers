@@ -38,7 +38,7 @@ namespace LighthouseKeepers.WatchDemo {
    parts.Part("Owen radio aerial",radioProp.transform,new Vector3(-.02f,.12f,0),new Vector3(.008f,.12f,.008f),parts.Dark);
    PrepareStationWork();valve=FindAnyObjectByType<WatchPressureValve>();command=CompanionCommand.Work;readFor=still=0;hasGoal=holding=false;lastPosition=start;night=watch.State.Day;watch.State.SetScriptedPartner(true);return true;
   }
-  void Release(){StopStationWork();holding=false;if(watch&&watch.State!=null&&!watch.State.ReadOnly)watch.State.Pressure?.Hold(WatchState.CompanionActor,false);if(watch&&watch.State!=null&&!watch.State.ReadOnly)watch.State.StartAssist.Hold(WatchState.CompanionActor,false);if(agent&&agent.isOnNavMesh)agent.ResetPath();}
+  void Release(){if(watch&&watch.State!=null)watch.State.ManualPump.Release(WatchState.CompanionActor);pumping=false;StopStationWork();holding=false;if(watch&&watch.State!=null&&!watch.State.ReadOnly)watch.State.Pressure?.Hold(WatchState.CompanionActor,false);if(watch&&watch.State!=null&&!watch.State.ReadOnly)watch.State.StartAssist.Hold(WatchState.CompanionActor,false);if(agent&&agent.isOnNavMesh)agent.ResetPath();}
   void Retire(){Release();if(watch&&watch.State!=null&&!watch.State.ReadOnly)watch.State.SetScriptedPartner(false);DestroyVisual();}
   void DestroyVisual(){if(actor){actor.SetActive(false);Destroy(actor);}navigation?.Dispose();navigation=null;actor=null;agent=null;learnedCode="";hasGoal=false;}
   bool FloorPoint(Vector3 near,out Vector3 floor){
@@ -105,6 +105,7 @@ namespace LighthouseKeepers.WatchDemo {
    bool support=command==CompanionCommand.Work||command==CompanionCommand.Help;
    // The initial pipe instruction is obsolete as soon as the joint is fixed.
    if(s.Survival&&s.Day==1&&s.Repaired&&!firstPipeMessageCleared){firstPipeMessageCleared=true;reportUntil=radioPoseUntil=0;var voice=FindAnyObjectByType<HarborRadio>();if(voice)voice.ClearSilentLine(KeeperStrings.Get("companion.name"));}
+   if(support&&WorkEmergencyPump()){CheckRoute();return;}
    if(support&&AssistEngine()){CheckRoute();return;}
    if(support&&WorkStation()){CheckRoute();return;}
    if(support&&s.Pressure?.CrewRequired==true&&!s.Repaired&&valve&&(watch.CurrentInstruction==KeeperStep.TightenBolt||Vector3.Distance(head.position,valve.transform.position)<3)){
@@ -148,6 +149,8 @@ namespace LighthouseKeepers.WatchDemo {
      handRotation=wrenchRotation;r=workWrench.transform.TransformPoint(new Vector3(0,-.14f,0));left=Position+Vector3.up*1.15f-right*.24f+forward*.27f;
     }else if(workStep==KeeperStep.Fuel){
      r=workEngine.FuelCan.Grab.attachTransform.position;handRotation=workEngine.FuelCan.Grab.attachTransform.rotation;
+    }else if(workStep==KeeperStep.ManualPump){
+     r=watch.EmergencyPump.Handle.position;handRotation=watch.EmergencyPump.Handle.rotation;left=Position+Vector3.up*1.15f-right*.24f+forward*.27f;
     }else if(workStep==KeeperStep.KeepLight){
      r=workBeacon.Wheel.transform.TransformPoint(Quaternion.Euler(0,0,-135+watch.State.Beacon.Alignment*270)*new Vector3(.20f,0,.035f));
     }else if(workStep!=KeeperStep.Fuel&&workStep!=KeeperStep.Starter&&workStep!=KeeperStep.HoldStarterAssist){

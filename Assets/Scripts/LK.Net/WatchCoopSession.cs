@@ -250,10 +250,16 @@ namespace LighthouseKeepers.Net
             if(c.action==CoopAction.StatusRequest){if(c.value!=0||!poses.Sample(actor,out _))return -1;return watch.ApplyCommand(c.action,0,false);}
             if(c.action==CoopAction.Retry||c.action==CoopAction.Replay)return watch.ApplyCommand(c.action,c.value,c.pressed);
             if(c.action==CoopAction.HandheldRadio&&!c.pressed)return c.value==(int)c.value&&ConnectedView?.RadioCommand(actor,(int)c.value,false)==true?1:-1;
+            if(c.action==CoopAction.ManualPump&&!c.pressed)return (c.value==0||c.value==1)&&(watch as ICoopManualPumpView)?.ManualPumpCommand(actor,Vector3.zero,false)==true?1:-1;
             if(c.action==CoopAction.EngineAssist&&!c.pressed)return (watch as ICoopEngineAssistView)?.EngineAssistCommand(actor,false)==true?1:-1;
             if(c.action==CoopAction.PressureValve&&!c.pressed)return PressureView?.PressureCommand(actor,false)==true?1:-1;
             var target=watch.Target(c.action,c.value);if(!target)return -1;
             if(!poses.NearHand(actor,target.transform.position,c.action==CoopAction.Microphone?1.2f:.85f))return -1;
+            if(c.action==CoopAction.ManualPump){
+                if((c.value!=0&&c.value!=1)||!poses.Sample(actor,out var p))return -1;
+                var hand=c.value==0?p.Left:p.Right;
+                return (watch as ICoopManualPumpView)?.ManualPumpCommand(actor,hand,c.pressed)==true?1:-1;
+            }
             if(c.action==CoopAction.EngineAssist)return c.value==0&&(watch as ICoopEngineAssistView)?.EngineAssistCommand(actor,c.pressed)==true?1:-1;
             if(c.action==CoopAction.PressureValve)return c.value==0&&PressureView?.PressureCommand(actor,c.pressed)==true?1:-1;
             if(c.action==CoopAction.Starter||c.action==CoopAction.Microphone||c.action==CoopAction.WrenchClutch||c.action==CoopAction.HandheldRadio||c.action==CoopAction.FlareFire||c.action==CoopAction.LanternWick)
@@ -291,7 +297,7 @@ namespace LighthouseKeepers.Net
         }
         void Left(int actor)
         {
-            (watch as ICoopEngineAssistView)?.EngineActorLeft(actor);PressureView?.PressureActorLeft(actor);ConnectedView?.RadioActorLeft(actor);
+            (watch as ICoopManualPumpView)?.ManualPumpActorLeft(actor);(watch as ICoopEngineAssistView)?.EngineActorLeft(actor);PressureView?.PressureActorLeft(actor);ConnectedView?.RadioActorLeft(actor);
             nonces.Remove(actor);acknowledged.Remove(actor);commands.Remove(actor);beds.Remove(actor);lastPull.Remove(actor);rateStart.Remove(actor);rateCount.Remove(actor);
             if(micActor==actor){micActor=0;micPressed=false;}
             if(wrenchActor==actor){wrenchActor=0;wrenchPressed=false;}

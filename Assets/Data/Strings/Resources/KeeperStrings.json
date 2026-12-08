@@ -2470,7 +2470,7 @@
     },
     {
       "key": "briefing.body.1",
-      "text": "<b>FLOOR 1 · STOP THE FLOOD</b>\nRepair the pipe. Keep the pump running.\n\n<b>FLOOR 2 · RESTORE POWER</b>\nFuel the generator. Feed the circuits.\n\n<b>FLOOR 3 · YOUR BEDROOM</b>\nRest here together when the watch is done.\n\n<b>FLOOR 4 · RADIO AND BEACON</b>\nSend the report. Guide ships with the beam."
+      "text": "<b>FLOOR 1 · STOP THE FLOOD</b>\nRepair the pipe. Keep the pump running.\n\n<b>FLOOR 2 · RESTORE POWER</b>\nRestore power. Hand-pump water in a blackout.\n\n<b>FLOOR 3 · YOUR BEDROOM</b>\nRest here together when the watch is done.\n\n<b>FLOOR 4 · RADIO AND BEACON</b>\nSend the report. Guide ships with the beam."
     },
     {
       "key": "briefing.footer.1",
@@ -2694,11 +2694,11 @@
     },
     {
       "key": "step.HelpPartner",
-      "text": "Stay with Owen — see Partner below"
+      "text": "Stay with your partner — see Partner below"
     },
     {
       "key": "where.partner",
-      "text": "Owen's location"
+      "text": "Your partner’s station"
     },
     {
       "key": "where.walkie",
@@ -2976,12 +2976,61 @@
       "key": "lantern.unlimitedTeach",
       "text": "Flashlight: point the beam where you need to see. Unlimited power while testing."
     },
-    {"key": "companion.firstPipeWorker", "text": "I'll tighten the pipe on Floor 1. Hold the red valve for me."},
-    {"key": "companion.firstPipeHolder", "text": "Take the wrench to the pipe on Floor 1. I'll hold the red valve."},
-    {"key": "survival.kit.walk", "text": "Push LEFT stick to walk to the walkie"},
-    {"key": "survival.kit.grip", "text": "Hand on walkie; HOLD SIDE GRIP"},
-    {"key": "companion.partnerLabel", "text": "OWEN — YOUR PARTNER"},
-    {"key":"belt.wrench","text":"Wrench: release at your left-side clip. GRIP to take it back."},
-    {"key":"belt.flashlight","text":"Flashlight: release at your left-front clip. GRIP to take it back."}
+    {
+      "key": "companion.firstPipeWorker",
+      "text": "I'll tighten the pipe on Floor 1. Hold the red valve for me."
+    },
+    {
+      "key": "companion.firstPipeHolder",
+      "text": "Take the wrench to the pipe on Floor 1. I'll hold the red valve."
+    },
+    {
+      "key": "survival.kit.walk",
+      "text": "Push LEFT stick to walk to the walkie"
+    },
+    {
+      "key": "survival.kit.grip",
+      "text": "Hand on walkie; HOLD SIDE GRIP"
+    },
+    {
+      "key": "companion.partnerLabel",
+      "text": "OWEN — YOUR PARTNER"
+    },
+    {
+      "key": "belt.wrench",
+      "text": "Wrench: release at your left-side clip. GRIP to take it back."
+    },
+    {
+      "key": "belt.flashlight",
+      "text": "Flashlight: release at your left-front clip. GRIP to take it back."
+    },
+    {
+      "key": "step.ManualPump",
+      "text": "Pump DOWN, then UP — repeat to lower water"
+    },
+    {
+      "key": "job.STN_MANUAL_BILGE_PUMP",
+      "text": "Emergency hand pump"
+    },
+    {
+      "key": "where.STN_MANUAL_BILGE_PUMP",
+      "text": "Floor 2 — emergency pump by the landing"
+    },
+    {
+      "key": "companion.pumpGoing",
+      "text": "Going to the emergency pump"
+    },
+    {
+      "key": "companion.pumping",
+      "text": "Pumping water out — prepare the next repair"
+    },
+    {
+      "key": "survival.nav.manualPump",
+      "text": "emergency hand pump"
+    },
+    {
+      "key": "survival.partner.manualPump",
+      "text": "Partner is pumping. Prepare tools; repair together when water is safe."
+    }
   ]
 }

@@ -21,6 +21,7 @@ namespace LighthouseKeepers.WatchDemo
         float currentFade,replicaFadeTarget;
         public Component Target(CoopAction action,float value)
         {
+            if(action==CoopAction.ManualPump)return manualPump;
             if(action==CoopAction.ScareDoor)return GetComponent<NightmareScene>()?.DoorTarget(value);
             if(action==CoopAction.AuthenticateCall)return GetComponent<RadioAuthentication>()?.Control(value);
             if(action==CoopAction.RecoveryGrip)return value==(int)value&&recoveryView?recoveryView.Target((int)value):null;

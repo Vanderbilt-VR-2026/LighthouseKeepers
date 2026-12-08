@@ -34,7 +34,7 @@ namespace LighthouseKeepers.Net
         public string NameFor(int actor)
         {
             if (channel.TryPlayer(actor, out var peer))
-                foreach (var player in lobby.Players) if (player.Id == peer.PlayerId.ToString(System.Globalization.CultureInfo.InvariantCulture)) return player.DisplayName;
+                foreach (var player in lobby.Players) if (player.Id == peer.PlayerId.ToString(System.Globalization.CultureInfo.InvariantCulture)) return player.Duty==LighthouseKeepers.Lobby.CrewDuty.Machinist?"Machinist":"Keeper";
             return "Keeper";
         }
         public bool TryRoleFor(int actor, out CrewAvatarRole role)

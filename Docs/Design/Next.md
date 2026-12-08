@@ -1,3 +1,13 @@
+# Active checkpoint — final touches (separate from Sprint 5)
+
+User requested an emergency manual pump, normal walkie grip, yellow floor routes, 50% slower starter timing and role-only human multiplayer labels. Implemented on **final-touches**, from merged Sprint 5 `fd1dd849`, in `~/LighthouseKeepers-FinalTouches`. Network **LK-FINAL-TOUCHES1 / LK-Lab-Coop-v64**; both players need the new build.
+
+The compact Floor 2 hand pump drains without power on complete down/up strokes. A red/green sump gauge explains recovery; one keeper pumps while the other prepares repairs, then they regroup. Owen uses the actual route/handle and stops pumping at safe water. The 0.55 m sump danger line stays; continuous-high-water loss now allows 12 seconds for recovery. Day 1 remains protected practice.
+
+Verified: **37 Edit Mode tests (including unchanged QualityBaselineTests 3/3), 19 Play Mode tests, 1 final capture check; zero failures in those runs**. Inspected the captured game images. See [evidence](../Verification/FinalTouches/README.md), [design](../FinalTouches/Plan.md) and [headset checklist](../FinalTouches/HeadsetTest.md). APK packaging and PR handoff are the immediate next steps. Real two-Quest acceptance and performance remain pending. Do not merge into main or approve the PR yourself.
+
+---
+
 # Active checkpoint — Sprint 5 final release and grading handoff
 
 The latest user request is to finalize PR #150 as Sprint 5, make the correct APK obvious, and publish the supplied gameplay video. Final release is `sprint5-final`, titled **Sprint 5 — Lighthouse Keepers: Survival**. Primary links are at the top of README.md; older submissions are collapsed into history. `Docs/Sprint5.md`, the install guide, Survival guide and two-Quest instructions match the current build. Screenshots come directly from the user's video, not the enhanced poster renders.

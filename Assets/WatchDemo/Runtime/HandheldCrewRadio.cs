@@ -11,13 +11,13 @@ namespace LighthouseKeepers.WatchDemo
     public sealed class HandheldCrewRadio : MonoBehaviour, INetworkReleasedBody, INetworkPropRelease, INetworkPropCarry, INetworkBeltSlot
     {
         WatchDemoController watch;int index;XRGrabInteractable grab;INetworkPropStatus lease;Transform head;Renderer lamp;TextMesh status;MaterialPropertyBlock block;
-        bool trigger,previous,released,carried,taughtCarry;AudioSource carrySound;AudioClip carryClick;Transform leftPalm,rightPalm;PhysicalGrip physicalGrip;KeeperToolBelt belt;
+        bool trigger,previous,released,carried,taughtCarry;AudioSource carrySound;AudioClip carryClick;PhysicalGrip physicalGrip;KeeperToolBelt belt;
         public bool Carried=>carried;
         public ToolBeltSlot BeltSlot=>ToolBeltSlot.Radio;
         public void DropCarry(){if(carried)released=true;carried=false;}
         public bool ReleasedBodyIsKinematic=>carried||!released;
         public void OnNetworkReleased(){if(carried)return;released=true;unheld=0;}
-        void Start(){grab.useDynamicAttach=false;grab.throwOnDetach=false;}float nextSend,unheld;Vector3 home;Quaternion homeRotation;Rigidbody body;
+        void Start(){grab.useDynamicAttach=false;grab.throwOnDetach=false;gameObject.AddComponent<HandheldRadioGrip>();}float nextSend,unheld;Vector3 home;Quaternion homeRotation;Rigidbody body;
         public XRGrabInteractable Grab=>grab;
         public bool Held=>grab&&grab.isSelected;
         public bool Available=>!Held&&!Carried&&(lease==null||lease.Owner==0);
@@ -53,10 +53,6 @@ namespace LighthouseKeepers.WatchDemo
             // Turn the case around in the tracked grip; aerial stays up, speaker faces the keeper.
             attach.localRotation=Quaternion.Euler(0,180,0);
             physicalGrip=gameObject.AddComponent<PhysicalGrip>();physicalGrip.Configure(attach,HandPose.WrapGrip);
-            leftPalm=M2StationParts.Root("Left wrap around radio",transform,new Vector3(.016f,-.025f,0));
-            rightPalm=M2StationParts.Root("Right wrap around radio",transform,new Vector3(-.016f,-.025f,0));
-            leftPalm.localRotation=Quaternion.Euler(0,180,0)*Quaternion.LookRotation(Vector3.left,Vector3.back);
-            rightPalm.localRotation=Quaternion.Euler(0,180,0)*Quaternion.LookRotation(Vector3.right,Vector3.back);
             grab.useDynamicAttach=false;
             // Exclude the walking capsule, never the hand triggers: ignoring those also
             // removes XRDirectInteractor hover, although manual-selection tests still pass.
@@ -86,7 +82,7 @@ namespace LighthouseKeepers.WatchDemo
         void Update()
         {
             if(lease==null)lease=GetComponent<INetworkPropStatus>();
-            if(physicalGrip.HoldingHand){var h=physicalGrip.HoldingHand;h.SetToolGrip(h.Node==UnityEngine.XR.XRNode.LeftHand?leftPalm:rightPalm,new Vector3(0,-.052f,.050f));}
+            // The XRI transformer brings the radio to the normal wrap grip; the tracked wrist stays put.
             bool allowed=CrewVoiceBridge.Current is ICrewVoiceCapture capture&&capture.MicrophoneAllowed&&!capture.Muted;
             bool active=allowed&&WantsTransmit;
             if(watch.State.Coop!=null&&(Time.unscaledTime>=nextSend||active!=previous)&&(active||previous))Send(active);

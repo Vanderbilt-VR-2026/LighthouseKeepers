@@ -30,7 +30,7 @@ namespace LighthouseKeepers.WatchDemo
   public static string SurvivalTravel(KeeperStep step,int target,int here)
   {
    if(target<0||target>4||target==here||step==KeeperStep.None||step==KeeperStep.Lost||step==KeeperStep.Complete||step==KeeperStep.ReadyShip)return "";
-   string job=ObjectiveDirector.Job(step),key=step==KeeperStep.GrabWrench?"wrench":step==KeeperStep.ReadCode?"telegram":step==KeeperStep.GrabWalkie?"walkie":step==KeeperStep.HelpPartner?"partner":job==WatchState.PipeStation?"pipe":job==WatchState.GeneratorStation?"generator":job=="BREAKER"?"panel":job==WatchState.RadioStation?"radio":job==WatchState.BeaconStation||job=="SHIP"?"beacon":job=="BED"?"bed":"";
+   string job=ObjectiveDirector.Job(step),key=step==KeeperStep.GrabWrench?"wrench":step==KeeperStep.ReadCode?"telegram":step==KeeperStep.GrabWalkie?"walkie":step==KeeperStep.HelpPartner?"partner":step==KeeperStep.ManualPump?"manualPump":job==WatchState.PipeStation?"pipe":job==WatchState.GeneratorStation?"generator":job=="BREAKER"?"panel":job==WatchState.RadioStation?"radio":job==WatchState.BeaconStation||job=="SHIP"?"beacon":job=="BED"?"bed":"";
    if(key.Length==0)return "";string place=KeeperStrings.Get("survival.nav."+key);
    if(target==0)return string.Format(KeeperStrings.Get("survival.nav.house"),place);
    return string.Format(KeeperStrings.Get(here==0&&target==1?"survival.nav.level":target>here?"survival.nav.up":"survival.nav.down"),target,place);
@@ -124,7 +124,7 @@ namespace LighthouseKeepers.WatchDemo
     if(step==KeeperStep.GrabWalkie&&HereFloor()==0&&GetComponent<ArrivalEquipment>() is ArrivalEquipment kit&&kit.Target){var delta=kit.Target.position-head.position;delta.y=0;nearWalkie=WalkieWithinReach(nearWalkie,delta.magnitude);return KeeperStrings.Get(nearWalkie?"survival.kit.grip":"survival.kit.walk");}
     var partnerStep=watch.PartnerInstruction;var travelStep=step==KeeperStep.HelpPartner&&partnerStep!=KeeperStep.None?partnerStep:step;
     int target=watch.InstructionFloor(travelStep);string travel=SurvivalTravel(travelStep,target,HereFloor());if(travel.Length>0)return travel;
-    if(step==KeeperStep.HelpPartner){string job=ObjectiveDirector.Job(partnerStep),key=job==WatchState.GeneratorStation?"generator":job==WatchState.PipeStation?"pipe":job==WatchState.RadioStation?"radio":job==WatchState.BeaconStation||job=="SHIP"?"beacon":"";if(key.Length>0)return KeeperStrings.Get("survival.partner."+key);}
+    if(step==KeeperStep.HelpPartner){string job=ObjectiveDirector.Job(partnerStep),key=job==WatchState.GeneratorStation?"generator":partnerStep==KeeperStep.ManualPump?"manualPump":job==WatchState.PipeStation?"pipe":job==WatchState.RadioStation?"radio":job==WatchState.BeaconStation||job=="SHIP"?"beacon":"";if(key.Length>0)return KeeperStrings.Get("survival.partner."+key);}
    }
    if(!watch.State.Survival&&ObjectiveDirector.Job(step)==WatchState.RadioStation&&step!=KeeperStep.ReadCode&&ObjectiveHud.FloorAt(head.position.y)!=4)return KeeperStrings.Get("radio.goF4");return ActionTitle(value);
   }
