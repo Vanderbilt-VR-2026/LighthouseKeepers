@@ -1,6 +1,6 @@
 # Doors and crew — executed verification
 
-Final Touches / PR #152. Source network **LK-FINAL-TOUCHES3 / LK-Lab-Coop-v66**. Built APK/install receipts will be appended after packaging; these checks alone do not establish headset acceptance.
+Final Touches / PR #152. Source network **LK-FINAL-TOUCHES3 / LK-Lab-Coop-v66**. Built APK/install receipts are included below; installation does not establish headset acceptance.
 
 ## Results
 
@@ -32,3 +32,11 @@ Use a separate project copy for the second Editor. Open each with `-executeMetho
 ## Still unverified
 
 Two-Quest controller feel, stereo glass visibility, real voice-chat sound balance, natural stair/crouch motion, full shared-rest play and sustained Quest CPU/GPU performance. Observer clearance cannot promise zero skin intersections in every possible physical pose. [Eight-step headset check](../../../FinalTouches/HeadsetTest.md).
+
+The build record lists eight changed `.meta` files at capture time. They were Unity-generated trailing whitespace only. Existing build preprocessors also touched capture-profile stripping, URP prefilter/cache records and preload bookkeeping; reviewed changes were restored after packaging. `source-normalization.json` records each file and both hashes. The APK gameplay source is the committed implementation, not an unrecorded patch.
+
+## Delivered APK
+
+Built from `790d5841f411f1cc387f6874301f3c3b873d2beb` with Unity 6000.3.23f1, IL2CPP ARM64: 0 errors / 10 warnings. Actual APK VR manifest, ZIP, signing and packaged protocol checks passed. Installed on Quest 3 without launching; installed and anonymous-download SHA-256 match `c5a3352144cd59ecf7e4967f6c1cb95eedcb63239143128dad7c79bb77bd2647`.
+
+[Download](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-crew-doors-2026-12-08/LighthouseKeepers-Crew-Doors.apk) · [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-crew-doors-2026-12-08). Local file: `~/Downloads/LighthouseKeepers-Crew-Doors/LighthouseKeepers-Crew-Doors.apk`. `build.json`, `apk-verification.json`, `install-receipt.json`, `public-download.json` and `SHA256SUMS.txt` record the handoff. No player launch or new on-headset gameplay test occurred.

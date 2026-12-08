@@ -1,10 +1,14 @@
-# Active checkpoint — crew, bunks, sea and physical doors (#152)
+# Active checkpoint — Final Touches v66 delivered (PR #152)
 
-Implemented on `final-touches` in `~/LighthouseKeepers-FinalTouches`: any-hand telegram reading, fitted walkie fingers, working hardhat lenses, two distinct bunks with shared rest, gradual coastal surge and intake pipe, older navy-uniform Keeper/Machinist, floor/stature-aware remote bodies and stair clearance, hand/body swing doors, clearer Floor 4 glass and door-dependent exterior/proximity sound. See [design](../FinalTouches/CrewDoors.md).
+The crew, bunk, sea and physical-door follow-up is built, installed without launch and published. Worktree `~/LighthouseKeepers-FinalTouches`, branch `final-touches`; root checkout and Sprint 5 worktree untouched. [APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-crew-doors-2026-12-08/LighthouseKeepers-Crew-Doors.apk) · [Preview release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-crew-doors-2026-12-08) · [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152).
 
-Network target **LK-FINAL-TOUCHES3 / LK-Lab-Coop-v66**. Both headsets must update together. The prior five-item checkpoint is committed as `4996b552`. The final audit has 55 Edit Mode and 28 Play Mode passes, including unchanged Quest baseline checks. Real two-Editor verification exposed an omitted door action in the replay filter; corrected, with the existing command-window tests passing in the final audit. The real two-Editor rerun passes guest-open/host-close, floor/stature transport, role labels and helmet power. A synthetic playback source verifies door voice filtering; Editors stayed muted.
+**Both Quests need LK-FINAL-TOUCHES3 / LK-Lab-Coop-v66.** Included: any-hand private telegram, fitted walkie fingers, navy-uniform older Keeper/Machinist with working hardhat lamps, shared two-berth bunks, coastal surge/intake pipe, floor/stature-aware remote bodies and tread clearance, hand/body swing doors, clear Floor 4 glass and opening-dependent wind/rain/ship/proximity sound. [Design](../FinalTouches/CrewDoors.md).
 
-Next: commit/push, build a fresh ARM64 IL2CPP APK, install without launching, publish a separate preview, update PR #152. v65 remains the installed binary until that succeeds. Do not merge/approve the PR or touch the root checkout. Natural two-headset play and sustained Quest performance remain unverified.
+Verified: **55 Edit Mode + 28 Play Mode passes**, plus a final uniform inspection capture. Unchanged Quest baseline **3/3**. Actual two-Editor Photon join/roles, floor/stature, guest-open/host-close and lamp replication pass. Proximity voice filtering was tested with a synthetic playback source while muted. The live run caught and resolved the command filter's missing new door action. [Evidence](../Verification/FinalTouches/DoorsAndCrew/README.md).
+
+Built from `790d5841f411f1cc387f6874301f3c3b873d2beb` with Unity 6000.3.23f1, IL2CPP ARM64: 0 errors / 10 warnings. Actual APK VR manifest, ZIP, signing and packaged protocol checks passed. Installed on Quest 3 without launching; installed and anonymous-download SHA-256 match `c5a3352144cd59ecf7e4967f6c1cb95eedcb63239143128dad7c79bb77bd2647`.
+
+Next: the [eight-step headset check](../FinalTouches/HeadsetTest.md), especially door feel/audio, partner stair/crouch motion, tool grips, private telegram and distinct bunk votes. Natural two-Quest acceptance, audible balance and sustained performance remain unverified. Do not launch the game automatically, merge into main or approve #152. Stable Sprint 5 remains Latest; this is a separate preview. Later documentation commits do not change the packaged gameplay.
 
 ---
 

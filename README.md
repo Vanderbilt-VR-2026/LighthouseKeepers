@@ -1,5 +1,7 @@
 # Lighthouse Keepers
 
+> **Final Touches test build:** [Download v66 APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-crew-doors-2026-12-08/LighthouseKeepers-Crew-Doors.apk) · [Changes and headset check](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-crew-doors-2026-12-08). Use this preview on **both** Quests to test the new doors, crew, bunks, telegram and coastal surge. The Sprint 5 download below remains the graded submission.
+
 **Sprint 5 final submission · Meta Quest 3 · 1–2 players**
 
 Keep the lighthouse running. Keep the water out. Bring the ships home.

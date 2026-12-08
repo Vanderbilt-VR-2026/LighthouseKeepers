@@ -1,0 +1,83 @@
+{
+  "sourceCommit": "790d5841f411f1cc387f6874301f3c3b873d2beb",
+  "buildSourceStatusNote": "Eight pre-build metadata edits were trailing whitespace only. Post-build render/profile/preload mutations came from the existing build pipeline. All were reviewed and restored; no gameplay source changed.",
+  "files": [
+    {
+      "path": "Assets/Settings/PosterCapture.asset",
+      "kind": "build preloading/profile stripping/shader prefilter cache",
+      "committedSha256": "5fce2feef3ec9ec9516c0506e3c88fd9541f77afd3a18f42467358522a496af3",
+      "afterBuildSha256": "ca90761ef5ef9a6dedb742f5be2670faabaf0b824da5c3087fd71fc6d8a5aca0",
+      "restored": true
+    },
+    {
+      "path": "Assets/Settings/UniversalRenderPipelineGlobalSettings.asset",
+      "kind": "build preloading/profile stripping/shader prefilter cache",
+      "committedSha256": "a0fe35db1adbc9bc4559add740708eb9907ca024f89afccb370bb3ce0b2880e3",
+      "afterBuildSha256": "5748844d17f1e02fc051a0da266ecbb7d84a28d17a5fd45a035fc09f9225dc27",
+      "restored": true
+    },
+    {
+      "path": "Assets/WatchDemo/Resources/FinalTouches/PumpBrass.png.meta",
+      "kind": "importer trailing whitespace only",
+      "committedSha256": "3825bf6cf78d130fdfd23f444fc9a19786d5787efa7d32fc5ad4a7dde9773aa6",
+      "afterBuildSha256": "276a916b10c805c90786ec9b8ee79ec3e63b10e489e9d988351d74ec69292ebe",
+      "restored": true
+    },
+    {
+      "path": "Assets/WatchDemo/Resources/FinalTouches/PumpEnamel.png.meta",
+      "kind": "importer trailing whitespace only",
+      "committedSha256": "242d8d9d0e0636e2f2ff26b672a0dbbc9314346ea578ff7d4d44f1df4b18b7f2",
+      "afterBuildSha256": "c491fd2f777c7a8af7f3a02adaea0b27e23c3df99cc4bf309fd34f1340080ec2",
+      "restored": true
+    },
+    {
+      "path": "Assets/WatchDemo/Resources/FinalTouches/PumpEnamelNormal.png.meta",
+      "kind": "importer trailing whitespace only",
+      "committedSha256": "3253913180cb14f5d847585793dd41b583203b77bdf7babaa449aecb39f8d4ca",
+      "afterBuildSha256": "21e9161d828884d2296ca45fb347883db68bfa7f33f77b777bd42f188c102be8",
+      "restored": true
+    },
+    {
+      "path": "Assets/WatchDemo/Resources/FinalTouches/PumpGauge.png.meta",
+      "kind": "importer trailing whitespace only",
+      "committedSha256": "43af961162b5bc8edada7b183636f2578d14579c3934a6ead5044c326b445940",
+      "afterBuildSha256": "ec5849b672470275e238cff6fb54f6f4a776eb54a7c33cde6c4e95571a998469",
+      "restored": true
+    },
+    {
+      "path": "Assets/WatchDemo/Resources/FinalTouches/PumpRubber.png.meta",
+      "kind": "importer trailing whitespace only",
+      "committedSha256": "df653b3123cfbc22eb3b7e172f437f522acddd66a25580c51b7690a4c28f2ec4",
+      "afterBuildSha256": "11e15383e7be996d899e644643b895d15f70b61f0e8c7d0fad869ae1103f2c35",
+      "restored": true
+    },
+    {
+      "path": "Assets/WatchDemo/Resources/FinalTouches/SaltwaterTelegram.fbx.meta",
+      "kind": "importer trailing whitespace only",
+      "committedSha256": "7a7f90a2f7b8f98bdbb8269b110d93cc65d69aa4ba54472731035caf50407a43",
+      "afterBuildSha256": "fb693747fa6aae36117b7888499b4ac7c124d6974073bb3fda3c27c49bafa6be",
+      "restored": true
+    },
+    {
+      "path": "Assets/WatchDemo/Resources/FinalTouches/TelegramPaper.png.meta",
+      "kind": "importer trailing whitespace only",
+      "committedSha256": "884b86c8f0f29d8114d3427191eae92ad3df53f47c955017538c5285e6a598e1",
+      "afterBuildSha256": "9e83e17af528f330ec1191546d2939401145747c46555bb57e6ba668ffd341f6",
+      "restored": true
+    },
+    {
+      "path": "Assets/WatchDemo/Resources/FinalTouches/TelegramTray.png.meta",
+      "kind": "importer trailing whitespace only",
+      "committedSha256": "17049f590402d21fb52b0f15ace67bf6463b22f1b5b3f3350d188227e6c9401d",
+      "afterBuildSha256": "a8cef85270f55ac1cc8ad92e26d49d8085480a85fe701c3bcb1fd4290b986b40",
+      "restored": true
+    },
+    {
+      "path": "Assets/_LighthouseKeepers/Settings/RenderPipeline/QuestPipeline.asset",
+      "kind": "build preloading/profile stripping/shader prefilter cache",
+      "committedSha256": "bc2cce1918a414dd2ca797c8436bc85af35b4e82bb4f3b497f442134612e24e9",
+      "afterBuildSha256": "9b0de99af9ca6bdca98940e7312a5b01769382cfaa9f2b9427b738c2e81637f5",
+      "restored": true
+    }
+  ]
+}
