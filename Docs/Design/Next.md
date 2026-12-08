@@ -1,10 +1,12 @@
-# Active checkpoint — Final Touches grip, beacon and finishing pass (PR #152)
+# Active checkpoint — Final Touches v67 delivered
 
-Working on `final-touches` in `~/LighthouseKeepers-FinalTouches`. Latest feedback keeps the wheel's basic handling and asks for a clearer directional lamp/beam on the ship, livable bedroom details, a liquid fuel stream, Y headlamp toggle, larger controls and open stair drops/jumping. These join the fitted pump/wheel grips, lobby/role-card cleanup and AETHER calm music.
+[PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152) is updated, built and installed on the connected Quest without launch. [Download](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-finishing-pass-2026-12-08/LighthouseKeepers-Finishing-Pass.apk) · [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-finishing-pass-2026-12-08). Both peers need **LK-FINAL-TOUCHES4 / LK-Lab-Coop-v67**.
 
-Implementation is under verification. Network **LK-FINAL-TOUCHES4 / LK-Lab-Coop-v67**, including the per-keeper lamp override in the pose packet. No current APK has been built or installed for this pass. The published v66 release below remains the last delivered build. Quest was disconnected at the last check; recheck before delivery and install without launch if available. Do not merge/approve #152 or touch the root checkout.
+Finishing pass: directional beacon/ship illumination, measured pump/wheel grips, Y headlamp toggle and synchronized lenses, small left-stick hop/open interior stair gaps, fitted bunk belongings, fuel droplets, readable controls, lobby/role cards and AETHER calm score. [Design and headset check](../FinalTouches/FinishingPass.md) · [Evidence](../Verification/FinalTouches/GripLobby/README.md).
 
-Next: compile and run focused grip, control, navigation, beam, music and baseline tests; inspect actual scene captures; exercise two live Photon Editors including independent lamp states; commit/push, build a fresh APK and publish its source/hash receipt. Keep headset usability and sustained performance pending until actually measured.
+72 focused Edit Mode + 17 Play Mode checks pass across runs/reruns; unchanged Quest baseline 3/3. Real two-Editor Photon join, role swap, launch, valid snapshots and wheel/lamp packet replication pass. Unity Android build: 0 errors, 10 warnings; IL2CPP ARM64 and APK checks pass. Source `efe4fad5315cc452ae2075893f2cb31b1358cad7`; SHA-256 `d800157dec69d4c7d46d27f91234c2f1df84cfe2a086158446c2677cc0465eeb`. Installed hash matches; app not launched. Worn usability, audible balance and sustained performance remain unverified.
+
+Next authorized work: a separate wartime-opening PR, five individually flagged features in the user's order. The known delivered v66 checkpoint is tagged `stable-before-wow`; its APK is preserved in `~/Downloads/LighthouseKeepers-Stable-before-wow/`. Do not alter the root Storm Watch checkout, merge main or self-approve.
 
 ---
 
