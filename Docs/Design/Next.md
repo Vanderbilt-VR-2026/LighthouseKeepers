@@ -1,4 +1,18 @@
-# Active checkpoint — final touches (separate from Sprint 5)
+# Active checkpoint — final touches playtest polish (#152)
+
+The latest headset feedback is implemented on `final-touches` in `~/LighthouseKeepers-FinalTouches`, based on merged Sprint 5. Root `coop/two-headsets` and the Sprint 5 worktree remain untouched. Network **LK-FINAL-TOUCHES2 / LK-Lab-Coop-v65**; both testers must update together.
+
+One quiet yellow landmark replaces the breadcrumb trail. The Floor 2 manual pump has ochre enamel, brass, a red rubber handle and a printed water gauge; held movement follows tracking every frame, remote samples interpolate, and complete-stroke host rules are unchanged. The new 1940s Saltwater Harbor telegram replaces the old bench logbook. Press its ENTER key with a pointing finger (or nearby controller trigger): only the Machinist sees the complete code. Owen reaches the same bench and relays it in solo. Grip alone points; grip + trigger closes the fist; fitted tool grips are preserved.
+
+Powered and emergency lighting have been rebaked around the five physical bulbs. The House stays at its accepted settings; tower bakes cover their rooms at the same fixture intensity. Dynamic fill comes from the bulb rather than the floor center. Quest pipeline settings and the existing light budget are unchanged. The older fixture test now checks readable Survival lighting rather than the superseded near-black lantern design.
+
+Verified so far: **51 Edit Mode and 24 Play Mode checks passed**, followed by **2 telegram checks** after final printing/bench-placement corrections. Inspected scene captures and corrected oversized text, mirrored paper UVs, ENTER label clipping and wrench overlap. Build/install/publication are the next step; no claim of a new installed APK until its receipt exists. See [current design](../FinalTouches/PlaytestPolish.md) and [evidence](../Verification/FinalTouches/Polish/README.md).
+
+Do not merge or approve #152. After the APK handoff, perform the eight-step headset checklist with both players; hand feel, stereo readability and sustained Quest performance remain pending.
+
+---
+
+# Previous checkpoint — final touches (separate from Sprint 5)
 
 User requested an emergency manual pump, normal walkie grip, yellow floor routes, 50% slower starter timing and role-only human multiplayer labels. Implemented on **final-touches**, from merged Sprint 5 `fd1dd849`, in `~/LighthouseKeepers-FinalTouches`. Network **LK-FINAL-TOUCHES1 / LK-Lab-Coop-v64**; both players need the new build.
 

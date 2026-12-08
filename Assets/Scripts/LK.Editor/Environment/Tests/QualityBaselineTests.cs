@@ -29,7 +29,8 @@ namespace LighthouseKeepers.Editor.Environment.Tests
                 Assert.That(lights,Is.Not.Empty);
                 var on=lights.Where(l=>l.enabled&&l.gameObject.activeInHierarchy).ToArray();
                 Assert.That(on.Length,Is.EqualTo(5),"One fixed bulb per room; no outdoor/window fill.");
-                Assert.That(on.Where(l=>l.transform.position.z>=-4.4f).All(l=>l.range<=.85f&&l.intensity<=.30f),Is.True,"Tower bulbs must not replace the portable lantern.");
+                var house=on.Single(l=>l.transform.position.z< -4.4f);
+                Assert.That(on.Where(l=>l.transform.position.z>=-4.4f).All(l=>l.range>=5f&&l.range<=6f&&Math.Abs(l.intensity-house.intensity)<.001f),Is.True,"Powered Survival rooms must match the House practical's intensity and cover the room. Blackouts use the separate emergency bake.");
                 Assert.That(on.Single(l=>l.transform.position.z< -4.4f).range,Is.GreaterThanOrEqualTo(3),"House instructions need a readable backup-light pool.");
                 Assert.That(lights.All(l=>l.lightmapBakeType==UnityEngine.LightmapBakeType.Baked),Is.True,"Fixed Lab lights must be baked; future handheld lanterns need an explicit exception.");
                 var probes=roots.Single(g=>g.name=="Quest quality route probes").GetComponent<UnityEngine.LightProbeGroup>();

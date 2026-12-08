@@ -54,6 +54,10 @@ namespace LighthouseKeepers.Gameplay.Interaction
         
         public int ActorId { get => actorId; set => actorId = value; }
         public XRNode Node => hand;
+        public Transform IndexTip => bones != null ? bones[10] : null;
+        public bool IsPointing => !selectedPose.HasValue && gripBlend > .5f && triggerBlend < .4f;
+        public static float FreeFingerCurl(int bone, float grip, float trigger)
+            => Mathf.Clamp01(bone >= 2 && bone <= 10 ? trigger : grip);
         public XRDirectInteractor Direct => direct;
         public UnityEngine.Pose TrackedToolContact
         {
@@ -171,6 +175,10 @@ namespace LighthouseKeepers.Gameplay.Interaction
             float blend = 1 - Mathf.Exp(-2.303f * Time.unscaledDeltaTime / blendSeconds);
             gripBlend = Mathf.Lerp(gripBlend, g, blend); triggerBlend = Mathf.Lerp(triggerBlend, t, blend);
             if (selectedPose.HasValue && !poseOwner) ClearPose();
+            RenderFingerPose();
+        }
+        void RenderFingerPose()
+        {
             poseTime += Time.unscaledDeltaTime;
             float eased = Mathf.SmoothStep(0, 1, Mathf.Clamp01(poseTime / blendSeconds));
             for (int i = 0; i < bones.Length; i++)
@@ -180,8 +188,12 @@ namespace LighthouseKeepers.Gameplay.Interaction
                     rotation = Quaternion.Slerp(blendStart[i], PoseRotation(selectedPose.Value, i), eased);
                 else
                 {
-                    rotation = Quaternion.Slerp(data.poses[0].rotations[i], data.poses[1].rotations[i], gripBlend);
-                    rotation = Quaternion.Slerp(rotation, data.poses[3].rotations[i], triggerBlend * (1 - gripBlend));
+                    // Grip curls the three outer fingers. Index and thumb follow trigger,
+                    // leaving a useful pointing gesture until both controls are squeezed.
+                    var closed = i >= 2 && i <= 10
+                        ? Quaternion.Slerp(data.poses[3].rotations[i], data.poses[1].rotations[i], gripBlend)
+                        : data.poses[1].rotations[i];
+                    rotation = Quaternion.Slerp(data.poses[0].rotations[i], closed, FreeFingerCurl(i,gripBlend,triggerBlend));
                     rotation = Quaternion.Slerp(blendStart[i], rotation, eased);
                 }
                 bones[i].localRotation = rotation;

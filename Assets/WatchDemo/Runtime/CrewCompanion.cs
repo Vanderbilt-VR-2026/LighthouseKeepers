@@ -116,8 +116,8 @@ namespace LighthouseKeepers.WatchDemo {
    }else{
     if(holding)Release();
     if(support&&s.HasRadioRelay&&(s.Repaired||wantsCode)&&learnedCode.Length==0&&CodeSource.Active){
-     statusKey="companion.codeGoing";var paper=CodeSource.Active.transform;var target=paper.position-paper.forward*.85f;
-     if(MoveTo(target)&&Vector3.Distance(Position+Vector3.up,paper.position)<tuning.reach){agent.ResetPath();readFor+=Time.deltaTime;if(readFor>=tuning.readSeconds){learnedCode=CodeSource.CodeText(s.Radio);readFor=0;hasGoal=false;nextPath=0;if(wantsCode){wantsCode=false;Report(learnedCode);}}}
+     statusKey="companion.codeGoing";var paper=CodeSource.Active.transform;var target=CodeSource.Active.ReaderPosition;
+     if(MoveTo(target)&&Vector3.Distance(Position+Vector3.up,paper.position)<tuning.reach){agent.ResetPath();readFor+=Time.deltaTime;if(readFor>=tuning.readSeconds){learnedCode=CodeSource.CodeText(s.Radio);CodeSource.Active.CompanionReceipt();readFor=0;hasGoal=false;nextPath=0;if(wantsCode){wantsCode=false;Report(learnedCode);}}}
     }else{
      readFor=0;statusKey=learnedCode.Length>0?"companion.code":"companion.follow";
      var forward=Vector3.ProjectOnPlane(head.forward,Vector3.up).normalized;var offset=-forward*tuning.followDistance+Vector3.Cross(Vector3.up,forward)*.55f;
@@ -138,6 +138,7 @@ namespace LighthouseKeepers.WatchDemo {
    float swing=Mathf.Sin(Time.time*5)*Mathf.Clamp01(agent.velocity.magnitude)*.10f;
    var left=Position+Vector3.up*.81f-right*.28f+forward*(.06f+swing);var r=Position+Vector3.up*.81f+right*.28f+forward*(.06f-swing);
    var handRotation=rotation;
+   if(readFor>0&&CodeSource.Active)r=CodeSource.Active.EnterPosition+Vector3.up*.025f;
    if(Time.unscaledTime<radioPoseUntil)r=Position+Vector3.up*1.57f+right*.21f+forward*.16f;
    if(working){
     r=workHand;

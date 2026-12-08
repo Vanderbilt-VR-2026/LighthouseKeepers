@@ -21,7 +21,7 @@ namespace LighthouseKeepers.Net.Tests
  public sealed class FinalTouchesPlayTests
  {
   const BindingFlags Flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
-  Component view,pump,helper;object state;XROrigin rig;KeeperGameMode priorMode;
+  Component view,pump,helper;object state;XROrigin rig;KeeperGameMode priorMode;CrewDuty priorDuty;
   static object Call(object o,string method,params object[] args)=>o.GetType().GetMethod(method,Flags).Invoke(o,args);
   static T Get<T>(object o,string name)=>(T)o.GetType().GetProperty(name,Flags).GetValue(o);
   static Component Find(string type){foreach(var m in UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))if(m.GetType().Name==type)return m;return null;}
@@ -30,7 +30,7 @@ namespace LighthouseKeepers.Net.Tests
 #if UNITY_EDITOR
    UnityEditor.EditorUtility.audioMasterMute=true;
 #endif
-   priorMode=WatchModeSelection.Selected;WatchModeSelection.Selected=KeeperGameMode.Survival;
+   priorDuty=CrewDuties.Preference;CrewDuties.Preference=CrewDuty.Lightkeeper;priorMode=WatchModeSelection.Selected;WatchModeSelection.Selected=KeeperGameMode.Survival;
    LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=2;
    yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return null;
    view=Find("WatchDemoController");state=Get<object>(view,"State");pump=Find("ManualBilgePump");helper=Find("CrewCompanion");rig=UnityEngine.Object.FindAnyObjectByType<XROrigin>();
@@ -39,7 +39,7 @@ namespace LighthouseKeepers.Net.Tests
    var kit=Find("ArrivalEquipment");kit.GetType().GetField("radioTaken",Flags).SetValue(kit,true);
    yield return new WaitForSeconds(1.6f);Assert.NotNull(pump);Assert.NotNull(rig);
   }
-  [UnityTearDown] public IEnumerator End(){Time.timeScale=1;WatchModeSelection.Selected=priorMode;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;yield return null;}
+  [UnityTearDown] public IEnumerator End(){Time.timeScale=1;CrewDuties.Preference=priorDuty;WatchModeSelection.Selected=priorMode;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;yield return null;}
   void StopHelper(){if(helper)((Behaviour)helper).enabled=false;Call(state,"SetScriptedPartner",false);}
   Vector3 StrokePoint(float phase)=>pump.transform.TransformPoint(new Vector3(0,.065f,.14f)+Quaternion.Euler(Mathf.Lerp(-35,35,phase),0,0)*new Vector3(0,.27f,.24f));
   [UnityTest] public IEnumerator RealStrokesDrainWithoutPowerAndReleaseCannotDrain()
@@ -85,24 +85,120 @@ namespace LighthouseKeepers.Net.Tests
    Assert.False(s.RecoveryNeeded);Assert.AreEqual(0,s.Holder,"Owen releases the pump after recovery.");
    Assert.AreNotEqual("ManualPump",Get<object>(helper,"WorkingStep").ToString(),"Owen must return to normal shared station work.");
   }
-  [UnityTest] public IEnumerator FloorDirectionsUseWalkableStairsAndPumpModelHasMetreScale()
+  [UnityTest] public IEnumerator OneQuietLandmarkPerStairAndPumpHasTexturedMetreScale()
   {
    StopHelper();var route=Find("ObjectiveRouteMarkers");Assert.NotNull(route);((Behaviour)route).enabled=false;
-   var presentation=Find("DirectorPresentation");var step=Type.GetType("LighthouseKeepers.WatchDemo.KeeperStep, Assembly-CSharp",true);
-   foreach(string name in new[]{"ManualPump","RadioPower","Sleep"}){
-    rig.MoveCameraToWorldLocation(new Vector3(0,1.6f,-7));Physics.SyncTransforms();yield return null;
-    var target=(Vector3)Call(presentation,"HintPosition",Enum.Parse(step,name));Call(route,"DrawTo",target);
-    Assert.True(Get<bool>(route,"HasCompleteRoute"),"No complete floor/stair route for "+name+" at "+target);
-    Assert.Greater(Get<int>(route,"VisibleCount"),1,"Long routes need repeated arrows.");
+   for(int room=0;room<4;room++){
+    Call(route,"ShowTransition",room,4);Assert.AreEqual(1,Get<int>(route,"VisibleCount"));
+    StringAssert.Contains("FLOOR "+(room+1),Get<string>(route,"MarkerText"));
+    var marker=Get<Vector3>(route,"MarkerPosition");Assert.That(marker.y,Is.EqualTo(room==0?.98f:(room-1)*3.3f+.95f).Within(.02f));
+    Call(route,"ShowTransition",room,room);Assert.Zero(Get<int>(route,"VisibleCount"),"No route marker in the destination room.");
    }
-   Assert.Less(Vector3.Distance(Get<Transform>(pump,"Handle").position,pump.transform.position),.6f,"Handle must remain within reach after FBX import.");
-   var renderers=pump.GetComponentsInChildren<MeshRenderer>();Renderer body=null;
-   foreach(var r in renderers)if(r.name=="PumpBody")body=r;
-   Assert.NotNull(body);Assert.That(body.bounds.size.magnitude,Is.InRange(.3f,1f),"Imported pump must use metres, not centimetres.");
+   Call(route,"ShowTransition",4,0);StringAssert.Contains("DOWN",Get<string>(route,"MarkerText"));
+   Call(route,"ShowTransition",1,0);Assert.AreEqual("HOUSE",Get<string>(route,"MarkerText"));
+   Call(route,"ShowTransition",2,-1);Assert.Zero(Get<int>(route,"VisibleCount"));
+   Assert.Less(Vector3.Distance(Get<Transform>(pump,"Handle").position,pump.transform.position),.6f);
+   Renderer body=null;foreach(var r in pump.GetComponentsInChildren<MeshRenderer>())if(r.name=="PumpBody")body=r;
+   Assert.NotNull(body);Assert.That(body.bounds.size.magnitude,Is.InRange(.3f,1f));Assert.NotNull(body.sharedMaterial.GetTexture("_BaseMap"));
+   Assert.IsNull(GameObject.Find("Sump danger mark"));
    Call(Get<object>(state,"Engine"),"Reset",1f,0f,true);yield return new WaitForSeconds(.2f);
    Capture("pump-detail",pump.transform.TransformPoint(new Vector3(-.7f,.40f,1.30f)),pump.transform.position+Vector3.up*.10f);
-   rig.MoveCameraToWorldLocation(new Vector3(0,1.6f,-7));Call(route,"DrawTo",pump.transform.position);
-   Capture("route-house",new Vector3(0,1.65f,-7),new Vector3(0,1,-1));
+   rig.MoveCameraToWorldLocation(new Vector3(0,1.6f,-7));Call(route,"ShowTransition",0,2);Call(route,"LateUpdate");
+   Capture("stair-marker-house",new Vector3(0,1.65f,-7),new Vector3(0,1,-1));
+   rig.MoveCameraToWorldLocation(new Vector3(-1.55f,1.65f,3.05f));Call(route,"ShowTransition",1,2);Call(route,"LateUpdate");
+   Capture("stair-marker-f1",new Vector3(-1.55f,1.65f,3.05f),Get<Vector3>(route,"MarkerPosition"));
+  }
+  [UnityTest] public IEnumerator HeldPumpFollowsContactBetweenNetworkSamples()
+  {
+   StopHelper();var manager=UnityEngine.Object.FindAnyObjectByType<XRInteractionManager>();
+   var hand=new GameObject("Pump controlled grip").AddComponent<XRDirectInteractor>();
+   hand.selectInput=new XRInputButtonReader("Test grip",inputSourceMode:XRInputButtonReader.InputSourceMode.ManualValue);
+   hand.selectInput.manualPerformed=true;hand.selectInput.manualValue=1;
+   var grab=Get<Transform>(pump,"Handle").GetComponent<XRSimpleInteractable>();hand.transform.position=StrokePoint(0);yield return null;
+   manager.SelectEnter((IXRSelectInteractor)hand,(IXRSelectInteractable)grab);yield return null;
+   Assert.True(Get<bool>(pump,"Selected"));
+   pump.GetType().GetField("nextSend",Flags).SetValue(pump,Time.unscaledTime+5);
+   float sampled=Get<ManualBilgePumpState>(state,"ManualPump").Phase;
+   hand.transform.position=StrokePoint(.42f);yield return null;
+   Assert.That(Get<float>(pump,"RenderedPhase"),Is.EqualTo(.42f).Within(.015f),"Held visual must respond before the next network send.");
+   Assert.AreEqual(sampled,Get<ManualBilgePumpState>(state,"ManualPump").Phase);
+   manager.SelectExit((IXRSelectInteractor)hand,(IXRSelectInteractable)grab);UnityEngine.Object.Destroy(hand.gameObject);
+   float smooth=(float)pump.GetType().GetMethod("SmoothRemotePhase").Invoke(null,new object[]{0f,1f,1f/72});
+   Assert.That(smooth,Is.InRange(.1f,.3f),"Remote steps must interpolate without jumping or overshooting.");
+  }
+  [UnityTest] public IEnumerator TelegramPhysicalEnterIsPrivateCompleteAndResetsOnRetry()
+  {
+   StopHelper();Call(state,"SetKeeperCount",2);CrewDuties.Preference=CrewDuty.Machinist;
+   var paper=Find("CodeSource");Call(paper,"Refresh");var key=Find("TelegramEnterKey");Assert.NotNull(key);
+   Assert.IsNull(GameObject.Find("Previous keeper open logbook"));
+   var table=GameObject.Find("Wrench table top").GetComponent<Renderer>().bounds;
+   Assert.That(paper.transform.position.y,Is.EqualTo(table.max.y+.006f).Within(.002f));
+   StringAssert.Contains("PRESS ENTER",Get<string>(paper,"PrintedText"));
+   var contact=Get<Transform>(key,"Contact");
+   bool Sample(Vector3 tip,bool point,bool trigger)=>(bool)Call(key,"ContactSample",0,tip,contact.position,point,trigger);
+   Assert.False(Sample(contact.position+Vector3.up*.08f,true,false));
+   Assert.True(Sample(contact.position,true,false),"A pointing fingertip pressing the key should reveal the code.");
+   var radio=Get<object>(state,"Radio");string expected=(string)paper.GetType().GetMethod("CodeText").Invoke(null,new[]{radio});
+   Assert.AreEqual(expected,Get<string>(paper,"PrintedText"));Assert.True(Get<bool>(paper,"Revealed"));
+   foreach(var ink in paper.GetComponentsInChildren<TMPro.TextMeshPro>()){
+    ink.ForceMeshUpdate();Assert.Less(ink.textBounds.size.x,.50f,"Telegram ink must fit on its paper: "+ink.name);
+    Assert.Less(ink.textBounds.size.y,.11f,"Telegram must not spill off the bench: "+ink.name);
+   }
+   Call(Get<object>(state,"Engine"),"Reset",1f,0f,true);yield return new WaitForSeconds(.25f);
+   Capture("telegram-machinist",paper.transform.position-paper.transform.forward*.40f+Vector3.up*.52f,paper.transform.position);
+   Capture("telegram-bench",paper.transform.position+Vector3.right*.95f+Vector3.up*.52f+Vector3.back*.45f,paper.transform.position+Vector3.back*.25f);
+   CrewDuties.Preference=CrewDuty.Lightkeeper;Call(paper,"Refresh");
+   Assert.False((bool)Call(paper,"TryRead"));Assert.False(Get<bool>(paper,"Revealed"));
+   StringAssert.DoesNotContain(expected,Get<string>(paper,"PrintedText"));
+   Capture("telegram-keeper",paper.transform.position-paper.transform.forward*.40f+Vector3.up*.52f,paper.transform.position);
+   CrewDuties.Preference=CrewDuty.Machinist;Call(paper,"Refresh");
+   Assert.True(Sample(contact.position,false,true),"Near-key trigger must also work as a controller fallback.");
+   Call(state,"Tick",5d);Call(paper,"Refresh");Call(state,"Retry");Call(paper,"Refresh");
+   Assert.False(Get<bool>(paper,"Revealed"));StringAssert.Contains("PRESS ENTER",Get<string>(paper,"PrintedText"));
+   Assert.AreEqual(expected,paper.GetType().GetMethod("CodeText").Invoke(null,new[]{Get<object>(state,"Radio")}));
+  }
+  [UnityTest] public IEnumerator OwenReadsTheBenchAndRelaysAllFourButtons()
+  {
+   Call(Get<object>(state,"Engine"),"Reset",1f,0f,true);Call(state,"CompleteRepair");
+   var paper=Find("CodeSource");rig.MoveCameraToWorldLocation(Get<Vector3>(paper,"ReaderPosition")+Vector3.right*.9f+Vector3.up*1.65f);
+   Call(helper,"RequestReport");float end=Time.realtimeSinceStartup+55;
+   while(Time.realtimeSinceStartup<end&&Get<string>(helper,"LearnedCode").Length==0)yield return null;
+   var radio=Get<object>(state,"Radio");string expected=(string)paper.GetType().GetMethod("CodeText").Invoke(null,new[]{radio});
+   Assert.AreEqual(expected,Get<string>(helper,"LearnedCode"),"Owen must physically reach the relocated telegram.");
+   Assert.Less(Vector3.Distance(Get<Vector3>(helper,"Position"),Get<Vector3>(paper,"ReaderPosition")),.7f);
+   if(!Get<bool>(helper,"CodeDelivered")){yield return new WaitForSeconds(2.1f);Call(helper,"RequestReport");}
+   Assert.True(Get<bool>(helper,"CodeDelivered"));StringAssert.Contains(expected,Get<string>(helper,"ReportLine"));
+   Assert.False(Get<bool>(paper,"Revealed"),"Owen's receipt must not reveal the Lightkeeper's paper.");
+  }
+  [UnityTest] public IEnumerator PointingKeepsIndexAndThumbOpenThenTriggerClosesThem()
+  {
+   StopHelper();Call(Get<object>(state,"Engine"),"Reset",1f,0f,true);yield return null;var hand=UnityEngine.Object.Instantiate(Resources.Load<GameObject>("Hands/PF_Hand_R"),rig.transform,false).GetComponent<HandRig>();yield return null;hand.enabled=false;
+   var data=(HandRig.Model)typeof(HandRig).GetField("data",Flags).GetValue(hand);
+   var bones=(Transform[])typeof(HandRig).GetField("bones",Flags).GetValue(hand);
+   typeof(HandRig).GetField("poseTime",Flags).SetValue(hand,10f);typeof(HandRig).GetField("gripBlend",Flags).SetValue(hand,1f);typeof(HandRig).GetField("triggerBlend",Flags).SetValue(hand,0f);Call(hand,"RenderFingerPose");
+   Assert.True(hand.IsPointing);
+   foreach(int i in new[]{2,3,6,7,8})Assert.Less(Quaternion.Angle(data.poses[0].rotations[i],bones[i].localRotation),.01f);
+   Assert.Greater(Quaternion.Angle(data.poses[0].rotations[12],bones[12].localRotation),30);
+   hand.transform.position=new Vector3(-2.5f,1.2f,-8);Call(hand,"LateUpdate");
+   Capture("hand-point",hand.IndexTip.position+Vector3.up*.24f+Vector3.forward*.28f,hand.IndexTip.position-Vector3.forward*.07f);
+   typeof(HandRig).GetField("triggerBlend",Flags).SetValue(hand,1f);Call(hand,"RenderFingerPose");
+   Assert.False(hand.IsPointing);Assert.Greater(Quaternion.Angle(data.poses[0].rotations[7],bones[7].localRotation),30);
+   UnityEngine.Object.Destroy(hand.gameObject);
+  }
+  [UnityTest] public IEnumerator EveryPoweredFloorUsesTheActualBulbAndHasABlackoutVariant()
+  {
+   StopHelper();var engine=Get<object>(state,"Engine");Call(engine,"Reset",1f,0f,true);yield return null;
+   var lighting=Find("LanternRoomLighting");var positions=(Vector3[])lighting.GetType().GetField("RoomLights").GetValue(null);
+   var light=Get<Light>(lighting,"PoweredRoomLight");
+   Vector3[] eyes={new(0,1.65f,-7),new(-1.5f,1.65f,0),new(-1.3f,4.95f,-.8f),new(1.2f,8.25f,-1.7f),new(2.3f,11.55f,-1)};
+   Vector3[] aim={new(-3,1,-8.2f),new(2,1,.2f),pump.transform.position,new(2,7.3f,1),new(-1,10.8f,2)};
+   for(int room=0;room<5;room++){
+    rig.MoveCameraToWorldLocation(eyes[room]);yield return null;Call(lighting,"LateUpdate");
+    Assert.Less(Vector3.Distance(light.transform.position,positions[room]),.01f,"Fill must sit at a real bulb.");
+    Capture("powered-room-"+room,eyes[room],aim[room]);
+   }
+   Call(engine,"Reset",1f,0f,false);rig.MoveCameraToWorldLocation(eyes[2]);yield return null;
+   Assert.False(light.enabled);Capture("blackout-floor2",eyes[2],aim[2]);
   }
   [UnityTest] public IEnumerator BothWalkieGripsPreserveWristPoseAndReturnToBelt()
   {
@@ -133,7 +229,7 @@ namespace LighthouseKeepers.Net.Tests
   static void Capture(string name,Vector3 position,Vector3 target)
   {
    if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)return;
-   string folder=Path.GetFullPath("Docs/Verification/FinalTouches");Directory.CreateDirectory(folder);
+   string folder=Path.GetFullPath("Docs/Verification/FinalTouches/Polish");Directory.CreateDirectory(folder);
    var go=new GameObject("Final touches verification camera");var camera=go.AddComponent<Camera>();camera.CopyFrom(Camera.main);camera.enabled=false;camera.stereoTargetEye=StereoTargetEyeMask.None;camera.fieldOfView=58;camera.nearClipPlane=.025f;
    camera.transform.SetPositionAndRotation(position,Quaternion.LookRotation(target-position));
    // View from the keeper's actual headlamp, not from an unlit third-person camera.

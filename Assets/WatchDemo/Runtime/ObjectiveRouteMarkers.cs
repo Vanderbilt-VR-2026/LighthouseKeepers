@@ -1,73 +1,93 @@
 using UnityEngine;
-using UnityEngine.AI;
 using TMPro;
 using LighthouseKeepers.Core;
 namespace LighthouseKeepers.WatchDemo
 {
-    // Local pooled directions on the same baked floor/stair navigation used by Owen.
-    // A failed route hides the trail; never draw a straight arrow through a wall.
+    // One quiet landmark at the next stair entrance, never a breadcrumb path.
     public sealed class ObjectiveRouteMarkers : MonoBehaviour
     {
-        const int Capacity=24;
-        WatchDemoController watch;Transform head;DirectorPresentation director;FinalTouchesTuning tuning;
-        readonly Vector3[] corners=new Vector3[96];readonly Transform[] arrows=new Transform[Capacity];
-        readonly RaycastHit[] hits=new RaycastHit[32];NavMeshPath path;NavMeshDataInstance navigation;
-        Material material;Mesh mesh;TextMeshPro sign;float next;int visible;
-        public int VisibleCount=>visible;
-        public bool HasCompleteRoute {get;private set;}
-        public static void Create(WatchDemoController w,Transform h){var c=w.gameObject.AddComponent<ObjectiveRouteMarkers>();c.watch=w;c.head=h;}
+        WatchDemoController watch;
+        Transform head, marker;
+        DirectorPresentation director;
+        TextMeshPro label;
+        Material material;
+        Mesh ring;
+        float next;
+        public int VisibleCount => marker && marker.gameObject.activeSelf ? 1 : 0;
+        public Vector3 MarkerPosition => marker ? marker.position : Vector3.zero;
+        public string MarkerText => label ? label.text : "";
+        public static void Create(WatchDemoController w, Transform h)
+        {
+            var c=w.gameObject.AddComponent<ObjectiveRouteMarkers>(); c.watch=w; c.head=h;
+        }
         void Start()
         {
-            tuning=FinalTouchesTuning.Current;director=GetComponent<DirectorPresentation>();path=new NavMeshPath();
-            var data=Resources.Load<NavMeshData>("HunterNavigation");if(data)navigation=NavMesh.AddNavMeshData(data);
-            var shader=Shader.Find("Universal Render Pipeline/Unlit");material=new Material(shader){name="Warm yellow route arrows"};material.SetColor("_BaseColor",new Color(1f,.69f,.14f));material.SetFloat("_Cull",0);
-            mesh=new Mesh{name="Flat direction chevron"};mesh.vertices=new[]{new Vector3(-.16f,0,-.15f),new Vector3(0,0,-.035f),new Vector3(.16f,0,-.15f),new Vector3(.16f,0,-.055f),new Vector3(0,0,.10f),new Vector3(-.16f,0,-.055f)};mesh.triangles=new[]{0,1,5,5,1,4,1,2,4,2,3,4};mesh.RecalculateNormals();mesh.RecalculateBounds();
-            for(int i=0;i<Capacity;i++){var go=new GameObject("Yellow floor route "+i);go.transform.SetParent(transform,false);go.AddComponent<MeshFilter>().sharedMesh=mesh;var r=go.AddComponent<MeshRenderer>();r.sharedMaterial=material;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;r.receiveShadows=false;arrows[i]=go.transform;go.SetActive(false);}
-            sign=new GameObject("Next floor route sign").AddComponent<TextMeshPro>();sign.transform.SetParent(transform,false);sign.fontSize=1.15f;sign.color=new Color(1,.77f,.30f);sign.alignment=TextAlignmentOptions.Center;sign.rectTransform.sizeDelta=new Vector2(1.4f,.3f);sign.textWrappingMode=TextWrappingModes.NoWrap;sign.gameObject.SetActive(false);
+            director=GetComponent<DirectorPresentation>();
+            marker=new GameObject("Next staircase objective marker").transform;
+            marker.SetParent(transform,false);
+            material=new Material(Shader.Find("Universal Render Pipeline/Unlit")){name="Quiet brass stair marker"};
+            material.SetColor("_BaseColor",new Color(1,.72f,.23f));
+            ring=new Mesh{name="Small objective ring"};
+            var vertices=new Vector3[32];var triangles=new int[96];
+            for(int i=0;i<16;i++) {
+                float angle=i*Mathf.PI/8;var p=new Vector3(Mathf.Cos(angle),Mathf.Sin(angle),0);
+                vertices[i*2]=p*.065f;vertices[i*2+1]=p*.052f;
+                int j=i*6,a=i*2,b=((i+1)%16)*2;
+                triangles[j]=a;triangles[j+1]=b+1;triangles[j+2]=b;
+                triangles[j+3]=a;triangles[j+4]=a+1;triangles[j+5]=b+1;
+            }
+            ring.vertices=vertices;ring.triangles=triangles;ring.RecalculateBounds();ring.RecalculateNormals();
+            marker.gameObject.AddComponent<MeshFilter>().sharedMesh=ring;
+            var renderer=marker.gameObject.AddComponent<MeshRenderer>();renderer.sharedMaterial=material;
+            renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;
+            label=new GameObject("Next staircase floor label").AddComponent<TextMeshPro>();
+            label.transform.SetParent(marker,false);label.transform.localPosition=Vector3.down*.12f;
+            label.fontSize=.40f;label.color=new Color(1,.78f,.36f);label.alignment=TextAlignmentOptions.Center;
+            label.rectTransform.sizeDelta=new Vector2(.6f,.12f);label.textWrappingMode=TextWrappingModes.NoWrap;
+            Hide();
         }
-        public bool FloorPoint(Vector3 point,out Vector3 result)
+        // Measured against the existing stair foot and landing meshes, not the player's route.
+        public static bool TryTransition(int room,int destination,out Vector3 point,out int nextFloor)
         {
-            result=default;int count=Physics.RaycastNonAlloc(point+Vector3.up*.15f,Vector3.down,hits,3,~0,QueryTriggerInteraction.Ignore);float best=float.NegativeInfinity;
-            if(count==hits.Length)return false;
-            for(int i=0;i<count;i++){
-                var h=hits[i];if(h.normal.y<.5f||h.collider.attachedRigidbody||h.collider.GetComponentInParent<Unity.XR.CoreUtils.XROrigin>())continue;
-                if(h.point.y<=best||!NavMesh.SamplePosition(h.point,out var n,.65f,NavMesh.AllAreas)||Mathf.Abs(n.position.y-h.point.y)>.35f)continue;
-                best=h.point.y;result=n.position;
-            }return best>float.NegativeInfinity;
+            point=default;nextFloor=destination;
+            if(room==destination||room<0||room>4||destination<0||destination>4)return false;
+            if(room==0){point=new Vector3(0,.98f,-4.65f);nextFloor=1;return true;}
+            if(room==1&&destination==0){point=new Vector3(0,.98f,-3.65f);nextFloor=0;return true;}
+            bool up=destination>room;nextFloor=room+(up?1:-1);
+            point=up?(room==3?new Vector3(-.70f,7.55f,1.10f):new Vector3(-1.55f,(room-1)*3.3f+.95f,2.10f)):
+                room==4?new Vector3(1.05f,10.85f,-.85f):new Vector3(-1.50f,(room-1)*3.3f+.95f,-2.15f);
+            return true;
         }
-        bool ReachableDestination(Vector3 start,Vector3 point)
+        int CurrentRoom()
         {
-            bool Try(Vector3 p)=>FloorPoint(p,out var floor)&&NavMesh.CalculatePath(start,floor,NavMesh.AllAreas,path)&&path.status==NavMeshPathStatus.PathComplete;
-            if(Try(point))return true;
-            // A bed or console top can be a disconnected NavMesh island. Approach
-            // the station from its accessible floor, never draw a route onto furniture.
-            for(int ring=1;ring<=6;ring++)for(int i=0;i<8;i++){float angle=i*Mathf.PI/4;var p=point+new Vector3(Mathf.Cos(angle),0,Mathf.Sin(angle))*(ring*.35f);if(Try(p))return true;}
-            return false;
+            // Use the same feet-based floor boundary as the objective HUD.
+            var body=head.GetComponentInParent<CharacterController>();
+            var feet=head.position-Vector3.up*1.5f;
+            if(body&&body.enabled&&body.gameObject.activeInHierarchy)feet.y=body.bounds.min.y;
+            return ObjectiveHud.NavigationFloor(feet);
         }
         void Update()
         {
-            if(!watch||watch.State==null||!director)return;
-            if(watch.ObjectivePresentationBlocked||watch.State.Scare.Paused){Hide();return;}
-            if(Time.unscaledTime<next)return;next=Time.unscaledTime+tuning.routeRefreshSeconds;
-            DrawTo(director.HintPosition(watch.CurrentInstruction));
+            if(!marker||!watch||watch.State==null||!director)return;
+            if(watch.ObjectivePresentationBlocked||watch.State.Scare.Paused||watch.State.Failed){Hide();return;}
+            if(Time.unscaledTime<next)return;next=Time.unscaledTime+.25f;
+            int target=watch.InstructionFloor(watch.CurrentInstruction);
+            ShowTransition(CurrentRoom(),target);
         }
-        public void DrawTo(Vector3 destination)
+        public void ShowTransition(int room,int destination)
         {
-            Hide();if(!float.IsFinite(destination.x)||!FloorPoint(head.position,out var start)||!ReachableDestination(start,destination))return;
-            HasCompleteRoute=true;int count=path.GetCornersNonAlloc(corners);if(count<2)return;
-            float distance=0,nextMark=.7f;
-            for(int i=1;i<count&&visible<Capacity;i++){
-                var a=corners[i-1];var delta=corners[i]-a;float length=delta.magnitude;if(length<.01f)continue;var direction=delta/length;
-                // Every path corner (including door/stair landings), plus a chevron every six feet.
-                if(i>1&&distance<tuning.routeVisibleM)Arrow(a,direction);
-                while(nextMark<=distance+length&&nextMark<=tuning.routeVisibleM&&visible<Capacity){Arrow(a+direction*(nextMark-distance),direction);nextMark+=tuning.routeSpacingM;}
-                distance+=length;if(distance>tuning.routeVisibleM)break;
-            }
-            if(visible>0){int floor=watch.InstructionFloor(watch.CurrentInstruction);sign.text=floor==0?"HOUSE · FLOOR 1":floor>0?"FLOOR "+floor:"FOLLOW YOUR PARTNER";sign.transform.position=arrows[0].position+Vector3.up*.25f;sign.transform.rotation=Quaternion.LookRotation(sign.transform.position-head.position);sign.gameObject.SetActive(true);}
+            if(!marker||!TryTransition(room,destination,out var point,out var floor)){Hide();return;}
+            marker.position=point;label.text=floor==0?"HOUSE":(destination>room?"UP · ":"DOWN · ")+"FLOOR "+floor;
+            marker.gameObject.SetActive(true);
         }
-        void Arrow(Vector3 at,Vector3 direction){if(visible>=Capacity||visible>0&&Vector3.Distance(arrows[visible-1].position,at+Vector3.up*.065f)<.55f)return;var a=arrows[visible++];a.SetPositionAndRotation(at+Vector3.up*.065f,Quaternion.LookRotation(direction,Vector3.up));a.gameObject.SetActive(true);}
-        void Hide(){HasCompleteRoute=false;visible=0;foreach(var a in arrows)if(a)a.gameObject.SetActive(false);if(sign)sign.gameObject.SetActive(false);}
+        void LateUpdate()
+        {
+            if(VisibleCount==0||!head)return;
+            var direction=Vector3.ProjectOnPlane(marker.position-head.position,Vector3.up);
+            if(direction.sqrMagnitude>.01f)marker.rotation=Quaternion.LookRotation(direction);
+        }
+        void Hide(){if(marker)marker.gameObject.SetActive(false);}
         void OnDisable()=>Hide();
-        void OnDestroy(){if(navigation.valid)navigation.Remove();if(material)Destroy(material);if(mesh)Destroy(mesh);}
+        void OnDestroy(){if(material)Destroy(material);if(ring)Destroy(ring);if(marker)Destroy(marker.gameObject);}
     }
 }

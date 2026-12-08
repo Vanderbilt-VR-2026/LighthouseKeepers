@@ -13,11 +13,13 @@ Reference: Whale's compact manual bilge diaphragm pumps and their lever/hoses. O
 ## Other changes
 
 - Radio moves into the normal curled hand using an XRI grab transformer. It does not twist or translate the tracked wrist. The existing hip clip and ownership lease stay intact.
-- Yellow chevrons follow the baked walkable route, approximately every 1.8 m, with markers at corners/landings and a destination-floor label. Pooled geometry, no colliders or additional lights; hide invalid routes rather than point through walls.
+- Following headset feedback, a single small yellow ring and floor label marks the next stair entrance or House doorway. There is no breadcrumb trail, no continuous path calculation and no extra light.
 - Starter marker moves at half speed: full cycle 2.4 -> 4.8 seconds. Three successful pulls and the partner's Start Assist stay intact.
 - Remote human nameplates show Machinist or Keeper. Owen remains the solo helper only.
-- Shared pump state and command validation require protocol LK-FINAL-TOUCHES1 / LK-Lab-Coop-v64. Both headsets must update together.
+- Shared pump state and command validation require protocol LK-FINAL-TOUCHES2 / LK-Lab-Coop-v65. Both headsets must update together.
 
 ## Acceptance and evidence
 
-Focused rules: complete/partial/fast/stale strokes; one operator; release/regrip; invalid/non-finite input; safe-water hysteresis; snapshots, retry and disconnect. Play Mode: physical grab/release, actual water lowering with power off, warning recovery, Owen's accessible route and work animation, route paths across all floors, radio pose in both hands. Compile and unchanged Quest quality tests; inspect screenshots; build a fresh IL2CPP ARM64 APK. Real two-headset grip comfort, timing feel and sustained Quest frame time remain headset acceptance until actually performed.
+Focused rules: complete/partial/fast/stale strokes; one operator; release/regrip; invalid/non-finite input; safe-water hysteresis; snapshots, retry and disconnect. Play Mode: physical grab/release, actual water lowering with power off, warning recovery, Owen's accessible route and work animation, route paths across all floors, radio pose in both hands. Compile and Quest quality tests; inspect screenshots; build a fresh IL2CPP ARM64 APK. Real two-headset grip comfort, timing feel and sustained Quest frame time remain headset acceptance until actually performed.
+
+The December 7 [playtest polish](PlaytestPolish.md) adds the private bench telegram, pointing gesture, clearer pump materials and matched room bakes. It supersedes the initial route-arrow and darkness presentation.

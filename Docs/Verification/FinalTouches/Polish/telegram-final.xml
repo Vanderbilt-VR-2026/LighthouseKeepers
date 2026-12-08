@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-08 02:31:08Z" end-time="2026-12-08 02:31:19Z" duration="10.5601314">
+  <test-suite type="TestSuite" id="1163" name="Lighthouse Keepers" fullname="Lighthouse Keepers" runstate="Runnable" testcasecount="116" result="Passed" start-time="2026-12-08 02:31:08Z" end-time="2026-12-08 02:31:19Z" duration="10.560131" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1124" name="LK.Net.PlayModeTests.dll" fullname="/Users/aneeshvasamreddy/LighthouseKeepers-FinalTouches/Library/ScriptAssemblies/LK.Net.PlayModeTests.dll" runstate="Runnable" testcasecount="67" result="Passed" start-time="2026-12-08 02:31:08Z" end-time="2026-12-08 02:31:19Z" duration="10.553149" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9381" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1125" name="LighthouseKeepers" fullname="LighthouseKeepers" runstate="Runnable" testcasecount="67" result="Passed" start-time="2026-12-08 02:31:08Z" end-time="2026-12-08 02:31:19Z" duration="10.552617" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1126" name="Net" fullname="LighthouseKeepers.Net" runstate="Runnable" testcasecount="67" result="Passed" start-time="2026-12-08 02:31:08Z" end-time="2026-12-08 02:31:19Z" duration="10.552196" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1127" name="Tests" fullname="LighthouseKeepers.Net.Tests" runstate="Runnable" testcasecount="67" result="Passed" start-time="2026-12-08 02:31:08Z" end-time="2026-12-08 02:31:19Z" duration="10.551774" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1048" name="FinalTouchesPlayTests" fullname="LighthouseKeepers.Net.Tests.FinalTouchesPlayTests" classname="LighthouseKeepers.Net.Tests.FinalTouchesPlayTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-08 02:31:08Z" end-time="2026-12-08 02:31:19Z" duration="10.549058" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1055" name="OwenReadsTheBenchAndRelaysAllFourButtons" fullname="LighthouseKeepers.Net.Tests.FinalTouchesPlayTests.OwenReadsTheBenchAndRelaysAllFourButtons" methodname="OwenReadsTheBenchAndRelaysAllFourButtons" classname="LighthouseKeepers.Net.Tests.FinalTouchesPlayTests" runstate="Runnable" seed="26558618" result="Passed" start-time="2026-12-08 02:31:08Z" end-time="2026-12-08 02:31:15Z" duration="6.673872" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                </test-case>
+              <test-case id="1054" name="TelegramPhysicalEnterIsPrivateCompleteAndResetsOnRetry" fullname="LighthouseKeepers.Net.Tests.FinalTouchesPlayTests.TelegramPhysicalEnterIsPrivateCompleteAndResetsOnRetry" methodname="TelegramPhysicalEnterIsPrivateCompleteAndResetsOnRetry" classname="LighthouseKeepers.Net.Tests.FinalTouchesPlayTests" runstate="Runnable" seed="1168693103" result="Passed" start-time="2026-12-08 02:31:15Z" end-time="2026-12-08 02:31:19Z" duration="3.867137" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -10,7 +10,8 @@ namespace LighthouseKeepers.WatchDemo
     {
         WatchDemoController watch;FinalTouchesTuning tuning;Transform lever,handle,hand;XRSimpleInteractable grab;
         PhysicalGrip physical;TextMesh label;Transform needle;AudioSource sound;AudioClip gulp,click;float nextSend;
-        Material[] materials;int serial;bool selected;
+        int serial;bool selected;float shownPhase;
+        public float RenderedPhase=>shownPhase;
         public Transform Handle=>handle;
         public Vector3 StandingPosition=>transform.position-Vector3.up*1.05f+transform.forward*.68f;
         public bool Selected=>selected;
@@ -27,10 +28,11 @@ namespace LighthouseKeepers.WatchDemo
             var source=Resources.Load<GameObject>("FinalTouches/ManualBilgePump");
             if(!source){Debug.LogError("Manual bilge pump model missing",this);enabled=false;return;}
             var model=Instantiate(source,transform);model.name="Cast iron emergency bilge pump";
-            materials=new[]{parts.Metal,parts.Brass,parts.Dark};
-            parts.Metal.SetColor("_BaseColor",new Color(.10f,.19f,.17f));parts.Metal.SetFloat("_Metallic",.42f);parts.Metal.SetFloat("_Smoothness",.32f);
+            parts.Metal=Resources.Load<Material>("FinalTouches/PumpEnamelMat");
+            parts.Brass=Resources.Load<Material>("FinalTouches/PumpBrassMat");
+            var rubber=Resources.Load<Material>("FinalTouches/PumpRubberMat");
             foreach(var r in model.GetComponentsInChildren<MeshRenderer>()){
-                var slots=r.sharedMaterials;for(int i=0;i<slots.Length;i++){string n=slots[i]?slots[i].name:"";slots[i]=n.Contains("brass")?parts.Brass:n.Contains("rubber")?parts.Dark:parts.Metal;}r.sharedMaterials=slots;
+                var slots=r.sharedMaterials;for(int i=0;i<slots.Length;i++){string n=slots[i]?slots[i].name:"";slots[i]=n.Contains("brass")?parts.Brass:n.Contains("rubber")?rubber:parts.Metal;}r.sharedMaterials=slots;
                 r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
                 if(r.name=="PumpLever")lever=r.transform;
             }
@@ -45,15 +47,12 @@ namespace LighthouseKeepers.WatchDemo
             grab=handle.gameObject.AddComponent<XRSimpleInteractable>();grab.colliders.Add(col);
             physical=handle.gameObject.AddComponent<PhysicalGrip>();physical.Configure(handle,HandPose.PumpHandle);physical.IncludeVisuals(importedLever);
             grab.selectEntered.AddListener(Grab);grab.selectExited.AddListener(Release);
-            var back=parts.Part("Bilge instructions plate",transform,new Vector3(0,.61f,-.045f),new Vector3(.46f,.20f,.018f),parts.Dark);
-            label=parts.Text("Manual pump instructions","EMERGENCY HAND PUMP\nGRIP — down, then back up\nNo power needed; drain to GREEN",transform,new Vector3(0,.61f,-.032f),.0036f);
-            parts.Part("Sump gauge brass housing",transform,new Vector3(.31f,.10f,.01f),new Vector3(.12f,.33f,.04f),parts.Brass);
-            parts.Part("Sump gauge face",transform,new Vector3(.31f,.10f,.036f),new Vector3(.10f,.30f,.009f),parts.Dark);
-            needle=parts.Part("Sump water pointer",transform,new Vector3(.31f,-.02f,.046f),new Vector3(.085f,.01f,.006f),parts.Brass).transform;
-            parts.Part("Sump danger marker",transform,new Vector3(.31f,.22f,.046f),new Vector3(.085f,.012f,.008f),parts.Red);
-            parts.Part("Safe water marker",transform,new Vector3(.31f,Mathf.Lerp(-.02f,.22f,tuning.pumpSafeFraction),.046f),new Vector3(.085f,.009f,.006f),parts.Green);
-            parts.Text("Sump gauge heading","SUMP",transform,new Vector3(.31f,.30f,.04f),.003f);
-            parts.Text("Sump danger label","DANGER",transform,new Vector3(.31f,.25f,.04f),.0027f);
+            parts.Part("Bilge instructions plate",transform,new Vector3(0,.63f,-.045f),new Vector3(.52f,.20f,.018f),parts.Dark);
+            label=parts.Text("Manual pump instructions","",transform,new Vector3(0,.63f,-.032f),.0038f);
+            parts.Part("Water gauge brass housing",transform,new Vector3(.32f,.10f,.01f),new Vector3(.19f,.42f,.04f),parts.Brass);
+            var face=parts.Part("Printed water gauge",transform,new Vector3(.32f,.10f,.036f),new Vector3(.17f,.40f,1),Resources.Load<Material>("FinalTouches/PumpGaugeMat"),PrimitiveType.Quad);
+            face.transform.localRotation=Quaternion.Euler(0,180,0);
+            needle=parts.Part("Water level pointer",transform,new Vector3(.32f,-.02f,.049f),new Vector3(.13f,.008f,.008f),parts.Red).transform;
             // Intake descends through a collared floor penetration; outlet goes through the wall.
             Tube(parts,"Suction elbow",new Vector3(-.23f,-.075f,-.01f),new Vector3(-.30f,-.18f,-.01f),.055f);
             Tube(parts,"Sump suction riser",new Vector3(-.30f,-.18f,-.01f),new Vector3(-.30f,-tuning.pumpPosition.y+.08f,-.01f),.055f);
@@ -65,7 +64,7 @@ namespace LighthouseKeepers.WatchDemo
             gulp=Resources.Load<AudioClip>("FinalTouches/pump-water");click=Resources.Load<AudioClip>("S4Audio/bolt-clunk");
         }
         void Start(){if(physical&&lever)physical.IncludeVisuals(lever);}
-        void Tube(M2StationParts p,string name,Vector3 a,Vector3 b,float diameter){var t=p.Part(name,transform,(a+b)*.5f,new Vector3(diameter,(b-a).magnitude*.5f,diameter),p.Dark,PrimitiveType.Cylinder).transform;t.localRotation=Quaternion.FromToRotation(Vector3.up,b-a);}
+        void Tube(M2StationParts p,string name,Vector3 a,Vector3 b,float diameter){var t=p.Part(name,transform,(a+b)*.5f,new Vector3(diameter,(b-a).magnitude*.5f,diameter),p.Metal,PrimitiveType.Cylinder).transform;t.localRotation=Quaternion.FromToRotation(Vector3.up,b-a);}
         void Grab(SelectEnterEventArgs e){hand=e.interactorObject.transform;selected=true;nextSend=0;Send(true);}
         void Release(SelectExitEventArgs e){selected=false;Send(false);hand=null;}
         void Send(bool held){if(watch.State.Coop!=null)watch.State.Coop.Send(CoopAction.ManualPump,hand&&hand.GetComponentInParent<HandRig>()?.Node==UnityEngine.XR.XRNode.LeftHand?0:1,held);else watch.ManualPumpCommand(1,hand?hand.position:handle.position,held);}
@@ -80,14 +79,23 @@ namespace LighthouseKeepers.WatchDemo
         {
             if(!lever||watch.State==null)return;var s=watch.State;
             if(!s.ReadOnly)s.ManualPump.Expire(Time.unscaledTimeAsDouble);
-            if(selected&&Time.unscaledTime>=nextSend){nextSend=Time.unscaledTime+.08f;Send(true);}
-            lever.localRotation=Quaternion.Euler(Mathf.Lerp(-35,35,s.ManualPump.Phase),0,0);
+            if(selected&&Time.unscaledTime>=nextSend){nextSend=Time.unscaledTime+.05f;Send(true);}
+            // Local contact follows tracking every frame. Only state accounting is networked.
+            // Remote samples are interpolated so the shared handle never steps at snapshot rate.
+            int localActor=Mathf.Max(1,(s.Coop as ICoopKeeperLocations)?.LocalActor??1);
+            bool localContact=selected&&hand&&(s.ManualPump.Holder==0||s.ManualPump.Holder==localActor);
+            shownPhase=localContact?PhaseAt(hand.position):SmoothRemotePhase(shownPhase,s.ManualPump.Phase,Time.unscaledDeltaTime);
+            lever.localRotation=Quaternion.Euler(Mathf.Lerp(-35,35,shownPhase),0,0);
             if(physical.HoldingHand)physical.HoldingHand.SetConstrainedGrip(handle);
             float limit=s.Tuning?s.Tuning.failWaterHeightM:.55f;
-            needle.localPosition=new Vector3(.31f,Mathf.Lerp(-.02f,.22f,Mathf.Clamp01(watch.WaterHeight/limit)),.046f);
-            label.text=s.ManualPump.Holder!=0&&s.ManualPump.Holder!=(s.Coop as ICoopKeeperLocations)?.LocalActor&& !selected?"PARTNER PUMPING\nWater drains each full stroke\nRestore power together":"EMERGENCY HAND PUMP\nGRIP — down, then back up\nNo power needed; drain to GREEN";
+            needle.localPosition=new Vector3(.32f,Mathf.Lerp(-.02f,.22f,Mathf.Clamp01(watch.WaterHeight/limit)),.046f);
+            string text=s.ManualPump.Holder!=0&&s.ManualPump.Holder!=localActor&&!selected
+                ?"PARTNER PUMPING\nPrepare the repairs together"
+                :"EMERGENCY HAND PUMP\nGRIP THE RED HANDLE\nPush down · lift to reset";
+            if(label.text!=text)label.text=text;
             if(serial!=s.ManualPump.Cycles){serial=s.ManualPump.Cycles;if(gulp)sound.PlayOneShot(gulp,.30f);if(click)sound.PlayOneShot(click,.18f);if(physical.HoldingHand)physical.HoldingHand.Pulse(.3f,.07f);}
         }
+        public static float SmoothRemotePhase(float current,float target,float dt)=>Mathf.Lerp(current,target,1-Mathf.Exp(-Mathf.Max(0,dt)/.06f));
         void OnDisable(){if(selected&&watch)Send(false);selected=false;}
     }
 }

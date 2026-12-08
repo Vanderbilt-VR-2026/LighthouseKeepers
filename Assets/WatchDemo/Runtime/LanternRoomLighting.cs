@@ -17,9 +17,9 @@ namespace LighthouseKeepers.WatchDemo
         // Undersides measured against the authored ceilings/floor panels and dome mesh.
         public static readonly float[] MountHeights={2.70f,3.30f,6.25f,9.55f,14.34f};
         public static int Room(Vector3 p)=>p.z< -4.4f?0:Mathf.Clamp(Mathf.FloorToInt(p.y/3.3f)+1,1,4);
-        // The room-centred fill keeps the front of stations readable as well as
-        // the wall behind each practical bulb, without a second realtime light.
-        public static Vector3 FillPosition(int room){room=Mathf.Clamp(room,0,4);return room==0?RoomLights[0]:new Vector3(0,RoomLights[room].y,0);}
+        // Dynamic tools share the practical's position; static walls receive the
+        // matching bake. No independent light pool at the middle of the floor.
+        public static Vector3 FillPosition(int room)=>RoomLights[Mathf.Clamp(room,0,4)];
         public static void Create(WatchDemoController w,Transform trackedHead){var c=w.gameObject.AddComponent<LanternRoomLighting>();c.watch=w;c.head=trackedHead;}
         void Awake()=>block=new MaterialPropertyBlock();
         public static readonly string[] Messages={"HELP ME","HELP ME","666","YOULL DIE HERE","DEATH"};
@@ -55,7 +55,7 @@ namespace LighthouseKeepers.WatchDemo
             if(!watch||watch.State==null||block==null)return;
             bool powered=watch.State.HasPower(LighthouseKeepers.Core.PowerCircuit.Lights);var scare=watch.State.Scare;var t=HorrorTuning.Current;var survival=watch.State.Survival&&powered?SurvivalTuning.Current:null;var immersion=watch.State.Immersion;
             float minimum=immersion?immersion.poweredRoomFlickerMinimum:.8f;
-            if(roomLight&&head){int room=Room(head.position);roomLight.transform.position=FillPosition(room);roomLight.range=immersion?immersion.poweredRoomLightRange:12f;roomLight.intensity=(immersion?immersion.poweredRoomLightIntensity:30f)*(room==0?(immersion?immersion.poweredHouseLightScale:.4f):1)*SurvivalFilament(Time.time,room,minimum);roomLight.enabled=powered&&!watch.State.Failed&&!watch.Sleeping;}
+            if(roomLight&&head){int room=Room(head.position);var polish=LighthouseKeepers.Core.FinalTouchesTuning.Current;roomLight.transform.position=FillPosition(room);roomLight.range=room==0?(immersion?immersion.poweredRoomLightRange:12f):polish.poweredTowerFillRange;roomLight.intensity=(room==0?(immersion?immersion.poweredRoomLightIntensity*immersion.poweredHouseLightScale:12f):polish.poweredTowerFillIntensity)*SurvivalFilament(Time.time,room,minimum);roomLight.enabled=powered&&!watch.State.Failed&&!watch.Sleeping;}
             for(int i=0;i<bulbs.Count;i++){var r=bulbs[i];if(!r)continue;float filament=powered?SurvivalFilament(Time.time,i,minimum):Filament(Time.time,i);float glow=!watch.State.Scare.Dark&&Powered(i,powered)?filament*(i==0?1.6f:survival?survival.poweredBulbGlow:.65f):0;
                 // One short, local bulb pop during the witnessed turn; this is
                 // emissive only, not a realtime light or a repeating flash.

@@ -10,9 +10,9 @@ namespace LighthouseKeepers.Core
         [Range(0,1)] public float pumpWarningFraction = .60f;
         [Range(0,1)] public float pumpSafeFraction = .22f;
         [Min(.5f)] public float companionPumpCycleSeconds = 1.6f;
-        [Min(.5f)] public float routeSpacingM = 1.8f;
-        [Min(2)] public float routeVisibleM = 16f;
-        [Min(.1f)] public float routeRefreshSeconds = .5f;
+        [Min(0)] public float poweredTowerFillIntensity = 12f;
+        [Min(1)] public float poweredTowerFillRange = 8f;
+        [Range(0,.1f)] public float poweredTowerSurfaceGlow = .045f;
         // Floor 2, away from the stairs and both generator operating positions.
         public Vector3 pumpPosition = new Vector3(2.007518f,4.35f,-2.867032f);
         public float pumpYaw = -35f;

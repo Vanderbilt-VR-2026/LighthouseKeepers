@@ -102,7 +102,7 @@ namespace LighthouseKeepers.WatchDemo
                 var colour=baseColours[i]*illumination;colour.a=baseColours[i].a;materials[i].SetColor("_BaseColor",colour);
                 if(materials[i].HasProperty("_EmissionColor"))
                 {
-                    float lift=roomPowered?(roomGlow+(survival?survival.poweredBulbSurfaceGlow*(bulbProximity[i]/4f):0))*filament:0;
+                    float lift=roomPowered?(rooms[i]==0?roomGlow:FinalTouchesTuning.Current.poweredTowerSurfaceGlow)*filament:0;
                     materials[i].SetColor("_EmissionColor",baseColours[i]*lift);
                 }
             }

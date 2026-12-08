@@ -217,7 +217,7 @@ namespace LighthouseKeepers.Net
         {
             if(pose==1||pose==2||pose==4){grip=Mathf.Max(grip,.85f);trigger=Mathf.Max(trigger,.85f);}
             if(pose==3)trigger=Mathf.Max(trigger,.85f);
-            return new Vector3(grip,trigger,Mathf.Max(trigger,grip)*.65f);
+            return new Vector3(grip,trigger,trigger*.65f); // Free grip leaves the thumb and index extended, matching the local pointing hand.
         }
         void Aim(int bone,int end,float maxStretch)
         {

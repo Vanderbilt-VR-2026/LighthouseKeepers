@@ -18,8 +18,8 @@ MonoBehaviour:
   pumpWarningFraction: 0.6
   pumpSafeFraction: 0.22
   companionPumpCycleSeconds: 1.6
-  routeSpacingM: 1.8
-  routeVisibleM: 16
-  routeRefreshSeconds: 0.5
+  poweredTowerFillIntensity: 12
+  poweredTowerFillRange: 8
+  poweredTowerSurfaceGlow: 0.045
   pumpPosition: {x: 2.007518, y: 4.35, z: -2.867032}
   pumpYaw: -35
