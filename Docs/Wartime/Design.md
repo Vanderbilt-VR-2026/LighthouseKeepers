@@ -29,3 +29,13 @@ Original game meshes will use the broad silhouette of the single naval Oerlikon 
 ## Acceptance
 
 Test each feature before starting the next. Check flag-off restoration, malformed/stale commands, two-player role swapping, release/regrip, solo assistance, retry/day transitions and late snapshots. Inspect actual scene captures. Build IL2CPP ARM64, validate packaged protocol/assets, install without launching and provide headset steps. Compilation, Editor tests, transport tests, installation and actual headset acceptance are separate evidence.
+
+## Final readability pass
+
+The deck battery practical borrows the existing one-room working light slot while the keeper is outside on Floor 4; it does not add a fourth dynamic light. Its priority prevents two bright helmet spots from excluding it from the per-object light list. The sight rings are offset above/beside the drum. Searchlight illumination uses the existing ocean shader, and the signal uses the existing sea/hull surfaces, without shadow maps or camera textures.
+
+Opening prompts fit two lines, unrelated station highlights remain quiet during the lesson, and the ten-second recall checks actual work/floor progress rather than continually allocating a string each frame. A first mine cannot hit the ship. Later waves are bounded to six slots, one wave per watch, and stay outside the normal repair stretches.
+
+Scoring: ship 100, mine 10, watch 50, all adjustable in WartimeTuning. Ship masks and dawn callbacks are deduplicated. Local best persists; host-owned run totals are the crew's shared record. The House board replaces its old footer with compact totals rather than growing beyond its physical surface.
+
+The opening preserves unfinished learning: after an outer-channel explosion, a crew still learning the mine returns to its current gun/searchlight instruction. It is sent downstairs only after that lesson. Held-station guidance follows a role exchange. Both arrival capsules were checked against the actual gallery geometry and moved back from the handles. A separate canopy shader makes the flare-lit fabric visible through the night fog; it adds no dynamic light.

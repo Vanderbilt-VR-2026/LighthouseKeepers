@@ -19,7 +19,7 @@ namespace LighthouseKeepers.Core
   public float battleCueSeconds=30,musicFadeSeconds=4;
   public float mountYaw=-65,yawRange=65;
   public Vector3 gunMount=new(-3.40f,9.93f,2.10f),searchMount=new(-1.65f,9.93f,3.65f);
-  public Vector3 gunSpawn=new(-2.95f,9.97f,1.90f),searchSpawn=new(-1.35f,9.97f,3.12f);
+  public Vector3 gunSpawn=new(-2.70f,9.97f,1.78f),searchSpawn=new(-1.27f,9.97f,2.87f);
   public Vector3 city=new(-160,2,150);
   public int Flags=>(coldOpen?1:0)|(minesAndGun?2:0)|(submarineAttack?4:0)|(parachuteFlare?8:0)|(survivalScore?16:0);
   public const string Preference="LK.WartimePreview";

@@ -55,7 +55,14 @@ namespace LighthouseKeepers.WatchDemo
             if(!watch||watch.State==null||block==null)return;
             bool powered=watch.State.HasPower(LighthouseKeepers.Core.PowerCircuit.Lights);var scare=watch.State.Scare;var t=HorrorTuning.Current;var survival=watch.State.Survival&&powered?SurvivalTuning.Current:null;var immersion=watch.State.Immersion;
             float minimum=immersion?immersion.poweredRoomFlickerMinimum:.8f;
-            if(roomLight&&head){int room=Room(head.position);var polish=LighthouseKeepers.Core.FinalTouchesTuning.Current;roomLight.transform.position=FillPosition(room);roomLight.range=room==0?(immersion?immersion.poweredRoomLightRange:12f):polish.poweredTowerFillRange;roomLight.intensity=(room==0?(immersion?immersion.poweredRoomLightIntensity*immersion.poweredHouseLightScale:12f):polish.poweredTowerFillIntensity)*SurvivalFilament(Time.time,room,minimum);roomLight.enabled=powered&&!watch.State.Failed&&!watch.Sleeping;}
+            if(roomLight&&head){roomLight.renderMode=LightRenderMode.Auto;int room=Room(head.position);var polish=LighthouseKeepers.Core.FinalTouchesTuning.Current;roomLight.transform.position=FillPosition(room);roomLight.range=room==0?(immersion?immersion.poweredRoomLightRange:12f):polish.poweredTowerFillRange;roomLight.intensity=(room==0?(immersion?immersion.poweredRoomLightIntensity*immersion.poweredHouseLightScale:12f):polish.poweredTowerFillIntensity)*SurvivalFilament(Time.time,room,minimum);roomLight.enabled=powered&&!watch.State.Failed&&!watch.Sleeping;
+                // The gallery battery fixture borrows this same one-light pool.
+                // It remains readable in the outage without adding another light.
+                if(watch.War&&watch.War.Frame.Has(2)&&room==4&&new Vector2(head.position.x,head.position.z).magnitude>2.9f&&!watch.Sleeping&&!watch.State.Failed){
+                    var war=LighthouseKeepers.Core.WartimeTuning.Current;bool atGun=Vector3.Distance(head.position,war.gunSpawn)<Vector3.Distance(head.position,war.searchSpawn);
+                    roomLight.transform.position=(atGun?war.gunMount:war.searchMount)+new Vector3(.26f,1.46f,-.22f);roomLight.range=3;roomLight.intensity=1.6f;roomLight.renderMode=LightRenderMode.ForcePixel;roomLight.enabled=true;
+                }
+            }
             for(int i=0;i<bulbs.Count;i++){var r=bulbs[i];if(!r)continue;float filament=powered?SurvivalFilament(Time.time,i,minimum):Filament(Time.time,i);float glow=!watch.State.Scare.Dark&&Powered(i,powered)?filament*(i==0?1.6f:survival?survival.poweredBulbGlow:.65f):0;
                 // One short, local bulb pop during the witnessed turn; this is
                 // emissive only, not a realtime light or a repeating flash.

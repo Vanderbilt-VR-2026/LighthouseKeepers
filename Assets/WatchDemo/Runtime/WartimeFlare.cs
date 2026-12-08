@@ -5,8 +5,8 @@ namespace LighthouseKeepers.WatchDemo {
   public static void Create(WartimeDirector d){var v=new GameObject("White parachute signal over the sea").AddComponent<WartimeFlare>();v.transform.SetParent(d.transform,false);v.owner=d;v.Build();}
   void Build(){
    rig=new GameObject("Drifting parachute").transform;rig.SetParent(transform,false);canopy=new GameObject("Cloth canopy and eight suspension lines").transform;canopy.SetParent(rig,false);canopy.localPosition=Vector3.up*2;
-   fabric=new Material(Shader.Find("Universal Render Pipeline/Unlit"));fabric.SetColor("_BaseColor",new Color(.65f,.71f,.68f));fabric.SetFloat("_Smoothness",.05f);fabric.EnableKeyword("_EMISSION");fabric.SetColor("_EmissionColor",new Color(.20f,.23f,.19f));fabric.SetInt("_Cull",0);
-   rope=new Material(Shader.Find("Universal Render Pipeline/Unlit"));rope.SetColor("_BaseColor",new Color(.60f,.65f,.57f));
+   fabric=new Material(Resources.Load<Shader>("WartimeCanopy"));fabric.SetColor("_BaseColor",new Color(.82f,.85f,.73f));
+   rope=new Material(fabric);rope.SetColor("_BaseColor",new Color(.60f,.65f,.57f));
    light=new Material(Resources.Load<Shader>("WartimeGlow"));light.SetColor("_BaseColor",new Color(.95f,1,.85f,.85f));
    const int rings=7,segments=24;var vertices=new Vector3[(rings+1)*(segments+1)];var uv=new Vector2[vertices.Length];var triangles=new int[rings*segments*6];
    for(int r=0;r<=rings;r++)for(int i=0;i<=segments;i++){float a=i*Mathf.PI*2/segments,b=r*Mathf.PI*.5f/rings;vertices[r*(segments+1)+i]=new Vector3(Mathf.Cos(a)*Mathf.Sin(b)*2.4f,Mathf.Cos(b)*1.2f,Mathf.Sin(a)*Mathf.Sin(b)*2.4f);uv[r*(segments+1)+i]=new Vector2((float)i/segments,(float)r/rings);if(r<rings&&i<segments){int k=(r*segments+i)*6,j=r*(segments+1)+i;triangles[k]=j;triangles[k+1]=j+1;triangles[k+2]=j+segments+1;triangles[k+3]=j+1;triangles[k+4]=j+segments+2;triangles[k+5]=j+segments+1;}}

@@ -45,9 +45,9 @@ namespace LighthouseKeepers.Net.Tests
    var guest=New(2);Call(guest,"SetRemoteReplica",true);Assert.True((bool)Call(guest,"ApplyRemote",Call(host,"Capture",.02f)));
    var copy=Get<object>(guest,"Director");Assert.AreEqual(Get<object>(director,"First").ToString(),Get<object>(copy,"First").ToString());Assert.AreEqual(Get<object>(director,"Second").ToString(),Get<object>(copy,"Second").ToString());
   }
-  [Test]public void FloodIsOnlyLossAndRetryStartsANewRun(){var s=New(2);Call(s,"EngageWatch");Call(s,"Tick",900d);Assert.False(Get<bool>(s,"Failed"));Assert.AreEqual(0,Get<float>(s,"TimeDanger"));Call(s,"ObserveSea",1,new Vector3(30,-1,0),0,Vector3.zero,11f);Assert.False(Get<bool>(s,"Failed"));Call(s,"ObserveWater",10d,1f);Assert.True(Get<bool>(s,"Failed"));Call(s,"Retry");Assert.False(Get<bool>(s,"Failed"));Assert.AreEqual(1,Get<int>(s,"Day"));Assert.True(Get<bool>(s,"SurvivalPractice"));Assert.AreEqual(0d,Get<double>(s,"Elapsed"));}
+  [Test]public void FloodIsOnlyLossAndRetryStartsANewRun(){var s=New(2);Call(s,"EngageWatch");Call(s,"Tick",900d);Assert.False(Get<bool>(s,"Failed"));Assert.AreEqual(0,Get<float>(s,"TimeDanger"));Call(s,"ObserveSea",1,new Vector3(30,-1,0),0,Vector3.zero,11f);Assert.False(Get<bool>(s,"Failed"));Call(s,"ObserveWater",(double)Resources.Load<S4Tuning>("S4Tuning").failWaterSustainSeconds+.1d,1f);Assert.True(Get<bool>(s,"Failed"));Call(s,"Retry");Assert.False(Get<bool>(s,"Failed"));Assert.AreEqual(1,Get<int>(s,"Day"));Assert.True(Get<bool>(s,"SurvivalPractice"));Assert.AreEqual(0d,Get<double>(s,"Elapsed"));}
   [Test]public void HostFloodResultAndNewRunReplicateToGuest(){
-   var host=New(4);Call(host,"SetKeeperCount",2);Call(host,"EngageWatch");Call(host,"ObserveWater",10d,1f);Assert.True(Get<bool>(host,"Failed"));
+   var host=New(4);Call(host,"SetKeeperCount",2);Call(host,"EngageWatch");Call(host,"ObserveWater",(double)Resources.Load<S4Tuning>("S4Tuning").failWaterSustainSeconds+.1d,1f);Assert.True(Get<bool>(host,"Failed"));
    var guest=New(4);Call(guest,"SetRemoteReplica",true);Assert.True((bool)Call(guest,"ApplyRemote",Call(host,"Capture",.55f)));Assert.True(Get<bool>(guest,"Failed"));Assert.AreEqual(4,Get<int>(guest,"Day"));
    Call(host,"Retry");Assert.AreEqual(1,Get<int>(host,"Day"));Assert.False(Get<bool>(host,"Failed"));
    Assert.True((bool)Call(guest,"ApplyRemote",Call(host,"Capture",.02f)));Assert.AreEqual(1,Get<int>(guest,"Day"));Assert.False(Get<bool>(guest,"Failed"));Assert.True(Get<bool>(guest,"SurvivalPractice"));
@@ -94,7 +94,14 @@ namespace LighthouseKeepers.Net.Tests
    Assert.False(Get<bool>(s,"Failed"));Assert.False(Get<bool>(s,"Complete"));Assert.False((bool)Call(s,"Sleep"));Assert.AreEqual(oil,Call(lamps,"Oil",0));
    var guest=New(3);Call(guest,"SetRemoteReplica",true);Assert.True((bool)Call(guest,"ApplyRemote",Call(s,"Capture",.22f)));Assert.True(Get<bool>(guest,"SurvivalPractice"));
    Prepare(s);Pass(s);Assert.True((bool)Call(s,"Sleep"));Assert.AreEqual(2,Get<int>(s,"Day"));Assert.False(Get<bool>(s,"SurvivalPractice"));
-   Call(s,"EngageWatch");Call(s,"ObserveWater",10d,1f);Assert.True(Get<bool>(s,"Failed"),"The next day restores real flood-loss pressure");
+   Call(s,"EngageWatch");Call(s,"ObserveWater",(double)Resources.Load<S4Tuning>("S4Tuning").failWaterSustainSeconds+.1d,1f);Assert.True(Get<bool>(s,"Failed"),"The next day restores real flood-loss pressure");
+  }
+  [Test]public void WartimeStrikeMakesTheRunningDayOneEngineARealCooperativeRepair(){
+   var s=New();Call(s,"SetKeeperCount",2);Call(s,"EngageWatch");Call(Get<object>(s,"Engine"),"Reset",.8f,0f,false);
+   Assert.AreEqual("Off",Get<object>(s,"Power").ToString());Assert.False((bool)Call(s,"IsDone","STN_GENERATOR"));
+   var d=Get<object>(s,"Director");Call(d,"Tick",12f,1,new Vector3(0,4.9f,0),2,new Vector3(1,4.9f,0),false);
+   Assert.That(new[]{Get<object>(d,"First").ToString(),Get<object>(d,"Second").ToString()},Does.Contain("HoldStarterAssist"));
+   Prepare(s);Pass(s);Assert.True(Get<bool>(s,"Complete"));Assert.True((bool)Call(s,"Sleep"));Assert.AreEqual(2,Get<int>(s,"Day"));
   }
   [Test]public void CampaignRetainsTutorialAndHorror(){var a=New(1,KeeperGameMode.Campaign);Assert.True(Get<bool>(a,"Tutorial"));var b=New(2,KeeperGameMode.Campaign);Assert.NotNull(Get<object>(b,"Drowned"));}
  }

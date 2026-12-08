@@ -13,7 +13,7 @@ namespace LighthouseKeepers.WatchDemo
   }
   void Build()
   {
-   beamMat=new Material(Resources.Load<Shader>("S4BeaconBeam"));beamMat.SetColor("_BaseColor",new Color(.72f,.85f,1,.035f));
+   beamMat=new Material(Resources.Load<Shader>("S4BeaconBeam"));beamMat.SetColor("_BaseColor",new Color(.72f,.85f,1,.010f));
    flashMat=new Material(Resources.Load<Shader>("FlareGlow"));flashMat.SetColor("_BaseColor",new Color(1,.75f,.35f,1));cone=Cone(200,15);
    for(int i=0;i<3;i++){
     var b=new GameObject("City cloud searchlight "+i);b.transform.SetParent(transform,false);b.transform.position=WartimeTuning.Current.city+Vector3.right*(i-1)*24;b.AddComponent<MeshFilter>().sharedMesh=cone;b.AddComponent<MeshRenderer>().sharedMaterial=beamMat;sweeps[i]=b.transform;

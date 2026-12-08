@@ -1,4 +1,12 @@
-# Active checkpoint — Final Touches v67 delivered
+# Active checkpoint — Wartime opening v68 verification
+
+[PR #153](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/153), branch `wartime-opening`, is stacked on Final Touches #152. All five features are implemented: gallery strike, gun/searchlight/mines, outer-channel tanker attack, shared parachute flare and crew score. The safe first mine, typed one-action prompts, ten-second idle recall and quiet unrelated tools protect first-time learning. [Design](../Wartime/Design.md) · [Headset test](../Wartime/HeadsetTest.md) · [Evidence](../Verification/Wartime/README.md).
+
+105 Edit Mode checks pass, including unchanged Quest baseline 3/3. Actual-Lab Play Mode and live two-Editor Photon checks pass; staged poses are not headset acceptance. Final source is being prepared for the v68 Android build/install. Both peers will require **LK-WARTIME1 / LK-Lab-Coop-v68**. No main merge, no self-approval, no automatic game launch. Stable `stable-before-wow` v66 and delivered Final Touches v67 remain available; the root Storm Watch experiment and graded Sprint 5 remain separate.
+
+---
+
+# Previous checkpoint — Final Touches v67 delivered
 
 [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152) is updated, built and installed on the connected Quest without launch. [Download](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-finishing-pass-2026-12-08/LighthouseKeepers-Finishing-Pass.apk) · [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-finishing-pass-2026-12-08). Both peers need **LK-FINAL-TOUCHES4 / LK-Lab-Coop-v67**.
 

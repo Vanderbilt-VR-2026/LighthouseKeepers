@@ -42,7 +42,7 @@ for x in [-.21,.21]:
  cyl('Cross grip',(x-.068,0,-.42),(x+.068,0,-.42),.022,rubber,20)
  box('Shoulder support',(x,-.06,-.50),(.09,.07,.19),steel);box('Shoulder pad',(x,-.055,-.60),(.105,.095,.035),rubber)
 for z,r in [(1,.06),(.30,.09)]:
- cyl('Sight stalk',(0,.13,z),(0,.29,z),.007,edge);torus('Ring sight',(0,.31,z),r,.005,brass)
+ cyl('Offset sight bracket',(0,.13,z),(-.28,.13,z),.008,edge);cyl('Sight stalk',(-.28,.13,z),(-.28,.53,z),.007,edge);torus('Ring sight',(-.28,.55,z),r,.005,brass)
 for x in [-.105,.105]:
  for z in [-.06,.13,.32]:cyl('Receiver rivet',(x-.008,.06,z),(x+.008,.06,z),.012,brass,8)
 export('DeckGunBody');clear()

@@ -49,7 +49,7 @@ Shader "LighthouseKeepers/Storm Ocean Waves" {
  float _ShoreFalloff,_ShoreAmplitude,_CalmStart,_CalmEnd,_CalmAmplitude,_FadeStart,_FadeEnd,_RingRatio;
  CBUFFER_END
  // Globals written by StormSeascape (all default to 0 when absent).
- float4 _LK_WarFire,_LK_WarFlare;
+ float4 _LK_WarFire,_LK_WarFlare,_LK_SearchPos,_LK_SearchDir;
  float _LK_OceanWaves,_LK_StormIntensity,_LK_Lightning,_LK_CoastalSurge;
  float4 _LK_LightningDir,_LK_BeamPos,_LK_BeamDir; // BeamPos.w=intensity 0..1, BeamDir.w=cos(half angle)
  struct A {float4 positionOS:POSITION;UNITY_VERTEX_INPUT_INSTANCE_ID};
@@ -142,6 +142,10 @@ Shader "LighthouseKeepers/Storm Ocean Waves" {
    float3 h=normalize(l+v);half spec=pow(saturate(dot(n,h)),96);
    col+=half3(1,0.6,0.25)*reach*(0.08*saturate(dot(n,l))+spec*3);
   }
+  float3 searchRay=i.world-_LK_SearchPos.xyz;float searchDistance=length(searchRay);
+  half searchCone=smoothstep(_LK_SearchDir.w,min(.999,_LK_SearchDir.w+.008),dot(searchRay/max(.01,searchDistance),_LK_SearchDir.xyz));
+  half searchReach=searchCone*saturate((150-searchDistance)/40)*_LK_SearchPos.w;
+  col+=half3(.09,.12,.14)*searchReach*(.4+.6*saturate(n.y));
   float3 fireRay=_LK_WarFire.xyz-i.world;half fire=saturate(1-dot(fireRay,fireRay)/3600)*_LK_WarFire.w;col+=half3(.18,.052,.008)*fire*(.2+.8*pow(saturate(dot(n,normalize(normalize(fireRay+1e-4)+v))),12));
   // Faint moonless sky sheen gives distant crests some sparkle without a light source.
   float3 hs=normalize(float3(0.3,0.9,0.3)+v);col+=pow(saturate(dot(n,hs)),180)*0.025*(1+3*lightning);
