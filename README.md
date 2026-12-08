@@ -1,6 +1,6 @@
 # Lighthouse Keepers
 
-> **Final Touches test build:** [Download v67 APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-finishing-pass-2026-12-08/LighthouseKeepers-Finishing-Pass.apk) · [Changes and eight-step headset check](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-finishing-pass-2026-12-08). Install this preview on **both** Quests. It adds the finished beacon, grips, headlamp controls, bedroom and lobby polish to the shared pump/door/crew work. The Sprint 5 download below remains the graded submission.
+> **Final Touches test build:** [Download v69 APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-cleanup-v69-2026-12-08/LighthouseKeepers-FinalTouches-v69.apk) · [Changes and six-step headset check](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-cleanup-v69-2026-12-08). Install this preview on **both** Quests. It starts in the House with powered Day 1 pipe repair, keeps the improved beacon and bunk details, adds lighthouse stores, fixes the Floor 4 microphone grip and widens the helmet beam. The wartime experiment is archived. The Sprint 5 download below remains the graded submission.
 
 **Sprint 5 final submission · Meta Quest 3 · 1–2 players**
 
