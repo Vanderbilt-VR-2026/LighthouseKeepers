@@ -18,7 +18,7 @@ using LighthouseKeepers.Gameplay.Interaction;
 
 namespace LighthouseKeepers.Net.Tests
 {
- public sealed class FinalTouchesPlayTests
+ public sealed partial class FinalTouchesPlayTests
  {
   const BindingFlags Flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
   Component view,pump,helper;object state;XROrigin rig;KeeperGameMode priorMode;CrewDuty priorDuty;
@@ -337,7 +337,7 @@ namespace LighthouseKeepers.Net.Tests
   static void Capture(string name,Vector3 position,Vector3 target)
   {
    if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)return;
-   string folder=Path.GetFullPath((name.StartsWith("fitted-")||name.StartsWith("finish-"))?"Docs/Verification/FinalTouches/GripLobby":"Docs/Verification/FinalTouches/CrewPolish");Directory.CreateDirectory(folder);
+   string folder=Path.GetFullPath(name.StartsWith("cleanup-")?"Docs/Verification/FinalTouches/Cleanup":(name.StartsWith("fitted-")||name.StartsWith("finish-"))?"Docs/Verification/FinalTouches/GripLobby":"Docs/Verification/FinalTouches/CrewPolish");Directory.CreateDirectory(folder);
    var go=new GameObject("Final touches verification camera");var camera=go.AddComponent<Camera>();camera.CopyFrom(Camera.main);camera.enabled=false;camera.stereoTargetEye=StereoTargetEyeMask.None;camera.fieldOfView=58;camera.nearClipPlane=.025f;
    camera.transform.SetPositionAndRotation(position,Quaternion.LookRotation(target-position));
    // View from the keeper's actual headlamp, not from an unlit third-person camera.

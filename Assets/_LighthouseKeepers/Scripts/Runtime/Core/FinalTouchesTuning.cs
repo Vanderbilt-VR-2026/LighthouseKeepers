@@ -33,6 +33,9 @@ namespace LighthouseKeepers.Core
         [Min(120)] public float beaconReachM=280f;
         [Range(.006f,.02f)] public float fuelStreamWidthM=.012f;
         [Range(4,30)] public float fuelDropletsPerSecond=18f;
+        [Header("Helmet beam coverage")]
+        [Range(1,1.5f)] public float headlampBeamScale=1.2f;
+        [Range(1,1.3f)] public float headlampRangeScale=1.1f;
         static FinalTouchesTuning current;
         public static FinalTouchesTuning Current
         {

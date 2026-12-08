@@ -29,7 +29,11 @@ namespace LighthouseKeepers.WatchDemo
   {
    settings=s;clips=new[]{Resources.Load<AudioClip>("AudioPass/calm"),Resources.Load<AudioClip>("AudioPass/tension"),Resources.Load<AudioClip>("AudioPass/crisis")};
    bool survival=lobby||watch&&watch.State.Survival;survivalScore=survival;
-   if(survival)clips[0]=Resources.Load<AudioClip>("Aether/calm-watch")??clips[0];
+   if(survival){
+    clips[0]=Resources.Load<AudioClip>("Aether/calm-watch")??clips[0];
+    var pressure=Resources.Load<AudioClip>("WatchMusic/pressure");
+    if(pressure)clips[1]=clips[2]=pressure;
+   }
    fadeDuration=s.crossfadeSeconds;
    if(s.demoSoundtrack&&!survival)for(int i=0;i<3;i++)clips[i]=Resources.Load<AudioClip>("DemoHorror/"+new[]{"calm","tension","crisis"}[i])??clips[i];
    drownedScore=s.demoSoundtrack?clips[2]:Resources.Load<AudioClip>("S5Audio/DrownedHorror/score");
@@ -89,16 +93,17 @@ namespace LighthouseKeepers.WatchDemo
   }
   void Transition(int next,double at,float age)
   {
-   if(!clips[next]&&!continuous)return;fadeDuration=survivalScore?(next==2?settings.crisisCrossfadeSeconds:settings.calmCrossfadeSeconds):settings.crossfadeSeconds;mode=next;since=at;if(!horrorDeck){SetDeck(clips[next],age);fadeAge=age;}
+   if(!clips[next]&&!continuous)return;fadeDuration=survivalScore?(next==2?settings.crisisCrossfadeSeconds:settings.calmCrossfadeSeconds):settings.crossfadeSeconds;mode=next;since=at;
+   if(!horrorDeck){bool unchanged=deck[active].clip==clips[next]&&deck[active].isPlaying;SetDeck(clips[next],age);if(!unchanged)fadeAge=age;}
   }
-  float Gain(AudioClip clip)=>survivalScore&&clip==clips[0]?settings.calmWatchVolume:settings.musicVolume;
+  float Gain(AudioClip clip)=>survivalScore?(clip==clips[0]?settings.calmWatchVolume:settings.survivalPressureVolume):settings.musicVolume;
   void SetDeck(AudioClip clip,float age)
   {
    if(continuous){if(!deck[0].isPlaying){deck[0].time=age%mainLoop.length;deck[0].Play();}return;}if(!clip)return;
    if(deck[active].clip==clip&&deck[active].isPlaying)return;
    if(survivalScore&&deck[active].clip==clips[0])calmCursor=deck[active].time;
    active=1-active;var a=deck[active];a.Stop();a.clip=clip;
-   a.time=survivalScore&&clip==clips[0]?calmCursor%clip.length:age%clip.length;a.volume=0;a.Play();fadeAge=0;
+   a.time=survivalScore?(clip==clips[0]?calmCursor%clip.length:(settings.survivalPressureCueSeconds+age)%clip.length):age%clip.length;a.volume=0;a.Play();fadeAge=0;
   }
   // The second existing deck is the five-second accent, never another looping song.
   public bool RequestAccent(double eventAge=0)

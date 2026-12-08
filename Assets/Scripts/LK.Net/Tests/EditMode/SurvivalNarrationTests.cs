@@ -14,7 +14,7 @@ namespace LighthouseKeepers.Net.Tests
   static object Call(object target,string name,params object[] args)=>target.GetType().GetMethod(name,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).Invoke(target,args);
   static V Get<V>(object target,string name)=>(V)target.GetType().GetProperty(name).GetValue(target);
   static void Field(object target,string name,object value)=>target.GetType().GetField(name,Private).SetValue(target,value);
-  GameObject hostRoot,guestRoot;Component hostRadio,guestRadio;object host,guest;AudioClip noise;
+  bool priorTypedOnly;GameObject hostRoot,guestRoot;Component hostRadio,guestRadio;object host,guest;AudioClip noise;
   object NewState(KeeperGameMode mode)
   {
    var catalog=Resources.Load("M3Campaign");var days=catalog.GetType().GetField("nights").GetValue(catalog);
@@ -31,12 +31,14 @@ namespace LighthouseKeepers.Net.Tests
   }
   [SetUp] public void Setup()
   {
+   priorTypedOnly=AudioPassSettings.Current.survivalTypedOnly;AudioPassSettings.Current.survivalTypedOnly=false; // Legacy recordings are opt-in.
    EditorUtility.audioMasterMute=true;noise=AudioClip.Create("muted test noise",2400,1,24000,false);
    host=NewState(KeeperGameMode.Survival);guest=NewState(KeeperGameMode.Survival);Call(guest,"SetRemoteReplica",true);
    hostRadio=Rig("host",host,out hostRoot);guestRadio=Rig("guest",guest,out guestRoot);
   }
   [TearDown] public void Cleanup()
   {
+   AudioPassSettings.Current.survivalTypedOnly=priorTypedOnly;
    foreach(var radio in new[]{hostRadio,guestRadio})if(radio)Field(radio,"belt",null);
    if(hostRoot)UnityEngine.Object.DestroyImmediate(hostRoot);if(guestRoot)UnityEngine.Object.DestroyImmediate(guestRoot);
    if(noise)UnityEngine.Object.DestroyImmediate(noise);Call(host,"DisposeSurvival");Call(guest,"DisposeSurvival");

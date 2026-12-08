@@ -103,6 +103,7 @@ namespace LighthouseKeepers.WatchDemo
                 if(state.Immersion.physicalGuidance){clock.gameObject.SetActive(false);bedPrompt.gameObject.SetActive(false);repairPrompt.gameObject.SetActive(false);}
                 BunkPlacement.Apply(bed);
                 Bunks=KeeperBunks.Create(this,bed,head);
+                LighthouseRoomDetails.Create(this);
                 immersionWorld=ImmersionWorld.Create(this,head,bed,board,wrench.transform,pipeRepair,generator,radio,beacon);
                 if(state.Immersion.logbook)logbook=ImmersionLogbook.Create(head,transform);
             }

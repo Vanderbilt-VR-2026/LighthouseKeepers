@@ -17,7 +17,7 @@ namespace LighthouseKeepers.Net.Tests
 {
  public sealed class SurvivalNarrationPlayTests
  {
-  bool hadBriefing;int priorBriefing;KeeperGameMode priorMode;
+  bool priorTypedOnly;bool hadBriefing;int priorBriefing;KeeperGameMode priorMode;
   static object Call(object o,string method,params object[] args)=>o.GetType().GetMethod(method,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).Invoke(o,args);
   static T Get<T>(object o,string name)=>(T)o.GetType().GetProperty(name).GetValue(o);
   static Component Find(string type){foreach(var m in UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))if(m.GetType().Name==type)return m;return null;}
@@ -25,9 +25,10 @@ namespace LighthouseKeepers.Net.Tests
 #if UNITY_EDITOR
    UnityEditor.EditorUtility.audioMasterMute=true;
 #endif
+   priorTypedOnly=AudioPassSettings.Current.survivalTypedOnly;AudioPassSettings.Current.survivalTypedOnly=false; // Exercise the retained opt-in recorded mode.
    hadBriefing=PlayerPrefs.HasKey(CrewBriefing.Preference);priorBriefing=PlayerPrefs.GetInt(CrewBriefing.Preference);priorMode=WatchModeSelection.Selected;yield return null;
   }
-  [UnityTearDown] public IEnumerator Cleanup(){if(hadBriefing)PlayerPrefs.SetInt(CrewBriefing.Preference,priorBriefing);else PlayerPrefs.DeleteKey(CrewBriefing.Preference);PlayerPrefs.Save();WatchModeSelection.Selected=priorMode;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;yield return null;}
+  [UnityTearDown] public IEnumerator Cleanup(){AudioPassSettings.Current.survivalTypedOnly=priorTypedOnly;if(hadBriefing)PlayerPrefs.SetInt(CrewBriefing.Preference,priorBriefing);else PlayerPrefs.DeleteKey(CrewBriefing.Preference);PlayerPrefs.Save();WatchModeSelection.Selected=priorMode;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;yield return null;}
   [UnityTest] public IEnumerator FloodWarningStaysVisibleWithTheMatchingRecordedWarning()
   {
 #if UNITY_EDITOR

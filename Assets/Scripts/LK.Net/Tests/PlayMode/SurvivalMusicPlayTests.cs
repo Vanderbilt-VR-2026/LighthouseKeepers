@@ -15,7 +15,7 @@ namespace LighthouseKeepers.Net.Tests
   static object Get(object x,string name)=>x.GetType().GetProperty(name).GetValue(x);
   static object Call(object x,string name,params object[] args)=>x.GetType().GetMethod(name,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).Invoke(x,args);
 
-  [UnityTest] public IEnumerator AetherIsCalmAndPressureUsesTheExistingNonHorrorScore()
+  [UnityTest] public IEnumerator AetherResumesAndPressureUsesTheNewTrackWithoutRestarting()
   {
 #if UNITY_EDITOR
    UnityEditor.EditorUtility.audioMasterMute=true;
@@ -27,7 +27,7 @@ namespace LighthouseKeepers.Net.Tests
     var music=Find("AdaptiveMusic");Assert.AreEqual("calm-watch",Get(music,"MainClip"));
     var flags=BindingFlags.Instance|BindingFlags.NonPublic;var type=music.GetType();
     var clips=(AudioClip[])type.GetField("clips",flags).GetValue(music);
-    Assert.AreEqual("tension",clips[1].name);Assert.AreEqual("crisis",clips[2].name);
+    Assert.AreEqual("pressure",clips[1].name);Assert.AreSame(clips[1],clips[2]);
     Assert.Greater(clips[0].length,500);Assert.AreEqual(AudioClipLoadType.Streaming,clips[0].loadType);
     var choose=type.GetMethod("ChooseSurvival");
     Assert.AreEqual(0,choose.Invoke(null,new object[]{.2f,false,false,.58f,.80f}));
@@ -39,6 +39,13 @@ namespace LighthouseKeepers.Net.Tests
     int active=(int)type.GetField("active",flags).GetValue(music);deck[active].time=70;
     Call(music,"Transition",1,0d,0f);yield return null;
     Assert.Greater((float)type.GetField("calmCursor",flags).GetValue(music),69,"Keep the position in the calm song.");
+    active=(int)type.GetField("active",flags).GetValue(music);
+    Assert.That(deck[active].time,Is.InRange(30f,31f),"Pressure enters at the requested 30-second cue.");
+    type.GetField("fadeAge",flags).SetValue(music,4f);float cursor=deck[active].time;
+    Call(music,"Transition",2,0d,0f);yield return null;
+    Assert.AreEqual(active,(int)type.GetField("active",flags).GetValue(music));
+    Assert.GreaterOrEqual((float)type.GetField("fadeAge",flags).GetValue(music),4f,"Pressure to crisis keeps the same playing deck, without a second fade to silence.");
+    Assert.GreaterOrEqual(deck[active].time,cursor);
     Call(music,"Transition",0,0d,0f);yield return null;
     active=(int)type.GetField("active",flags).GetValue(music);Assert.Greater(deck[active].time,69,"Resume after the danger, instead of repeating the intro.");
    }finally{WatchModeSelection.Selected=previous;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=previousDay;}

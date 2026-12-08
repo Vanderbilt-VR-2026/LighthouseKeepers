@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "host": {
+    "online": true,
+    "code": "26DX6S",
+    "players": 2,
+    "duty": 2,
+    "ready": true
+  },
+  "guest": {
+    "online": true,
+    "code": "26DX6S",
+    "players": 2,
+    "duty": 1,
+    "ready": true
+  },
+  "hostPoses": [
+    {
+      "actor": 2,
+      "pose": 6,
+      "lamp": 1
+    },
+    {
+      "actor": 3,
+      "pose": 6,
+      "lamp": 1
+    }
+  ],
+  "guestPoses": [
+    {
+      "actor": 3,
+      "pose": 6,
+      "lamp": 1
+    },
+    {
+      "actor": 2,
+      "pose": 6,
+      "lamp": 1
+    }
+  ],
+  "scope": "Live two-Editor Photon join, clean role cards, requested/accepted role swap, watch launch and new wheel pose 6 and manual headlamp On round-trip. Not a natural two-headset test."
+}

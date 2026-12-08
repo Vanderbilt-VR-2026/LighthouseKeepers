@@ -14,6 +14,9 @@ namespace LighthouseKeepers.Core
   public float[] barSeconds={3.3436735f,1.6718367f,3.3436735f};
   [Range(0,1)]public float musicVolume=.23f,lobbyVolume=.025f,stingVolume=.45f;
   [Header("Calm Survival score")]
+  public bool survivalTypedOnly=true;
+  [Range(0,1)] public float survivalPressureVolume=.18f;
+  [Min(0)] public float survivalPressureCueSeconds=30;
   [Range(0,1)] public float calmWatchVolume=.32f,calmLobbyVolume=.20f;
   [Min(.1f)] public float calmCrossfadeSeconds=4f,crisisCrossfadeSeconds=.8f;
   [Range(0,1)] public float pressureWaterFraction=.58f,crisisWaterFraction=.80f;

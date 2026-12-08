@@ -79,7 +79,8 @@ namespace LighthouseKeepers.WatchDemo
             if(!watch||watch.State==null||!head||!local||!partner)return;
             var s=watch.State; var tune=s.Sprint5; if(!tune){local.enabled=partner.enabled=false;return;}
             var horror=HorrorTuning.Current;
-            foreach(var l in Lights){l.range=tune.lanternHighRange;l.intensity=tune.lanternHighIntensity;l.spotAngle=horror.lanternHighBeamAngle;l.innerSpotAngle=horror.lanternHighBeamInner;}
+            var polish=FinalTouchesTuning.Current;
+            foreach(var l in Lights){l.range=tune.lanternHighRange*polish.headlampRangeScale;l.intensity=tune.lanternHighIntensity;l.spotAngle=horror.lanternHighBeamAngle*polish.headlampBeamScale;l.innerSpotAngle=horror.lanternHighBeamInner*polish.headlampBeamScale;}
             // The room lights are the primary working light. The helmet beam is
             // automatic backup for an outage, disabled circuit, or blackout scene.
             bool roomPower=s.HasPower(PowerCircuit.Lights),allowed=!watch.Sleeping&&!s.Failed;
