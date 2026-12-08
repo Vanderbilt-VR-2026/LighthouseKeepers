@@ -1,6 +1,6 @@
 # Final Touches cleanup — v69
 
-The December 8 wartime experiment is archived. [PR #153](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/153) is closed without merging, and [archive/wartime-opening](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/tree/archive/wartime-opening) preserves its source. Its v68 APK remains available as an explicitly archived prerelease. The working product continues in [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152), based on Final Touches v67.
+The December 8 wartime experiment is archived. [PR #153](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/153) is closed without merging, and [tag archive/wartime-opening-2026-12-08](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/tree/archive/wartime-opening-2026-12-08) preserves its full source history. The two working branches have been removed from the branch list. Its v68 APK remains available as an explicitly archived prerelease. The working product continues in [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152), based on Final Touches v67.
 
 ## Player experience
 

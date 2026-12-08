@@ -1,4 +1,14 @@
-# Active checkpoint — Final Touches v67 delivered
+# Active checkpoint — Final Touches v69
+
+The current downloadable preview is **v69**, on `final-touches` in [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152). The [root README](../../README.md) now leads with its APK, installation, co-op roles, controls and AI disclosure. [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-cleanup-v69-2026-12-08) · [Changes](../FinalTouches/Cleanup.md) · [Executed evidence](../Verification/FinalTouches/Cleanup/README.md).
+
+The wartime experiment is parked as a tag; its two visible branches are removed. [Preservation and recovery](../Archives/Branches-2026-12-08.md). The older "next authorized work" entries below are historical and do not reactivate that experiment. Current work retains the House/pipe-first Survival opening, improved beacon, shared repairs and lighthouse polish.
+
+The v69 APK is installed without launch. Both Quests need **LK-FINAL-TOUCHES5 / LK-Lab-Coop-v69**. Next is the documented six-step headset check, especially microphone fit, lamp coverage and two-player station access. This documentation cleanup does not rebuild or reinstall the game. Keep the root Storm Watch checkout separate; do not merge or self-approve #152.
+
+---
+
+# Previous checkpoint — Final Touches v67 delivered
 
 [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152) is updated, built and installed on the connected Quest without launch. [Download](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-finishing-pass-2026-12-08/LighthouseKeepers-Finishing-Pass.apk) · [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-finishing-pass-2026-12-08). Both peers need **LK-FINAL-TOUCHES4 / LK-Lab-Coop-v67**.
 

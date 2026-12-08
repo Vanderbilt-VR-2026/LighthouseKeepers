@@ -62,4 +62,4 @@ Build from the recorded commit with `LK_APK_OUTPUT` pointing at a fresh path, An
 
 No natural two-headset watch, worn-controller acceptance, audible balance assessment or sustained 72 Hz profile was performed in this pass. The headset was installed without launching, as requested. The manual lamp's wider coverage, microphone reach and stereo hand fit still need the linked six-step headset check. Historic Final Touches evidence remains in its original directories; passing counts from different runs are not combined.
 
-The archived experiment remains at `archive/wartime-opening` with closed, unmerged PR #153 and its marked v68 prerelease. The new preview does not change GitHub's `sprint5-final` Latest release or merge PR #152.
+The archived experiment is preserved under tag `archive/wartime-opening-2026-12-08` (the two working branches were removed after verifying the tag) with closed, unmerged PR #153 and its marked v68 prerelease. The new preview does not change GitHub's `sprint5-final` Latest release or merge PR #152.
