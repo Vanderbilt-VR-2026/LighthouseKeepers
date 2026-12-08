@@ -21,4 +21,14 @@ From the worktree, use Unity's `-batchmode -runTests -testPlatform EditMode` wit
 
 No live two-headset session or headset playthrough is claimed. Hand comfort, perceived starter timing, arrow readability in stereo, pump reach/effort and sustained Quest CPU/GPU time need the checklist in `Docs/FinalTouches/HeadsetTest.md`. Editor state replication is not live network acceptance. This was a focused regression pass, not the entire historical suite.
 
-APK build/install evidence is added after packaging.
+## APK and installation
+
+Built from clean commit `dab9ed7b664ca353f328c07a7b39962ac0b57fcf` with Unity 6000.3.23f1, IL2CPP ARM64, the existing lobby and Lab shipping scenes: **Succeeded, 0 errors, 10 warnings**. `apk-verification.json` records the actual packaged VR launch manifest, OpenXR/IL2CPP libraries, ZIP CRC and signing checks. The APK is 127,923,003 bytes; SHA-256 is `262b73b68a3122e98338104b0c4bf0954d1e5d1a6b8645939a30923b44f4da17`.
+
+Installed with `adb install -r` on the connected Quest 3 on December 7, 2026 (local time), preserving the normal package and app data. The installed `base.apk` hash matches the build exactly. The game was closed before installation and was **not launched** afterward. See `install-receipt.json` and `SHA256SUMS.txt`. Installation is verified; headset gameplay is not.
+
+The normal Unity build hooks temporarily rewrote shader-prefilter metadata, the global render settings resource list and the capture-only Volume profile. Those generated edits were restored after packaging; the PR does not change the shipping quality settings or capture profile. Later handoff commits contain documentation/evidence only, so the APK remains tied to the implementation commit above.
+
+[PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152) reviews `final-touches` into `main`. [The preview release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-preview-2026-12-07) supplies the APK and checksum for both testers. It is a prerelease; `sprint5-final` remains GitHub's Latest stable release. This task neither merges nor approves the PR.
+
+A complete anonymous download of the published APK returned HTTP 200 and matched the built and installed SHA-256 byte for byte; see `public-download.json`.

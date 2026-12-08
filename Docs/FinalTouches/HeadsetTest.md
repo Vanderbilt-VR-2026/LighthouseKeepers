@@ -2,6 +2,8 @@
 
 Install the same final-touches APK on both headsets: **LK-FINAL-TOUCHES1 / LK-Lab-Coop-v64**. It will not join the older Sprint 5 v63 build. The normal package is `com.lighthousekeepers.game`.
 
+[Download the test APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-preview-2026-12-07/LighthouseKeepers-FinalTouches.apk) · [Preview release and checksum](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-preview-2026-12-07) · [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152). Installed on Aneesh's connected Quest; not launched or playtested by this handoff.
+
 1. **Walkie:** pick it up in each hand, turn your wrist, bring it toward your face and release it. Fingers should wrap the case, the wrist should stay with your arm, and the radio should return to your right hip. Check transmit still works.
 2. **Directions:** follow your current objective through the House door and up/down the stairs. Yellow arrows should continue about every six feet, with markers around turns/landings and a floor label. They should not lead through walls or point to another floor's furniture.
 3. **Generator:** on Day 2, refuel and use Start Assist with your partner/Owen. The timing marker moves at half the previous speed; three correctly timed pulls still start the engine.

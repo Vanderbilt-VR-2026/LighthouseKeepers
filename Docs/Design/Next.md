@@ -4,11 +4,17 @@ User requested an emergency manual pump, normal walkie grip, yellow floor routes
 
 The compact Floor 2 hand pump drains without power on complete down/up strokes. A red/green sump gauge explains recovery; one keeper pumps while the other prepares repairs, then they regroup. Owen uses the actual route/handle and stops pumping at safe water. The 0.55 m sump danger line stays; continuous-high-water loss now allows 12 seconds for recovery. Day 1 remains protected practice.
 
-Verified: **37 Edit Mode tests (including unchanged QualityBaselineTests 3/3), 19 Play Mode tests, 1 final capture check; zero failures in those runs**. Inspected the captured game images. See [evidence](../Verification/FinalTouches/README.md), [design](../FinalTouches/Plan.md) and [headset checklist](../FinalTouches/HeadsetTest.md). APK packaging and PR handoff are the immediate next steps. Real two-Quest acceptance and performance remain pending. Do not merge into main or approve the PR yourself.
+Verified: **37 Edit Mode tests (including unchanged QualityBaselineTests 3/3), 19 Play Mode tests, 1 final capture check; zero failures in those runs**. Inspected the captured game images. See [evidence](../Verification/FinalTouches/README.md), [design](../FinalTouches/Plan.md) and [headset checklist](../FinalTouches/HeadsetTest.md).
+
+APK built from clean `dab9ed7b664ca353f328c07a7b39962ac0b57fcf`: Unity 6000.3.23f1, IL2CPP ARM64, 0 errors / 10 warnings. Packaged VR manifest, ZIP and signature checks passed. Installed on the connected Quest 3; the installed APK hash matches `262b73b68a3122e98338104b0c4bf0954d1e5d1a6b8645939a30923b44f4da17`. Not launched. The source scenes and Quest quality settings remain unchanged.
+
+Next: both testers install the same v64 APK and run the eight-step headset check, especially pump reach/recovery, both hand grips, route signs and human/solo handoff. Real two-Quest acceptance and performance remain pending. Do not merge into main or approve the PR yourself.
+
+Handoff: [PR #152 — final touches](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152), ready for teammate review; [downloadable APK preview](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-preview-2026-12-07), tagged at the built implementation commit. Stable Sprint 5 remains Latest. Local APK: `~/Downloads/LighthouseKeepers-FinalTouches/LighthouseKeepers-FinalTouches.apk`. Later commits only record this handoff; they do not change the packaged gameplay.
 
 ---
 
-# Active checkpoint — Sprint 5 final release and grading handoff
+# Previous checkpoint — Sprint 5 final release and grading handoff
 
 The latest user request is to finalize PR #150 as Sprint 5, make the correct APK obvious, and publish the supplied gameplay video. Final release is `sprint5-final`, titled **Sprint 5 — Lighthouse Keepers: Survival**. Primary links are at the top of README.md; older submissions are collapsed into history. `Docs/Sprint5.md`, the install guide, Survival guide and two-Quest instructions match the current build. Screenshots come directly from the user's video, not the enhanced poster renders.
 
