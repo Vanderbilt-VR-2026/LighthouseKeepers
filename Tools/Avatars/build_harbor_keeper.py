@@ -24,25 +24,36 @@ def band(name,levels,mat,region,weights,sides=32):
 
 
 def cap():
-    # Rounded working helmet and fitted brow lamp, all weighted to the existing head.
-    # The wearer sees the beam from the tracked HMD, not this first-person mesh.
-    band('Steel helmet brim',[(1.735,.111,.116),(1.744,.116,.121),(1.751,.115,.120),(1.756,.105,.111)],'Helmet','Head',{'Head':1},40)
-    band('Steel helmet shell',[(1.748,.103,.109),(1.779,.105,.110),(1.812,.096,.101),(1.844,.073,.077),(1.862,.042,.045),(1.869,.004,.004)],'Helmet','Head',{'Head':1},40)
-    band('Lamp retaining strap',[(1.765,.106,.111),(1.777,.106,.111)],'Rubber','Head',{'Head':1},40)
-    box('Headlamp mounting plate',(0,1.786,.113),(.065,.058,.018),'Metal','Head',{'Head':1})
-    F.ellipsoid('Headlamp housing',(0,1.789,.128),(.037,.037,.018),'Rubber','Head',{'Head':1},20,10)
-    F.ellipsoid('Headlamp rim',(0,1.789,.142),(.031,.031,.010),'Metal','Head',{'Head':1},20,10)
-    F.ellipsoid('Headlamp glass',(0,1.789,.149),(.024,.024,.004),'EyeWhite','Head',{'Head':1},20,10)
+    # Hardhat is the shared working-lamp fitting, attached at runtime to the head.
     for side in (-1,1):
         F.ellipsoid('Grey temple',(side*.076,1.691,-.012),(.012,.037,.053),'Hair','Head',{'Head':1},16,8)
 
 
 def expressive_face():
     F.face()
-    # No separate whisker tubes protruding through the nostrils; retain the fitted beard.
+    # Fitted, low moustache follows the upper lip, below the nostrils.
+    from mathutils.bvhtree import BVHTree
+    head=next(o for o in F.OBJECTS if o.name=='Anatomical fisherman head')
+    tree=BVHTree.FromPolygons([Vector(M.unity(head.matrix_world@v.co)) for v in head.data.vertices],[list(f.vertices) for f in head.data.polygons])
     for ob in list(F.OBJECTS):
-        if ob.name.startswith("Moustache"):
+        if ob.name.startswith('Moustache'):
             F.OBJECTS.remove(ob);bpy.data.objects.remove(ob,do_unlink=True)
+    for side in (-1,1):
+        points=[]
+        for i in range(11):
+            x=side*(.002+.028*i/10);y=1.609-.005*i/10
+            hit=tree.ray_cast(Vector((x,y,.2)),Vector((0,0,-1)))
+            if hit[0] is not None:points.append((x,y,hit[0].z+.0028))
+        F.line('Fitted silver moustache',points,.0036,'Hair','Head',{'Head':1},8)
+    # Subtle crow's feet use the actual face surface, not floating cheek marks.
+    for side in (-1,1):
+        for row in range(2):
+            points=[]
+            for i in range(5):
+                x=side*(.046+.013*i/4);y=1.657-row*.005-i*.001
+                hit=tree.ray_cast(Vector((x,y,.2)),Vector((0,0,-1)))
+                if hit[0] is not None:points.append((x,y,hit[0].z+.0004))
+            F.line('Aged eye crease',points,.00045,'SkinShade','Head',{'Head':1},4)
     # Anatomical eyelids remain on the head; iris and sclera rotate inside their sockets.
     for ob in F.OBJECTS:
         if ob.name.startswith(('Eye white','Iris','Pupil')):
@@ -62,16 +73,23 @@ def expressive_face():
                             group=ob.vertex_groups[g.group]
                             if not group.name.startswith('VIS_'):group.remove([v.index])
                         jaw.add([v.index],w,'REPLACE');ob.vertex_groups['Head'].add([v.index],1-w,'REPLACE')
-    # Bake the beard into the skin atlas. A duplicate beard shell was intersecting
-    # the nostrils and jaw during animation; the head alone deforms reliably.
+    # A fitted full beard is an optional mesh group. Both roles share one atlas;
+    # the Machinist export removes this group and keeps the silver moustache.
     head=next(o for o in F.OBJECTS if o.name=='Anatomical fisherman head')
     beard=next(o for o in F.OBJECTS if o.name=='Fitted beard')
-    head.data.materials.append(M.MATERIALS['Hair']);hair_index=len(head.data.materials)-1
-    for face in head.data.polygons:
-        x,y,z=M.unity(face.center);top=F.EYES-.045+.015*min(1,abs(x)/.07)
-        if F.EYES-.14<y<top and z>.005 and abs(x)<.085 and not (abs(x)<.045 and y>1.61):
-            face.material_index=hair_index
-    F.OBJECTS.remove(beard);bpy.data.objects.remove(beard,do_unlink=True)
+    beard.vertex_groups.new(name='VIS_Beard').add(list(range(len(beard.data.vertices))),1,'REPLACE')
+    jaw=beard.vertex_groups.new(name='Jaw')
+    for v in beard.data.vertices:
+        x,y,z=M.unity(v.co)
+        # Keep the lips uncovered for the existing possession/revive animation.
+        if z>.005:
+            z+=.003+.009*max(0,1-abs(x)/.075)*max(0,min(1,(1.61-y)/.07))
+        v.co=M.u((x,y,z))
+        if y<1.60:
+            beard.vertex_groups['Head'].remove([v.index]);jaw.add([v.index],1,'REPLACE')
+    import bmesh
+    bm=bmesh.new();bm.from_mesh(beard.data)
+    bmesh.ops.delete(bm,geom=[v for v in bm.verts if abs(M.unity(v.co)[0])<.044 and M.unity(v.co)[1]>1.588],context='VERTS');bm.to_mesh(beard.data);bm.free()
     # Mouth interior is concealed by the closed lips, exposed by the lowered jaw.
     F.ellipsoid('Mouth interior',(0,1.585,.050),(.020,.018,.010),'Mouth','Head',{'Head':1},20,12)
     from mathutils.bvhtree import BVHTree
@@ -98,51 +116,39 @@ def expressive_face():
 def clothes():
     F.LEVELS=[(.84,.180,.111),(1.02,.181,.112),(1.18,.180,.112),(1.35,.211,.105),(1.43,.177,.091),(1.49,.062,.053)]
     band('Wool shirt',F.LEVELS,'Knit','Body',F.body_weights)
-    F.patch('Canvas overalls bib',0,1.222,.224,.277,'Canvas',.007)
-    F.patch('Bib breast pocket',0,1.228,.126,.094,'Canvas',.013)
-    for s in (-1,1):
-        F.line('Bib stitched border',[(s*.106,y,F.front(s*.106,y,.010)) for y in (1.09,1.2,1.35)],.0015,'Seams','Body',F.body_weights)
-        # Flat woven straps curve over the shoulder, underneath the open coat.
-        pts=[(s*.10,1.351,F.front(s*.1,1.351,.012)),(s*.12,1.405,.091),(s*.115,1.453,.043),(s*.10,1.447,-.03)]
-        vs=[(x+d,y,z) for x,y,z in pts for d in (-.015,.015)]
-        F.custom('Overall shoulder strap',vs,[(i*2,i*2+1,i*2+3,i*2+2) for i in range(len(pts)-1)],'Canvas','Body',F.body_weights)
-        box('Brass strap buckle',(s*.10,1.346,F.front(s*.1,1.346,.017)),(.035,.025,.006),'Metal')
-        box('Buckle opening',(s*.10,1.346,F.front(s*.1,1.346,.021)),(.023,.014,.003),'Ink')
-    # Coat sides/back surround the shirt, leaving the pale working bib exposed.
-    vs=[];fs=[];rows=23;n=36
+    F.patch('Blue shirt front',0,1.398,.119,.19,'Scarf',.006)
+    # Closed double-breasted navy jacket, opening only at the shirt and tie.
+    vs=[];fs=[];rows=25;n=40
     for j in range(rows):
-        y=.82+.66*j/(rows-1);rx,rz=F.profile(max(.84,y));rx+=.012;rz+=.012
-        gap=.39 if y<1.35 else .27
+        y=.82+.66*j/(rows-1);rx,rz=F.profile(max(.84,y));rx+=.009;rz+=.009
+        gap=max(0,(y-1.285)/.195)*.56
         for i in range(n):
             a=math.pi/2+gap+(2*math.pi-2*gap)*i/(n-1)
-            ripple=.002*math.sin(j*1.4+i*.7)
+            ripple=.0015*math.sin(j*1.4+i*.7)
             vs.append(((rx+ripple)*math.cos(a),y,(rz+ripple)*math.sin(a)))
     for j in range(rows-1):
         for i in range(n-1):
             a=j*n+i;fs.append((a,a+n,a+n+1,a+1))
-    coat=F.custom('Open navy sea coat',vs,fs,'Oilskin','Body',F.body_weights)
-    # Thin folded edge closes the cut surface; no see-through back faces at the lapel.
+    F.custom('Double-breasted navy jacket',vs,fs,'Oilskin','Body',F.body_weights)
     for side,index in ((-1,0),(1,n-1)):
-        edge=[vs[j*n+index] for j in range(rows)]
-        F.line('Coat bound edge',edge,.003,'Trim','Body',F.body_weights,6)
-        lapel=[(side*.056,1.469,.065),(side*.131,1.419,.113),(side*.087,1.286,.122),(side*.063,1.386,.124)]
-        F.custom('Folded storm lapel',lapel,[(0,1,2,3)],'Trim','Body',F.body_weights)
-        F.patch('Coat pocket',side*.135,.955,.079,.117,'Oilskin',.023)
-        F.patch('Coat pocket flap',side*.135,1.016,.085,.026,'Trim',.030)
-        for y in (1.05,1.20,1.34):
-            x=side*.085;F.ellipsoid('Coat brass button',(x,y,F.front(x,y,.029)),(.004,.005,.003),'Metal','Body',F.body_weights,10,6)
-    # Short scarf/collar stays on the chest, never crosses the face/tracked eyes.
-    scarf=band('Wool scarf collar',[(1.470,.071,.062),(1.510,.065,.060),(1.554,.060,.057)],'Scarf','Body',{'Neck':1},24)
-    F.patch('Scarf tail',.025,1.385,.045,.16,'Scarf',.027)
-    F.line('Scarf edge',[(-.001,y,F.front(0,y,.032)) for y in (1.31,1.38,1.46)],.0015,'Seams','Body',F.body_weights)
+        F.line('Tailored jacket edge',[vs[j*n+index] for j in range(rows)],.0016,'Trim','Body',F.body_weights,6)
+        lapel=[(side*.052,1.477,.069),(side*.132,1.423,.108),(side*.094,1.365,.124),(side*.061,1.285,.132),(side*.04,1.392,.121)]
+        F.custom('Notched navy lapel',lapel,[(0,1,2,3,4)],'Trim','Body',F.body_weights)
+        F.patch('Jacket welt pocket',side*.130,.956,.083,.024,'Trim',.020)
+        for y in (1.10,1.20,1.30):
+            x=side*.068;F.ellipsoid('Brass uniform button',(x,y,F.front(x,y,.023)),(.007,.007,.004),'Metal','Body',F.body_weights,12,8)
+    band('Blue shirt collar',[(1.47,.069,.061),(1.515,.062,.057),(1.551,.056,.052)],'Scarf','Body',{'Neck':1},24)
+    for side in (-1,1):
+        F.custom('Shirt collar point',[(side*.006,1.53,.058),(side*.055,1.505,.052),(side*.038,1.46,.084)],[(0,1,2)],'Scarf','Body',{'Neck':1})
+    F.ellipsoid('Black tie knot',(0,1.493,.068),(.012,.016,.005),'Ink','Body',{'Neck':1},12,8)
+    F.patch('Black keeper tie',0,1.397,.025,.174,'Ink',.022)
     # Closed belt kit is dress, not a pretend held gameplay tool.
     band('Worn leather belt',[(1.013,.197,.130),(1.047,.195,.129)],'LeatherSeam','Body',{'Hips':1})
     box('Belt buckle',(0,1.030,.134),(.045,.035,.008),'Metal','Body',{'Hips':1})
     box('Belt buckle hole',(0,1.030,.140),(.031,.021,.003),'Ink','Body',{'Hips':1})
     box('Weatherproof belt pouch',(.174,.947,.093),(.075,.112,.053),'LeatherSeam','Body',{'Hips':1})
     box('Pouch flap',(.174,1.005,.111),(.080,.025,.034),'Leather','Body',{'Hips':1})
-    F.line('Whistle lanyard',[(-.04,1.486,.050),(-.07,1.32,.131),(-.018,1.27,.137),(.08,1.48,.052)],.0018,'Ink','Body',F.body_weights)
-    box('Brass signal whistle',(-.018,1.266,.141),(.012,.032,.013),'Metal')
+
 
 
 def legs():
@@ -190,10 +196,10 @@ def export_unity_skin(obj,rig,path):
 def main():
     bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
     M.directory(ART);OUT.mkdir(parents=True,exist_ok=True)
-    colours={'Skin':((.67,.47,.35),.64),'Oilskin':((.10,.17,.20),.64),'Trim':((.15,.23,.25),.68),
-       'Canvas':((.49,.47,.38),.90),'Seams':((.60,.57,.46),.85),'Hair':((.60,.59,.53),.9),
+    colours={'Skin':((.67,.49,.38),.64),'SkinShade':((.42,.29,.23),.7),'Oilskin':((.035,.063,.105),.82),'Trim':((.055,.085,.13),.76),
+       'Canvas':((.040,.066,.105),.90),'Seams':((.10,.13,.17),.85),'Hair':((.60,.59,.53),.9),
        'EyeWhite':((.75,.73,.66),.35),'Iris':((.20,.29,.28),.3),'Ink':((.035,.043,.045),.65),
-       'Knit':((.15,.21,.21),.9),'Scarf':((.20,.29,.26),.92),'Leather':((.50,.33,.18),.63),
+       'Knit':((.035,.060,.10),.9),'Scarf':((.29,.43,.58),.85),'Leather':((.50,.33,.18),.63),
        'LeatherSeam':((.23,.14,.08),.7),'Rubber':((.095,.09,.07),.62),'Sole':((.033,.034,.03),.85),
        'Mouth':((.055,.012,.015),.5),'Tear':((.17,.012,.014),.22),'IrisLight':((.33,.38,.24),.3),
        'Metal':((.49,.36,.17),.38),'Helmet':((.25,.29,.23),.64)}
@@ -240,6 +246,12 @@ def main():
     rig=F.skeleton();rig.name='HarborKeeper_Rig';facts=F.rig_checks(obj,rig)
     for name in ('TearL','TearR'):rig.pose.bones[name].scale=(.001,.001,.001)
     path=ART/'HarborKeeperRig.bytes';result=export_unity_skin(obj,rig,path);M.meta(path,'TextScriptImporter')
+    machinist=obj.copy();machinist.data=obj.data.copy();bpy.context.collection.objects.link(machinist)
+    beard_group=machinist.vertex_groups['VIS_Beard'].index
+    excluded={v.index for v in machinist.data.vertices if any(g.group==beard_group and g.weight>.99 for g in v.groups)}
+    bm=bmesh.new();bm.from_mesh(machinist.data);bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm,geom=[bm.verts[i] for i in excluded],context='VERTS');bm.to_mesh(machinist.data);bm.free()
+    machinist_path=ART/'HarborMachinistRig.bytes';export_unity_skin(machinist,rig,machinist_path);M.meta(machinist_path,'TextScriptImporter');bpy.data.objects.remove(machinist,do_unlink=True)
     # First-person mesh has no head or duplicated gloves. Same bone/pose solver, visual only.
     local=obj.copy();local.data=obj.data.copy();bpy.context.collection.objects.link(local)
     hidden={local.vertex_groups[n].index for n in ('VIS_Head','VIS_Hands')}
@@ -259,6 +271,8 @@ def main():
     text+='  plantedFootRotation: 1\n  maximumLegStretch: 1.06\n'
     prefab.write_text(text);M.meta(prefab,'PrefabImporter')
     resource=ROOT/'Assets/Prefabs/Avatars/Resources';M.directory(resource)
+    machinist_prefab=resource/'PF_HarborMachinist.prefab'
+    machinist_prefab.write_text(text.replace('PF_HarborKeeper','PF_HarborMachinist').replace(M.guid(path),M.guid(machinist_path)));M.meta(machinist_prefab,'PrefabImporter')
     body_prefab=resource/'PF_HarborKeeperBody.prefab'
     body_prefab.write_text(text.replace('PF_HarborKeeper','PF_HarborKeeperBody').replace(M.guid(path),M.guid(body))+'  bodyBehindEyes: 0.18\n')
     M.meta(body_prefab,'PrefabImporter')

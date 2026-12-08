@@ -13,10 +13,14 @@ namespace LighthouseKeepers.Net
         public Quaternion HeadRotation, LeftRotation, RightRotation;
         public byte LeftPose, RightPose;
         public float LeftGrip, LeftTrigger, RightGrip, RightTrigger;
-        public const int Bytes = 110;
+        // The sender supplies locomotion support and calibrated standing eye height.
+        // Zero stature is reserved for local deterministic fixtures / non-networked actors.
+        public float FloorY, StandingHeight;
+        public const int Bytes = 118;
         public bool Valid => Actor > 0 && Sequence > 0 && Position(Head) && Position(Left) && Position(Right) &&
             Rotation(HeadRotation) && Rotation(LeftRotation) && Rotation(RightRotation) &&
             (Left - Head).sqrMagnitude <= 9 && (Right - Head).sqrMagnitude <= 9 &&
+            Finite(FloorY) && Finite(StandingHeight) && (StandingHeight==0 || StandingHeight>=.8f && StandingHeight<=2.25f && Head.y-FloorY>=.2f && Head.y-FloorY<=2.6f) &&
             LeftPose <= 5 && RightPose <= 5 && Analog(LeftGrip) && Analog(LeftTrigger) && Analog(RightGrip) && Analog(RightTrigger);
         public static bool Finite(float v) => !float.IsNaN(v) && !float.IsInfinity(v);
         static bool Analog(float v) => Finite(v) && v >= 0 && v <= 1;
@@ -34,6 +38,7 @@ namespace LighthouseKeepers.Net
             Write(writer, Head, HeadRotation); Write(writer, Left, LeftRotation); Write(writer, Right, RightRotation);
             writer.Write(LeftPose); writer.Write(LeftGrip); writer.Write(LeftTrigger);
             writer.Write(RightPose); writer.Write(RightGrip); writer.Write(RightTrigger);
+            writer.Write(FloorY); writer.Write(StandingHeight);
             return stream.ToArray();
         }
         public static bool TryDecode(byte[] data, out KeeperPoseFrame frame)
@@ -45,6 +50,7 @@ namespace LighthouseKeepers.Net
             Read(reader, out frame.Head, out frame.HeadRotation); Read(reader, out frame.Left, out frame.LeftRotation); Read(reader, out frame.Right, out frame.RightRotation);
             frame.LeftPose = reader.ReadByte(); frame.LeftGrip = reader.ReadSingle(); frame.LeftTrigger = reader.ReadSingle();
             frame.RightPose = reader.ReadByte(); frame.RightGrip = reader.ReadSingle(); frame.RightTrigger = reader.ReadSingle();
+            frame.FloorY=reader.ReadSingle();frame.StandingHeight=reader.ReadSingle();
             return frame.Valid;
         }
         static void Write(BinaryWriter w, Vector3 p, Quaternion q)
@@ -54,6 +60,7 @@ namespace LighthouseKeepers.Net
         public static KeeperPoseFrame Lerp(KeeperPoseFrame a, KeeperPoseFrame b, float t)
         {
             var f = b;
+            f.FloorY=Mathf.Lerp(a.FloorY,b.FloorY,t);f.StandingHeight=Mathf.Lerp(a.StandingHeight,b.StandingHeight,t);
             f.Head = Vector3.Lerp(a.Head,b.Head,t); f.Left = Vector3.Lerp(a.Left,b.Left,t); f.Right = Vector3.Lerp(a.Right,b.Right,t);
             f.HeadRotation = Quaternion.Slerp(a.HeadRotation,b.HeadRotation,t);
             f.LeftRotation = Quaternion.Slerp(a.LeftRotation,b.LeftRotation,t); f.RightRotation = Quaternion.Slerp(a.RightRotation,b.RightRotation,t);
@@ -75,6 +82,12 @@ namespace LighthouseKeepers.Net
         public bool Add(KeeperPoseFrame frame, double receivedAt)
         {
             if (!frame.Valid || frame.Sequence <= Sequence || receivedAt < LastReceived || double.IsNaN(receivedAt) || double.IsInfinity(receivedAt)) return false;
+            // Never draw an interpolated body through the intervening walls/floors of a teleport,
+            // scene arrival or resumed connection. Ordinary walking retains bounded interpolation.
+            if(count>0) {
+                var last=frames[(start+count-1)%Capacity];
+                if(receivedAt-LastReceived>.35 || (frame.Head-last.Head).sqrMagnitude>2.25f || Mathf.Abs(frame.FloorY-last.FloorY)>1.0f) {count=0;start=0;}
+            }
             if (count == Capacity) { start = (start + 1) % Capacity; count--; }
             int at = (start + count++) % Capacity;
             frames[at] = frame; times[at] = receivedAt; Sequence = frame.Sequence; LastReceived = receivedAt;

@@ -8,6 +8,7 @@ namespace LighthouseKeepers.WatchDemo
     public sealed class ShipFleetPresentation : MonoBehaviour
     {
         Transform seaSurface;
+        AudioLowPassFilter[] hornFilters,engineFilters;Camera listener;float exterior=1;
         WatchDemoController watch; SteamerView[] ships; AudioSource[] voices,engines; int[] hornBeat; bool[] windowCue; ImmersionAtmosphere atmosphere;
         AudioClip horn,thanks,crash,engine; int day,seen,passed,wreck=-1;float sea=-.45f,shownClock,wreckAge;
         public static ShipFleetPresentation Create(WatchDemoController owner)
@@ -21,13 +22,13 @@ namespace LighthouseKeepers.WatchDemo
         {
             if(ships!=null)foreach(var ship in ships)if(ship)Destroy(ship.gameObject);
             day=watch.State.Day;seen=passed=0;wreck=-1;wreckAge=0;shownClock=(float)watch.State.Elapsed;
-            var events=watch.State.Scenario.ships;ships=new SteamerView[events.Length];voices=new AudioSource[events.Length];engines=new AudioSource[events.Length];hornBeat=new int[events.Length];windowCue=new bool[events.Length];
+            var events=watch.State.Scenario.ships;ships=new SteamerView[events.Length];voices=new AudioSource[events.Length];engines=new AudioSource[events.Length];hornFilters=new AudioLowPassFilter[events.Length];engineFilters=new AudioLowPassFilter[events.Length];hornBeat=new int[events.Length];windowCue=new bool[events.Length];
             var ocean=GameObject.Find(StormSeascape.OceanName);if(ocean){seaSurface=ocean.transform;sea=seaSurface.position.y;}
             for(int i=0;i<ships.Length;i++){
                 ships[i]=Spawn(events[i]);var go=new GameObject("Spatial ship horn and crash");go.transform.SetParent(ships[i].transform,false);go.transform.localPosition=Vector3.up*5;
-                var a=go.AddComponent<AudioSource>();a.playOnAwake=false;a.spatialBlend=1;a.minDistance=25;a.maxDistance=320;a.rolloffMode=AudioRolloffMode.Linear;a.dopplerLevel=0;a.volume=.35f;a.priority=45;KeeperAudioMix.Route(a,"SFX_Critical");voices[i]=a;hornBeat[i]=-1;
+                var a=go.AddComponent<AudioSource>();a.playOnAwake=false;a.spatialBlend=1;a.minDistance=25;a.maxDistance=320;a.rolloffMode=AudioRolloffMode.Linear;a.dopplerLevel=0;a.volume=.35f;a.priority=45;KeeperAudioMix.Route(a,"SFX_Critical");voices[i]=a;hornFilters[i]=a.gameObject.AddComponent<AudioLowPassFilter>();hornBeat[i]=-1;
                 var engineObject=new GameObject("Nearby steamer engine and hull creak");engineObject.transform.SetParent(ships[i].transform,false);
-                var e=engineObject.AddComponent<AudioSource>();e.playOnAwake=false;e.loop=true;e.clip=engine;e.spatialBlend=1;e.minDistance=12;e.maxDistance=110;e.rolloffMode=AudioRolloffMode.Linear;e.dopplerLevel=0;e.volume=.16f;e.priority=115;KeeperAudioMix.Route(e,"SFX_World");engines[i]=e;
+                var e=engineObject.AddComponent<AudioSource>();e.playOnAwake=false;e.loop=true;e.clip=engine;e.spatialBlend=1;e.minDistance=12;e.maxDistance=110;e.rolloffMode=AudioRolloffMode.Linear;e.dopplerLevel=0;e.volume=.16f;e.priority=115;KeeperAudioMix.Route(e,"SFX_World");engines[i]=e;engineFilters[i]=e.gameObject.AddComponent<AudioLowPassFilter>();
             }
         }
         public static SteamerView Spawn(NightShipEvent passage)
@@ -41,11 +42,15 @@ namespace LighthouseKeepers.WatchDemo
             if(seaSurface)sea=seaSurface.position.y;
             var events=watch.State.Scenario.ships;var model=watch.State.Ships;float elapsed=(float)watch.State.Elapsed;
             shownClock=Mathf.Abs(elapsed-shownClock)>.75f?elapsed:Mathf.Lerp(shownClock,elapsed,1-Mathf.Exp(-Time.deltaTime/.12f));
+            if(!listener)listener=Camera.main;
+            if(listener)exterior=Mathf.MoveTowards(exterior,KeeperDoors.Exposure(listener.transform.position),Time.deltaTime*.7f);
             for(int i=0;i<ships.Length;i++){
                 float approach=model==null?events[i].approachSeconds:(float)model.Approach(i);
                 bool wrecked=model!=null&&model.WreckIndex==i;
                 float age=model==null?shownClock-events[i].sightedAtSeconds:(float)model.VisualAge(i,wrecked?model.WreckAt:shownClock);
                 if(model!=null&&!model.ClearanceGranted&&(model.SeenMask&(1<<i))!=0)age=0;
+                hornFilters[i].cutoffFrequency=Mathf.Lerp(3200,20000,exterior);engineFilters[i].cutoffFrequency=Mathf.Lerp(1400,12000,exterior);
+                voices[i].volume=Mathf.Lerp(.24f,.35f,exterior);engines[i].volume=Mathf.Lerp(.07f,.16f,exterior);
                 bool visible=age>=0&&age<=approach+events[i].windowSeconds+ShipNavigation.DepartSeconds;
                 ships[i].gameObject.SetActive(visible);if(!visible)continue;
                 if(!wrecked&&!engines[i].isPlaying&&engine)engines[i].Play();

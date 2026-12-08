@@ -68,7 +68,7 @@ namespace LighthouseKeepers.WatchDemo
         public string CaptureState()
         {
             var value=state.Capture(flood.Height);value.revision=Revision;value.sleeping=sleeping;value.fade=currentFade;
-            value.beds=crewBeds;value.keepers=crewKeepers;value.notice=crewNotice;value.sleepDay=sleepDay;value.bedMask=bedMask;value.lowerBunkActor=lowerBunkActor;value.upperBunkActor=upperBunkActor;if(immersionWorld&&immersionWorld.Narrator)immersionWorld.Narrator.Capture(value);if(adaptiveMusic)adaptiveMusic.Capture(value);return JsonUtility.ToJson(value);
+            value.beds=crewBeds;value.keepers=crewKeepers;value.notice=crewNotice;value.sleepDay=sleepDay;value.bedMask=bedMask;value.doorSea=Doors?Doors.Door(0).State.Angle:0;value.doorTower=Doors?Doors.Door(1).State.Angle:-90;value.doorGallery=Doors?Doors.Door(2).State.Angle:0;value.lowerBunkActor=lowerBunkActor;value.upperBunkActor=upperBunkActor;if(immersionWorld&&immersionWorld.Narrator)immersionWorld.Narrator.Capture(value);if(adaptiveMusic)adaptiveMusic.Capture(value);return JsonUtility.ToJson(value);
         }
         public bool ApplyState(string json)=>ApplyHostSnapshot(JsonUtility.FromJson<WatchSnapshot>(json));
         public string DescribeState()=>$"day={state.Day} elapsed={state.Elapsed:F2} water={flood.Height:F4} power={state.Power} tasks={state.CompletedTasks}";
@@ -126,7 +126,7 @@ namespace LighthouseKeepers.WatchDemo
             WorldLabelRaster.Create(this);
             PracticalAtmosphere.Create(this);
             LanternRoomLighting.Create(this,head);
-            WorldWaterPresentation.Create(this);CoastalIntake.Create(this);
+            WorldWaterPresentation.Create(this);CoastalIntake.Create(this);Doors=KeeperDoors.Create(this,head);
             HeavyStormRain.Create(this);
             // Exterior sea/coast comes from Eli's StormSeascape; no second coastline.
             StoryDressing.Create(this);
@@ -249,6 +249,7 @@ namespace LighthouseKeepers.WatchDemo
             if(engineControls&&!state.RemoteReplica)engineControls.ResetProps();
             if(beaconStation&&!state.RemoteReplica)beaconStation.ResetProps();if(pipeRepair)pipeRepair.ResetView();if(radio)radio.ResetReplicaInteraction();whoosh.Play();if(menu)menu.Close();}
             if(adaptiveMusic)adaptiveMusic.Apply(snapshot);
+            if(Doors){Doors.Door(0).State.Apply(snapshot.doorSea);Doors.Door(1).State.Apply(snapshot.doorTower);Doors.Door(2).State.Apply(snapshot.doorGallery);}
             SetBunkOccupants(snapshot.lowerBunkActor,snapshot.upperBunkActor);SetBedMask(snapshot.bedMask);if(immersionWorld&&immersionWorld.Narrator)immersionWorld.Narrator.Apply(snapshot);
             sleeping=snapshot.sleeping;sleepDay=snapshot.sleepDay;replicaFadeTarget=snapshot.fade;
             if(s4Presentation)s4Presentation.Night(sleeping,sleepDay,snapshot.fade);

@@ -20,6 +20,7 @@ namespace LighthouseKeepers.Net
         LighthouseKeepers.Gameplay.Interaction.HandRig leftHand,rightHand;
         float nextSend, nextScan;
         int serial;
+        readonly KeeperStature stature=new();
         byte leftPose, rightPose;
         public static CrewPoseStream Active { get; private set; }
         public FusionMessageChannel Channel => channel;
@@ -85,8 +86,11 @@ namespace LighthouseKeepers.Net
             nextSend = Time.unscaledTime + .05f;
             var head = rig.Camera.transform;
             var l = left ? left : head; var r = right ? right : head;
+            float floor=rig.Origin.transform.position.y;
+            stature.Observe(head.position.y-floor,.05f);
+            float standing=LocalKeeperBody.Current&&LocalKeeperBody.Current.StandingHeight>0?LocalKeeperBody.Current.StandingHeight:stature.Height>0?stature.Height:1.665f;
             var frame = new KeeperPoseFrame { Actor = channel.LocalActorId, Sequence = ++serial,
-                Head = head.position, HeadRotation = head.rotation, Left = l.position, LeftRotation = l.rotation,
+                Head = head.position, HeadRotation = head.rotation, FloorY=floor, StandingHeight=standing, Left = l.position, LeftRotation = l.rotation,
                 Right = r.position, RightRotation = r.rotation, LeftPose = leftHand?(byte)leftHand.CurrentPose:leftPose, RightPose = rightHand?(byte)rightHand.CurrentPose:rightPose };
 #if UNITY_EDITOR
             if(!XRSettings.isDeviceActive)
@@ -103,7 +107,7 @@ namespace LighthouseKeepers.Net
         void Receive(int sender, int kind, byte[] data)
         {
             if (kind != SubmitKind && kind != StateKind) return;
-            if (!KeeperPoseFrame.TryDecode(data,out var pose)) return;
+            if (!KeeperPoseFrame.TryDecode(data,out var pose)||pose.StandingHeight<=0) return;
             if (kind == SubmitKind)
             {
                 if (!channel.IsHost || !channel.IsActorConnected(sender)) return;

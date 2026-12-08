@@ -16,7 +16,7 @@ namespace LighthouseKeepers.Net
             foreach (var player in roster)
             {
                 if (player == null || !string.Equals(player.Id, playerId, StringComparison.Ordinal)) continue;
-                role = player.IsHost ? CrewAvatarRole.Captain : CrewAvatarRole.Fisherman;
+                role = player.Duty==CrewDuty.Lightkeeper?CrewAvatarRole.Captain:player.Duty==CrewDuty.Machinist?CrewAvatarRole.Fisherman:player.IsHost?CrewAvatarRole.Captain:CrewAvatarRole.Fisherman;
                 return true;
             }
             return false;

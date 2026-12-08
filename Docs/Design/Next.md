@@ -1,22 +1,14 @@
-## Latest steering — remote movement, uniforms and physical doors
+# Active checkpoint — crew, bunks, sea and physical doors (#152)
 
-Finish before the next install: send reliable floor/stature with remote poses;
-verify stairs and ceiling clearance; create older navy-uniform Keeper (full beard)
-and Machinist (moustache), preserving the new hardhat lamps; physical hand/body doors,
-clear Floor 4 glazing and a glass gallery door with opening-dependent storm audio.
-The preceding crew/bunk/sea checkpoint passed 20 Edit Mode + 25 Play Mode cases.
-No new APK has been installed since v65. Continue on final-touches / PR #152.
+Implemented on `final-touches` in `~/LighthouseKeepers-FinalTouches`: any-hand telegram reading, fitted walkie fingers, working hardhat lenses, two distinct bunks with shared rest, gradual coastal surge and intake pipe, older navy-uniform Keeper/Machinist, floor/stature-aware remote bodies and stair clearance, hand/body swing doors, clearer Floor 4 glass and door-dependent exterior/proximity sound. See [design](../FinalTouches/CrewDoors.md).
 
-## Current follow-up — crew, bunks and coastal surge (PR #152)
+Network target **LK-FINAL-TOUCHES3 / LK-Lab-Coop-v66**. Both headsets must update together. The prior five-item checkpoint is committed as `4996b552`. The final audit has 55 Edit Mode and 28 Play Mode passes, including unchanged Quest baseline checks. Real two-Editor verification exposed an omitted door action in the replay filter; corrected, with the existing command-window tests passing in the final audit. The real two-Editor rerun passes guest-open/host-close, floor/stature transport, role labels and helmet power. A synthetic playback source verifies door voice filtering; Editors stayed muted.
 
-In progress: telegram accepts an open hand or fist; visible working hardhat lamps;
-two separate bunks with shared rest; storm-driven sea rise and exterior intake pipe;
-walkie finger wrap. Network target LK-FINAL-TOUCHES3 / LK-Lab-Coop-v66.
-Run the focused interaction, authority and quality checks; inspect rendered evidence;
-then build, publish and install without launching. v65 remains the last verified APK
-until that work succeeds. Two-headset usability remains a headset check.
+Next: commit/push, build a fresh ARM64 IL2CPP APK, install without launching, publish a separate preview, update PR #152. v65 remains the installed binary until that succeeds. Do not merge/approve the PR or touch the root checkout. Natural two-headset play and sustained Quest performance remain unverified.
 
-# Active checkpoint — final touches playtest polish (#152)
+---
+
+# Previous checkpoint — final touches playtest polish (#152)
 
 The latest headset feedback is implemented on `final-touches` in `~/LighthouseKeepers-FinalTouches`, based on merged Sprint 5. Root `coop/two-headsets` and the Sprint 5 worktree remain untouched. Network **LK-FINAL-TOUCHES2 / LK-Lab-Coop-v65**; both testers must update together.
 

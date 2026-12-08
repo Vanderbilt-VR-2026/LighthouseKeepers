@@ -40,12 +40,15 @@ namespace LighthouseKeepers.WatchDemo
   void Zone(string name,Vector3 c,Vector3 size){var g=new GameObject(name);g.layer=2;g.transform.SetParent(transform,false);g.transform.position=c;var b=g.AddComponent<BoxCollider>();b.isTrigger=true;b.size=size;}
   void Update()
   {
-   var wanted=Weights(head.position);blend=Vector3.MoveTowards(blend,wanted,Time.deltaTime*Mathf.Sqrt(2)/settings.zoneFadeSeconds);float total=blend.x+blend.y+blend.z;if(total>0)blend/=total;
+   var wanted=Weights(head.position);
+   float leak=KeeperDoors.Active?KeeperDoors.Active.ExteriorLeak(head.position):0;
+   wanted=Vector3.Lerp(wanted,Vector3.right,leak);
+   blend=Vector3.MoveTowards(blend,wanted,Time.deltaTime*Mathf.Sqrt(2)/settings.zoneFadeSeconds);float total=blend.x+blend.y+blend.z;if(total>0)blend/=total;
    float storm=watch.State.Storm!=null?Mathf.Lerp(.75f,1.2f,(watch.State.Storm.Stage-1)/3f):1;
 
    beds[0].volume=settings.rainGains.x*blend.x*storm;beds[1].volume=settings.rainGains.y*blend.y*storm;beds[2].volume=settings.rainGains.z*blend.z*storm;
    if(Time.time>=nextGust){gustStart=Time.time;gustLength=Random.Range(5,9);nextGust=Time.time+Random.Range(15,40);}
-   float gust=Mathf.Sin(Mathf.Clamp01((Time.time-gustStart)/gustLength)*Mathf.PI);wind.volume=(.025f+.10f*gust)*(.35f+.65f*(blend.x+blend.z))*storm;wind.transform.position=head.position+new Vector3(2,1,0);windFilter.cutoffFrequency=Mathf.Lerp(1200,7000,blend.x+blend.z);
+   float gust=Mathf.Sin(Mathf.Clamp01((Time.time-gustStart)/gustLength)*Mathf.PI);wind.volume=(.025f+.10f*gust)*(.35f+.65f*blend.x+.15f*blend.z)*storm;wind.transform.position=head.position+new Vector3(2,1,0);windFilter.cutoffFrequency=Mathf.Lerp(1200,7000,blend.x+.12f*blend.z);
    if(Time.time<nextImpact)return;nextImpact=Time.time+Random.Range(.2f,.5f)*(blend.x>.5f?1:2);
    var a=pool[cursor++%pool.Length];if(a.isPlaying)return;
    int kind=head.position.y>9.7f?1:blend.x>.5f?2:blend.z>.5f?1:Random.value<.7f?0:3;Vector3 position=head.position;

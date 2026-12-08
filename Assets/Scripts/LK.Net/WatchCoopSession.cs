@@ -160,6 +160,8 @@ namespace LighthouseKeepers.Net
         void Update()
         {
             if(detached||!channel||!channel.Connected)return;
+            if(channel.IsHost&&watch is ICoopDoorView doorView&&poses)
+                foreach(var p in channel.Runner.ActivePlayers)if(poses.Sample(p.RawEncoded,out var dp))doorView.DoorContact(p.RawEncoded,dp.Head,dp.Left,dp.Right);
             if(channel.IsHost&&watch is ICoopBriefingView briefing)briefing.HoldBriefing(arrival.Hold(ArrivalPlayers,Ready));
             if(channel.IsHost&&PressureView!=null){var tool=watch.Target(CoopAction.WrenchClutch,0);var lease=tool?tool.GetComponent<FusionGrabBinding>():null;PressureView.PressureWorker(lease&&props.HasFreshLease(lease.Owner,lease.Id)?lease.Owner:0);}
             if(channel.IsHost&&revision!=watch.Revision)
@@ -240,6 +242,13 @@ namespace LighthouseKeepers.Net
                 }
                 if(recovery.KeeperDown(actor)&&c.action!=CoopAction.Retry&&c.action!=CoopAction.StatusRequest)return -1;
             }
+            if(c.action==CoopAction.SwingDoor) {
+                if(c.value!=(int)c.value||c.value<0||c.value>5||!(watch is ICoopDoorView doors))return -1;
+                int door=(int)c.value/2;
+                if(!c.pressed)return doors.DoorCommand(actor,door,Vector3.zero,false)?1:-1;
+                if(!poses.Sample(actor,out var dp))return -1;
+                return doors.DoorCommand(actor,door,(int)c.value%2==0?dp.Left:dp.Right,true)?1:-1;
+            }
             if(c.action==CoopAction.KeeperBreath)return c.value==0&&poses.Sample(actor,out _)&&(watch as ICoopBreathView)?.BreathCommand(actor,c.pressed)==true?1:-1;
             if(c.action==CoopAction.Bed)
             {
@@ -308,7 +317,7 @@ namespace LighthouseKeepers.Net
         }
         void Left(int actor)
         {
-            (watch as ICoopManualPumpView)?.ManualPumpActorLeft(actor);(watch as ICoopEngineAssistView)?.EngineActorLeft(actor);PressureView?.PressureActorLeft(actor);ConnectedView?.RadioActorLeft(actor);
+            (watch as ICoopDoorView)?.DoorActorLeft(actor);(watch as ICoopManualPumpView)?.ManualPumpActorLeft(actor);(watch as ICoopEngineAssistView)?.EngineActorLeft(actor);PressureView?.PressureActorLeft(actor);ConnectedView?.RadioActorLeft(actor);
             nonces.Remove(actor);acknowledged.Remove(actor);commands.Remove(actor);beds.Remove(actor);lastPull.Remove(actor);rateStart.Remove(actor);rateCount.Remove(actor);
             if(micActor==actor){micActor=0;micPressed=false;}
             if(wrenchActor==actor){wrenchActor=0;wrenchPressed=false;}

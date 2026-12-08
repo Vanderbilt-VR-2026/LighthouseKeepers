@@ -29,7 +29,7 @@ namespace LighthouseKeepers.WatchDemo {
    if(!navigation.SampleFloor(tuning.start,out var start)){navigation.Dispose();navigation=null;return false;}
    actor=new GameObject("Owen — scripted keeper");actor.transform.position=start;
    agent=actor.AddComponent<NavMeshAgent>();agent.height=1.8f;agent.radius=.2f;agent.speed=tuning.walkSpeed;agent.acceleration=6;agent.angularSpeed=160;agent.stoppingDistance=tuning.arriveDistance;agent.autoBraking=true;
-   var prefab=Resources.Load<GameObject>("PF_CompanionKeeper");if(!prefab){Retire();return false;}
+   var prefab=Resources.Load<GameObject>(Duty==CrewDuty.Machinist?"PF_HarborMachinist":"PF_CompanionKeeper");if(!prefab){Retire();return false;}
    model=Instantiate(prefab,actor.transform).GetComponent<CrewAvatarModel>();if(!model||!model.PrepareVisualOnly(out _)){Retire();return false;}
    nameRoot=new GameObject("Owen cloth name patch").transform;nameRoot.SetParent(actor.transform,false);
    nameTag=new GameObject("Keeper name").AddComponent<TextMeshPro>();nameTag.transform.SetParent(nameRoot,false);nameTag.rectTransform.sizeDelta=new Vector2(.13f,.045f);nameTag.fontSize=.38f;nameTag.textWrappingMode=TextWrappingModes.NoWrap;nameTag.alignment=TextAlignmentOptions.Center;nameTag.color=new Color(.8f,.74f,.56f);nameTag.text=KeeperStrings.Get("companion.name");

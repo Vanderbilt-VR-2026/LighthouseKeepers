@@ -16,6 +16,11 @@ namespace LighthouseKeepers.Core
         // Floor 2, away from the stairs and both generator operating positions.
         public Vector3 pumpPosition = new Vector3(2.007518f,4.35f,-2.867032f);
         public float pumpYaw = -35f;
+        [Header("Physical doors")]
+        [Range(90,100)] public float maximumDoorAngle=100f;
+        [Range(30,120)] public float doorPushDegreesPerSecond=75f;
+        [Range(90,360)] public float doorHandDegreesPerSecond=240f;
+        [Range(2,6)] public float openDoorSoundRangeM=4f;
         [Header("Coastal surge")]
         [Min(5)] public float swellPeriodSeconds=14f;
         [Min(0)] public float maximumSeaRiseM=1.65f;
