@@ -9,6 +9,7 @@ namespace LighthouseKeepers.WatchDemo
   WatchDemoController watch;AudioPassSettings settings;AudioSource[] deck;AudioSource stings;
   bool continuous,accentObserved,survivalScore;float calmCursor,fadeDuration=2;double safeSince=-1;int previousLesson;
   AudioClip mainLoop,intenseHit;readonly MusicAccentGate accentGate=new();
+  public float ExternalDuck {get;set;}=1;
   public bool ContinuousScore=>continuous;public int OverlayCount {get;private set;}
   public bool OverlayPlaying=>continuous&&deck[1].isPlaying;public float MainTime=>continuous?deck[0].time:0;
   public string MainClip=>survivalScore&&clips!=null?clips[0]?.name:continuous?mainLoop.name:"legacy";
@@ -91,7 +92,7 @@ namespace LighthouseKeepers.WatchDemo
   {
    if(!clips[next]&&!continuous)return;fadeDuration=survivalScore?(next==2?settings.crisisCrossfadeSeconds:settings.calmCrossfadeSeconds):settings.crossfadeSeconds;mode=next;since=at;if(!horrorDeck){SetDeck(clips[next],age);fadeAge=age;}
   }
-  float Gain(AudioClip clip)=>survivalScore&&clip==clips[0]?settings.calmWatchVolume:settings.musicVolume;
+  float Gain(AudioClip clip)=>(survivalScore&&clip==clips[0]?settings.calmWatchVolume:settings.musicVolume)*ExternalDuck;
   void SetDeck(AudioClip clip,float age)
   {
    if(continuous){if(!deck[0].isPlaying){deck[0].time=age%mainLoop.length;deck[0].Play();}return;}if(!clip)return;

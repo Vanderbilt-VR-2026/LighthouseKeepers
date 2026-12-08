@@ -89,8 +89,8 @@ namespace LighthouseKeepers.Core.Progression
             frame.hold[i]+=(float)Math.Min(limit-frame.hold[i],to-from);return true;
         }
         public float Steady(int i) => frame.steady[i]/steadySeconds;
-        public int TrackingShip(double now){if(!frame.cleared)return -1;for(int i=0;i<Count;i++)if((!events[i].safePreview||events[i].aimingTutorial)&&!Passed(i)&&now>=events[i].sightedAtSeconds+frame.departureWait&&now<Exit(i))return i;return -1;}
-        public bool InWindow(int i, double now) => !Passed(i) && now >= WindowStart(i) && now < Exit(i);
+        public int TrackingShip(double now){if(Lost||!frame.cleared)return -1;for(int i=0;i<Count;i++)if((!events[i].safePreview||events[i].aimingTutorial)&&!Passed(i)&&now>=events[i].sightedAtSeconds+frame.departureWait&&now<Exit(i))return i;return -1;}
+        public bool InWindow(int i, double now) => !Lost && !Passed(i) && now >= WindowStart(i) && now < Exit(i);
         public bool AnyWindow(double now) { for (int i = 0; i < Count; i++) if (InWindow(i, now)) return true; return false; }
         public float Danger
         {

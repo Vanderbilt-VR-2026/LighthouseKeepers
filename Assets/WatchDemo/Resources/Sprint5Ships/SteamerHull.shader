@@ -8,6 +8,7 @@ Shader "Lighthouse/Steamer hull and lamps"
  #pragma multi_compile_fog
  #pragma multi_compile_instancing
  #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+ float4 _LK_WarFire;
  half _LK_Lightning;
  float4 _LK_BeaconOrigin, _LK_BeaconDirection;
  half _LK_BeaconAmount;
@@ -24,6 +25,7 @@ Shader "Lighthouse/Steamer hull and lamps"
   half reach=1-smoothstep(_LK_BeaconOrigin.w*.80,max(1,_LK_BeaconOrigin.w),distanceToLamp);
   half hit=cone*reach*_LK_BeaconAmount*(.18+.82*saturate(dot(n,-direction)));
   lighting+=half3(1,.82,.51)*hit;
+  float3 toFire=_LK_WarFire.xyz-i.world;half fire=saturate(1-dot(toFire,toFire)/2500)*_LK_WarFire.w;lighting+=half3(1,.38,.09)*fire*(.3+.7*saturate(dot(n,normalize(toFire+1e-4))));
   half3 col=i.color.rgb*lighting;col=lerp(col,i.color.rgb*1.25,i.color.a);
   half3 fogged=MixFog(col,i.fog);fogged=lerp(fogged,max(fogged,i.color.rgb*.25),i.color.a);return half4(fogged,1);
  }

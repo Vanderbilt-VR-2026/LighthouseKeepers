@@ -7,7 +7,7 @@ namespace LighthouseKeepers.WatchDemo
     // Only renders the host clock/outcomes; no client can save or wreck a ship locally.
     public sealed class ShipFleetPresentation : MonoBehaviour
     {
-        Transform seaSurface;
+        Transform seaSurface;ParticleSystem mineSmoke;Material mineSmokeMaterial;
         AudioLowPassFilter[] hornFilters,engineFilters;Camera listener;float exterior=1;
         WatchDemoController watch; SteamerView[] ships; AudioSource[] voices,engines; int[] hornBeat; bool[] windowCue; ImmersionAtmosphere atmosphere;
         AudioClip horn,thanks,crash,engine; int day,seen,passed,wreck=-1;float sea=-.45f,shownClock,wreckAge;
@@ -20,6 +20,7 @@ namespace LighthouseKeepers.WatchDemo
         }
         void ResetFleet()
         {
+            if(mineSmokeMaterial)Destroy(mineSmokeMaterial);mineSmoke=null;
             if(ships!=null)foreach(var ship in ships)if(ship)Destroy(ship.gameObject);
             day=watch.State.Day;seen=passed=0;wreck=-1;wreckAge=0;shownClock=(float)watch.State.Elapsed;
             var events=watch.State.Scenario.ships;ships=new SteamerView[events.Length];voices=new AudioSource[events.Length];engines=new AudioSource[events.Length];hornFilters=new AudioLowPassFilter[events.Length];engineFilters=new AudioLowPassFilter[events.Length];hornBeat=new int[events.Length];windowCue=new bool[events.Length];
@@ -55,6 +56,10 @@ namespace LighthouseKeepers.WatchDemo
                 ships[i].gameObject.SetActive(visible);if(!visible)continue;
                 if(!wrecked&&!engines[i].isPlaying&&engine)engines[i].Play();
                 if(wrecked)engines[i].Stop();
+                if(i==0&&watch.War&&watch.War.Frame.Has(2)&&watch.War.Frame.impacts>0){
+                    if(!mineSmoke){mineSmoke=new GameObject("Mine-damaged hull smoke").AddComponent<ParticleSystem>();mineSmoke.transform.SetParent(ships[i].transform,false);mineSmoke.transform.localPosition=new Vector3(0,4,-8);mineSmoke.transform.localRotation=Quaternion.Euler(-90,0,0);var m=mineSmoke.main;m.loop=true;m.maxParticles=32;m.startLifetime=7;m.startSize=new ParticleSystem.MinMaxCurve(1,3);m.startSpeed=1.5f;var e=mineSmoke.emission;e.rateOverTime=4;mineSmokeMaterial=new Material(Resources.Load<Shader>("WartimeBillboard"));mineSmokeMaterial.SetColor("_BaseColor",new Color(.12f,.14f,.16f,.55f));mineSmoke.GetComponent<ParticleSystemRenderer>().sharedMaterial=mineSmokeMaterial;}
+                    if(!mineSmoke.isPlaying)mineSmoke.Play();
+                }
                 // A bounded approach call every 24 simulation seconds, spatially carried by the vessel.
                 int call=(int)(age/24);if(!wrecked&&age<approach+events[i].windowSeconds&&call!=hornBeat[i]){hornBeat[i]=call;if(age%24<3)Play(i,horn);}
                 if(!windowCue[i]&&age>=approach){windowCue[i]=true;if(age-approach<3&&atmosphere)atmosphere.ShipPassageLightning();}
@@ -66,6 +71,6 @@ namespace LighthouseKeepers.WatchDemo
             }
         }
         void Play(int i,AudioClip clip){if(clip){voices[i].Stop();voices[i].clip=clip;voices[i].Play();}}
-        void OnDestroy(){if(ships!=null)foreach(var ship in ships)if(ship)Destroy(ship.gameObject);}
+        void OnDestroy(){if(mineSmokeMaterial)Destroy(mineSmokeMaterial);if(ships!=null)foreach(var ship in ships)if(ship)Destroy(ship.gameObject);}
     }
 }

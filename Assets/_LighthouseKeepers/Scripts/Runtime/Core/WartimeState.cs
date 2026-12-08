@@ -10,7 +10,7 @@ namespace LighthouseKeepers.Core
  }
  [Serializable] public sealed class WartimeFrame
  {
-  public int flags,day=1;public double clock;public bool struck,lessonCleared,waveStarted;
+  public int flags,day=1,seed=1;public double clock;public bool struck,lessonCleared,waveStarted,attackStarted;public double attackAt;
   public int gunActor,searchActor,shotSerial,minesDestroyed,impacts,lastHit=-1;
   public double gunSeen,searchSeen,lastShot,lastImpact;
   public float gunYaw=-65,gunPitch=12,searchYaw=-65,searchPitch=12;
@@ -20,7 +20,7 @@ namespace LighthouseKeepers.Core
   public static bool Time(double v)=>double.IsFinite(v)&&v>=0&&v<10000000;
   public static bool Point(Vector3 v)=>float.IsFinite(v.x)&&float.IsFinite(v.y)&&float.IsFinite(v.z)&&v.sqrMagnitude<10000000;
   public bool Valid(){
-   if(flags<0||flags>31||day<1||!Time(clock)||gunActor<0||searchActor<0||shotSerial<0||minesDestroyed<0||impacts<0||lastHit< -1||lastHit>5||!Time(gunSeen)||!Time(searchSeen)||!Time(lastShot)||!Time(lastImpact)||!Point(shotDirection))return false;
+   if(!Time(attackAt)||flags<0||flags>31||seed<1||day<1||!Time(clock)||gunActor<0||searchActor<0||shotSerial<0||minesDestroyed<0||impacts<0||lastHit< -1||lastHit>5||!Time(gunSeen)||!Time(searchSeen)||!Time(lastShot)||!Time(lastImpact)||!Point(shotDirection))return false;
    if(!float.IsFinite(gunYaw)||!float.IsFinite(searchYaw)||!float.IsFinite(gunPitch)||!float.IsFinite(searchPitch)||Math.Abs(gunYaw)>180||Math.Abs(searchYaw)>180||Math.Abs(gunPitch)>90||Math.Abs(searchPitch)>90||mines==null||mines.Length!=6)return false;
    foreach(var m in mines)if(m==null||!m.Valid())return false;return true;
   }
@@ -29,7 +29,7 @@ namespace LighthouseKeepers.Core
  public sealed class WartimeState
  {
   public WartimeFrame Frame {get;private set;}=new();readonly WartimeTuning tuning;bool firing;
-  public WartimeState(WartimeTuning t,int day,int flags){tuning=t;Frame.day=day;Frame.flags=flags;}
+  public WartimeState(WartimeTuning t,int day,int flags,int seed=1){tuning=t;Frame.day=day;Frame.flags=flags;Frame.seed=Math.Max(1,seed);}
   public bool Tutorial=>Frame.Has(2)&&Frame.day==1&&!Frame.lessonCleared;
   public bool LiveMines {get{foreach(var m in Frame.mines)if(m.status==1)return true;return false;}}
   public Vector3 GunPivot=>tuning.gunMount+Vector3.up*tuning.mountHeight;
@@ -48,8 +48,8 @@ namespace LighthouseKeepers.Core
    }
    return strike;
   }
-  void Spawn(int i,bool lesson){Frame.mines[i]=new SeaMineFrame{status=1,born=Frame.clock,lesson=lesson,start=new Vector3(lesson?-58:-76-i*5,-.45f,lesson?20:40-i*18),end=new Vector3(-42,-.45f,lesson?13:35-i*18)};}
-  public void StartWave(){if(!Frame.Has(2)||Frame.waveStarted||Tutorial||LiveMines)return;Frame.waveStarted=true;for(int i=0;i<Math.Min(6,1+(Frame.day-1)/2);i++)Spawn(i,false);}
+  void Spawn(int i,bool lesson){uint h=unchecked((uint)(Frame.seed+i*19349663));h^=h<<13;h^=h>>17;h^=h<<5;float offset=(h%1000)/1000f*12-6;Frame.mines[i]=new SeaMineFrame{status=1,born=Frame.clock,lesson=lesson,start=new Vector3(lesson?-58:-76-i*5,-.45f,lesson?20:40-i*18+offset),end=new Vector3(-42,-.45f,lesson?13:35-i*18+offset*.5f)};}
+  public void StartWave(){if(!Frame.Has(2)||Frame.waveStarted||Tutorial||LiveMines)return;Frame.waveStarted=true;for(int i=0;i<Math.Min(6,Frame.day);i++)Spawn(i,false);}
   public Vector3 MinePosition(int i){var m=Frame.mines[i];float duration=Mathf.Max(tuning.minimumDriftSeconds,tuning.mineDriftSeconds-(Frame.day-1)*3);float a=(float)((m.status>=2?m.ended:Frame.clock)-m.born)/duration;var p=Vector3.Lerp(m.start,m.end,Mathf.Clamp(a,0,m.lesson?.75f:1));p.y+=.22f*Mathf.Sin((float)(m.status>=2?m.ended:Frame.clock)*.9f+i*2);return p;}
   public bool CanSeeMine(int i)=>Frame.mines[i].lesson||Frame.mines[i].revealedUntil>Frame.clock;
   public void Reveal(Vector3 origin,Vector3 direction,float halfAngle){for(int i=0;i<6;i++)if(Frame.mines[i].status==1&&Vector3.Angle(direction,MinePosition(i)-origin)<=halfAngle)Frame.mines[i].revealedUntil=Frame.clock+tuning.revealSeconds;}
@@ -72,6 +72,7 @@ namespace LighthouseKeepers.Core
    if(nearest>=0){var mine=Frame.mines[nearest];mine.status=2;mine.ended=Frame.clock;Frame.lastHit=nearest;Frame.minesDestroyed++;if(mine.lesson)Frame.lessonCleared=true;}
   }
   public bool ConvoyImpact(bool vulnerable){if(!vulnerable)return false;for(int i=0;i<6;i++){var m=Frame.mines[i];if(m.status!=1||m.lesson)continue;float duration=Mathf.Max(tuning.minimumDriftSeconds,tuning.mineDriftSeconds-(Frame.day-1)*3);if(Frame.clock-m.born>=duration){m.status=3;m.ended=Frame.clock;Frame.impacts++;Frame.lastImpact=Frame.clock;return true;}}return false;}
+  public bool TryAttack(bool visible){if(!Frame.Has(4)||Frame.attackStarted||Frame.day!=1&&Frame.day%3!=0||!visible||Frame.clock<tuning.attackEarliestSeconds||Tutorial&&!Frame.lessonCleared&&Frame.clock<75)return false;Frame.attackStarted=true;Frame.attackAt=Frame.clock;return true;}
   public void Leave(int actor){Control(actor,0,default,default,false,false,false,false);Control(actor,1,default,default,false,false,false,false);}
   public bool Apply(WartimeFrame f){if(f==null||!f.Valid())return false;Frame=f;return true;}
  }

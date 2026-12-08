@@ -11,6 +11,9 @@ namespace LighthouseKeepers.Core
   [Min(1)] public float firstMineSeconds=20,mineDriftSeconds=65,minimumDriftSeconds=30,revealSeconds=12;
   [Range(1,10)] public float roundsPerSecond=6,searchHalfAngle=9;
   [Min(.1f)] public float toolLeaseSeconds=.45f,gripReach=.95f,mineHitRadius=1.8f,mountHeight=1.22f;
+  [Min(1)] public float attackEarliestSeconds=28,torpedoSeconds=6,burnSeconds=65;
+  public Vector3 tankerPosition=new(-100,-.45f,55),torpedoStart=new(-145,-.45f,-25);
+  public float battleCueSeconds=30,musicFadeSeconds=4;
   public float mountYaw=-65,yawRange=65;
   public Vector3 gunMount=new(-3.40f,9.93f,2.10f),searchMount=new(-1.65f,9.93f,3.65f);
   public Vector3 gunSpawn=new(-2.95f,9.97f,1.90f),searchSpawn=new(-1.35f,9.97f,3.12f);

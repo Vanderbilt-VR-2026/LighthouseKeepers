@@ -7,3 +7,7 @@
 ## Mounted defense
 
 Seven state tests pass, including harmless introductory mines, invalid/one-hand inputs, exclusive ownership, disconnect expiry, finite replica validation, bounded escalating mine counts and persistent searchlight reveal. Two Lab Play Mode tests pass; the mine completion test was rerun after correcting the FBX root scale and now asserts actual visible mesh bounds. Both cold-open and mine completion ran in the real gallery, with Owen spawned and active. Original Blender models total 740 pedestal / 2,836 gun / 1,644 mine triangles. Gun control captions were turned to face the operator after visual inspection. These checks do not establish worn controller reach or transport synchronization.
+
+## Outer-channel attack
+
+Eight state tests pass. A dedicated Lab Play Mode test verifies that the tanker flames render while the playable convoy remains unlost and its mine-impact counter remains zero. Attack start is host-owned, waits for a keeper to look toward the outer channel, and fires once on eligible watches. The visual inspection led to adding localized fire illumination to the existing sea and hull shaders; its global defaults to zero and clears on teardown. The supplied battle track is prepared with two-pass loudness normalization and a restrained gain, with four-second transitions to the existing calm music.
