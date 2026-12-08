@@ -20,6 +20,7 @@ namespace LighthouseKeepers.WatchDemo
         CrewCompanion companion;
         readonly RaycastHit[] hits = new RaycastHit[24];
         readonly int[] lastActor = new int[2];
+        KeeperHelmet[] helmets=System.Array.Empty<KeeperHelmet>();float nextHelmetScan;
 
         public IEnumerable<Light> Lights { get { if (local) yield return local; if (partner) yield return partner; } }
         public static KeeperHeadlamps Create(WatchDemoController w, Transform trackedHead)
@@ -37,7 +38,7 @@ namespace LighthouseKeepers.WatchDemo
                 pixels[y*64+x]=new Color(edge,edge,edge,edge);
             }
             cookie.SetPixels(pixels); cookie.Apply(false,true);
-            local=Lamp("Your helmet beam",head); local.transform.localPosition=new Vector3(0,.10f,.04f);
+            local=Lamp("Your helmet beam",head); local.transform.localPosition=KeeperHelmet.LensOffset;
             partner=Lamp("Other keeper helmet beam",transform); partner.enabled=false;
         }
         Light Lamp(string label,Transform parent)
@@ -65,7 +66,7 @@ namespace LighthouseKeepers.WatchDemo
             var s=watch.State;
             if(lastActor[slot]!=actor){s.RepelWithLantern(slot,Time.deltaTime,false,false);lastActor[slot]=actor;}
             var drowned=s.Drowned; bool present=drowned?.Phase==DrownedPhase.Manifest && drowned.Anchored;
-            var origin=eye+Vector3.up*.10f+forward.normalized*.04f;
+            var origin=eye+Quaternion.LookRotation(forward.sqrMagnitude>.1f?forward:Vector3.forward)*KeeperHelmet.LensOffset;
             var target=present?new Vector3(drowned.X,drowned.Y+1.2f,drowned.Z):Vector3.zero;
             bool aim=active&&present&&InBeam(origin,forward,target,s.Sprint5.lanternHighRange,HorrorTuning.Current.lanternHighBeamInner)&&Clear(origin,target);
             s.RepelWithLantern(slot,Time.deltaTime,active,aim);
@@ -80,13 +81,15 @@ namespace LighthouseKeepers.WatchDemo
             // automatic backup for an outage, disabled circuit, or blackout scene.
             bool active=!watch.Sleeping&&!s.Failed&&!s.HasPower(PowerCircuit.Lights);
             local.enabled=active;
+            if(Time.unscaledTime>=nextHelmetScan){nextHelmetScan=Time.unscaledTime+1;helmets=FindObjectsByType<KeeperHelmet>(FindObjectsSortMode.None);}
+            foreach(var helmet in helmets)if(helmet&&helmet.Lit!=active)helmet.SetLit(active);
             watch.DrownedViewers(out int a,out var p,out var f,out int b,out var q,out var g);
             var locations=s.Coop as ICoopKeeperLocations;int localActor=locations?.LocalActor??0;
             bool other=false;Vector3 eye=default, forward=default;
             if(localActor!=0&&a!=0&&a!=localActor){other=true;eye=p;forward=f;}
             else if(localActor!=0&&b!=0&&b!=localActor){other=true;eye=q;forward=g;}
             if(!other){companion??=watch.GetComponent<CrewCompanion>();if(companion)other=companion.HeadlampPose(out eye,out forward);}
-            if(other&&forward.sqrMagnitude>.5f){partner.transform.SetPositionAndRotation(eye+Vector3.up*.10f+forward.normalized*.04f,Quaternion.LookRotation(forward,Vector3.up));partner.enabled=active;}
+            if(other&&forward.sqrMagnitude>.5f){var qhat=Quaternion.LookRotation(forward,Vector3.up);partner.transform.SetPositionAndRotation(eye+qhat*KeeperHelmet.LensOffset,qhat);partner.enabled=active;}
             else partner.enabled=false;
             if(s.ReadOnly||s.Lanterns==null)return;
             // In solo, slot zero uses the actual tracked head even before a network pose exists.

@@ -38,12 +38,12 @@ namespace LighthouseKeepers.WatchDemo
             if(surface){var b=surface.bounds;spot=new Vector3(b.center.x+.12f,b.max.y,b.min.z+.14f);}
             transform.SetPositionAndRotation(spot+new Vector3(0,.10f,index*.18f),Quaternion.Euler(0,90,0));
             home=transform.position;homeRotation=transform.rotation;
-            p.Part("Handheld enamel body",transform,Vector3.zero,new Vector3(.052f,.18f,.032f),p.Dark);
-            for(int i=0;i<5;i++)p.Part("Speaker grille",transform,new Vector3(0,.035f-i*.012f,.018f),new Vector3(.038f,.003f,.004f),p.Metal);
-            p.Part("Rubber aerial",transform,new Vector3(-.025f,.155f,0),new Vector3(.009f,.14f,.009f),p.Dark);
-            p.Part("Push to talk button",transform,new Vector3(.03f,0,0),new Vector3(.012f,.04f,.025f),p.Brass);
-            lamp=p.Part("Transmit indicator",transform,new Vector3(.014f,.07f,.018f),new Vector3(.012f,.012f,.008f),p.Brass).GetComponent<Renderer>();
-            status=p.Text("Radio face stencil",PlayerStrings.Get("connected.radioUse"),transform,new Vector3(0,-.055f,.019f),.00065f);
+            p.Part("Handheld enamel body",transform,Vector3.zero,new Vector3(.040f,.18f,.025f),p.Dark);
+            for(int i=0;i<5;i++)p.Part("Speaker grille",transform,new Vector3(0,.035f-i*.012f,.014f),new Vector3(.032f,.003f,.003f),p.Metal);
+            p.Part("Rubber aerial",transform,new Vector3(-.016f,.155f,0),new Vector3(.009f,.14f,.009f),p.Dark);
+            p.Part("Push to talk button",transform,new Vector3(.022f,0,0),new Vector3(.008f,.04f,.018f),p.Brass);
+            lamp=p.Part("Transmit indicator",transform,new Vector3(.011f,.07f,.014f),new Vector3(.012f,.012f,.008f),p.Brass).GetComponent<Renderer>();
+            status=p.Text("Radio face stencil",PlayerStrings.Get("connected.radioUse"),transform,new Vector3(0,-.055f,.015f),.00065f);
             // The Quest near-hand caster ignores trigger colliders. Enlarge the
             // solid pickup volume modestly so it can actually find the small case.
             var col=gameObject.AddComponent<BoxCollider>();col.size=new Vector3(.11f,.22f,.09f);col.center=new Vector3(0,.01f,0);
@@ -52,7 +52,7 @@ namespace LighthouseKeepers.WatchDemo
             var attach=M2StationParts.Root("Radio palm contact",transform,new Vector3(0,-.035f,0));
             // Turn the case around in the tracked grip; aerial stays up, speaker faces the keeper.
             attach.localRotation=Quaternion.Euler(0,180,0);
-            physicalGrip=gameObject.AddComponent<PhysicalGrip>();physicalGrip.Configure(attach,HandPose.WrapGrip);
+            physicalGrip=gameObject.AddComponent<PhysicalGrip>();physicalGrip.Configure(attach,HandPose.RadioGrip);
             grab.useDynamicAttach=false;
             // Exclude the walking capsule, never the hand triggers: ignoring those also
             // removes XRDirectInteractor hover, although manual-selection tests still pass.

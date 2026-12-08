@@ -16,6 +16,11 @@ namespace LighthouseKeepers.Core
         // Floor 2, away from the stairs and both generator operating positions.
         public Vector3 pumpPosition = new Vector3(2.007518f,4.35f,-2.867032f);
         public float pumpYaw = -35f;
+        [Header("Coastal surge")]
+        [Min(5)] public float swellPeriodSeconds=14f;
+        [Min(0)] public float maximumSeaRiseM=1.65f;
+        [Min(0)] public float risingSeaSpeedMPerSecond=.06f;
+        [Range(0,.25f)] public float swellLeakVariation=.10f;
         static FinalTouchesTuning current;
         public static FinalTouchesTuning Current
         {

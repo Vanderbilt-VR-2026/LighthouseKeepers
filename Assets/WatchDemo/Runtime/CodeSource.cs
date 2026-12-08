@@ -99,7 +99,7 @@ namespace LighthouseKeepers.WatchDemo
         void UpdateInk()
         {
             night.text="NIGHT "+watch.State.Day.ToString("00");
-            message.text=Revealed?CodeText(watch.State.Radio):allowed?"MACHINIST\nPRESS ENTER TO READ":"MACHINIST'S COPY\nAsk your partner over the walkie.";
+            message.text=Revealed?CodeText(watch.State.Radio):allowed?"MACHINIST\nTOUCH PAPER OR ENTER":"MACHINIST'S COPY\nAsk your partner over the walkie.";
             message.fontSize=Revealed?.22f:.32f;
             message.textWrappingMode=Revealed?TextWrappingModes.NoWrap:TextWrappingModes.Normal;
         }

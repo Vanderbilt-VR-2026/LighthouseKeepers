@@ -4,7 +4,7 @@ using UnityEngine;
 namespace LighthouseKeepers.Gameplay.Interaction
 {
     public interface IHandPoseTarget { HandPose RequiredPose { get; } }
-    public enum HandPose { Open, Fist, WrapGrip, Pinch, PumpHandle }
+    public enum HandPose { Open, Fist, WrapGrip, Pinch, PumpHandle, RadioGrip }
 
     // Discrete local intent. Simulation/progression/network owners subscribe and validate authority.
     public static class InteractionEvents

@@ -53,6 +53,11 @@ namespace LighthouseKeepers.Lobby
         void PressureActorLeft(int actor);
     }
     public interface ICoopBedPresentation { void SetBedMask(int mask); }
+    public interface ICoopBunkView
+    {
+        bool BunkReach(int berth,Vector3 head,Vector3 left,Vector3 right);
+        void SetBunkOccupants(int lower,int upper);
+    }
     public interface ICoopWrenchClutch
     {
         bool RemoteWrenchTrigger(Component prop);

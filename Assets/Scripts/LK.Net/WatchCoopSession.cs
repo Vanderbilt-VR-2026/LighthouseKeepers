@@ -243,6 +243,13 @@ namespace LighthouseKeepers.Net
             if(c.action==CoopAction.KeeperBreath)return c.value==0&&poses.Sample(actor,out _)&&(watch as ICoopBreathView)?.BreathCommand(actor,c.pressed)==true?1:-1;
             if(c.action==CoopAction.Bed)
             {
+                if(watch is ICoopBunkView bunk) {
+                    if(c.value==2&&!c.pressed){beds.Remove(actor);UpdateStatus();return 1;}
+                    if(c.value!=0&&c.value!=1||!c.pressed||!poses.Sample(actor,out var hands)||!bunk.BunkReach((int)c.value,hands.Head,hands.Left,hands.Right))return -1;
+                    if(!watch.CanSleep)return watch.ApplyCommand(CoopAction.Bed,0,false);
+                    if(!beds.Occupy(actor,(int)c.value,true))return -1;
+                    UpdateStatus();TryBed();return 1;
+                }
                 if(!poses.Sample(actor,out var pose)||Vector3.Distance(pose.Head,watch.BedPosition)>=1.8f)return -1;
                 if(!watch.CanSleep)return watch.ApplyCommand(CoopAction.Bed,0,false);
                 beds.Add(actor,true);UpdateStatus();TryBed();return 1;
@@ -288,9 +295,13 @@ namespace LighthouseKeepers.Net
         }
         void UpdateStatus()
         {
+            if(channel&&channel.IsHost&&watch.CanSleep&&watch is ICoopBunkView) {
+                foreach(var p in channel.Runner.ActivePlayers)if(beds.Contains(p.RawEncoded)&&(!poses.Sample(p.RawEncoded,out var pose)||Vector3.Distance(pose.Head,watch.BedPosition)>=2.1f))beds.Remove(p.RawEncoded);
+            }
             watch.CrewStatus(beds.Count,crew.Players.Count,notice);
             if(watch is ICoopBedPresentation lamps&&channel&&channel.Runner)
             {
+                if(watch is ICoopBunkView bunk){int a=beds.ActorAt(0),b=beds.ActorAt(1);bunk.SetBunkOccupants(a,b);lamps.SetBedMask((a>0?1:0)|(b>0?2:0));return;}
                 int mask=0;foreach(var p in channel.Runner.ActivePlayers)if(beds.Contains(p.RawEncoded))mask|=p==channel.Runner.LocalPlayer?1:2;
                 lamps.SetBedMask(mask);
             }

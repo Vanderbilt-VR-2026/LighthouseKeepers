@@ -41,6 +41,7 @@ namespace LighthouseKeepers.Net
         public float VisualLift {get;set;}
         bool placed,attempted;
         public SkinnedMeshRenderer Skin {get;private set;}
+        public LighthouseKeepers.Core.KeeperHelmet Helmet {get;private set;}
         public float ReferenceEyeHeight=>rig==null?1.665f:rig.eyeReference.y-rig.floorHeight;
         public Vector3 EyePosition=>bones==null?transform.position:bones[head].TransformPoint(eyeInHead);
         public Transform Joint(string name)=>rig!=null&&rig.Indices.TryGetValue(name,out int index)?bones[index]:null;
@@ -78,6 +79,9 @@ namespace LighthouseKeepers.Net
             leftHip=Index("LeftUpperLeg");leftKnee=Index("LeftLowerLeg");leftAnkle=Index("LeftFoot");
             rightHip=Index("RightUpperLeg");rightKnee=Index("RightLowerLeg");rightAnkle=Index("RightFoot");
             eyeInHead=Quaternion.Inverse(rig.joints[head].rotation)*(rig.eyeReference-rig.joints[head].position);
+            // The local first-person body deliberately has no head/hat geometry.
+            if(rigSource.name=="HarborKeeperRig")
+                Helmet=LighthouseKeepers.Core.KeeperHelmet.Create(bones[head],eyeInHead,Quaternion.Inverse(rig.joints[head].rotation));
             // In the generated hanging rest pose the fingers point down. Map them to controller +Z.
             leftWristOffset=Quaternion.Euler(-90,0,0)*rig.joints[leftWrist].rotation;
             rightWristOffset=Quaternion.Euler(-90,0,0)*rig.joints[rightWrist].rotation;
@@ -215,7 +219,7 @@ namespace LighthouseKeepers.Net
         }
         static Vector3 FingerCurls(byte pose,float grip,float trigger)
         {
-            if(pose==1||pose==2||pose==4){grip=Mathf.Max(grip,.85f);trigger=Mathf.Max(trigger,.85f);}
+            if(pose==1||pose==2||pose==4||pose==5){grip=Mathf.Max(grip,.85f);trigger=Mathf.Max(trigger,.85f);}
             if(pose==3)trigger=Mathf.Max(trigger,.85f);
             return new Vector3(grip,trigger,trigger*.65f); // Free grip leaves the thumb and index extended, matching the local pointing hand.
         }

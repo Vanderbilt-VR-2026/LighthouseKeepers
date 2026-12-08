@@ -15,7 +15,7 @@ namespace LighthouseKeepers.WatchDemo
         public void PressureActorLeft(int actor){state.Pressure?.Hold(actor,false);}
         public int Revision {get;private set;}
         public bool CanSleep=>state!=null&&!sleeping&&!state.Failed&&state.Complete&&state.HasNextDay;
-        public Vector3 BedPosition=>bed.position+Vector3.up*1.3f;
+        public Vector3 BedPosition=>Bunks?Bunks.SleepCentre:bed.position+Vector3.up*1.3f;
         int crewBeds,crewKeepers;
         string crewNotice="";
         float currentFade,replicaFadeTarget;
@@ -106,7 +106,7 @@ namespace LighthouseKeepers.WatchDemo
             bedPrompt.text=near?(CanSleep?SleepPrompt+LighthouseKeepers.Core.PlayerStrings.Get("legacy.WatchDemoCoop.1"):LighthouseKeepers.Core.PlayerStrings.Get("legacy.WatchDemoCoop.2")):"";
             if(near){var direction=bedPrompt.transform.position-head.position;direction.y=0;if(direction.sqrMagnitude>.01f)bedPrompt.transform.rotation=Quaternion.LookRotation(direction);}
             if(!state.Immersion&&(!menu||!menu.IsOpen)&&state.Failed&&trigger&&!previousTrigger)RetryDay();
-            else if((!menu||!menu.IsOpen)&&near&&grip&&!previousGrip)TrySleep();
+            else if(!Bunks&&(!menu||!menu.IsOpen)&&near&&grip&&!previousGrip)TrySleep();
             previousGrip=grip;previousTrigger=trigger;
         }
     }

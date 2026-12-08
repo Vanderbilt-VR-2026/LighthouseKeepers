@@ -133,10 +133,10 @@ namespace LighthouseKeepers.Net.Tests
    Assert.IsNull(GameObject.Find("Previous keeper open logbook"));
    var table=GameObject.Find("Wrench table top").GetComponent<Renderer>().bounds;
    Assert.That(paper.transform.position.y,Is.EqualTo(table.max.y+.006f).Within(.002f));
-   StringAssert.Contains("PRESS ENTER",Get<string>(paper,"PrintedText"));
+   StringAssert.Contains("TOUCH PAPER OR ENTER",Get<string>(paper,"PrintedText"));
    var contact=Get<Transform>(key,"Contact");
-   bool Sample(Vector3 tip,bool point,bool trigger)=>(bool)Call(key,"ContactSample",0,tip,contact.position,point,trigger);
-   Assert.False(Sample(contact.position+Vector3.up*.08f,true,false));
+   bool Sample(Vector3 tip,bool contactSeen,bool trigger)=>(bool)Call(key,"ContactSample",0,tip,tip,contactSeen,trigger);
+   Assert.False(Sample(contact.position+Vector3.up*.15f,false,false));
    Assert.True(Sample(contact.position,true,false),"A pointing fingertip pressing the key should reveal the code.");
    var radio=Get<object>(state,"Radio");string expected=(string)paper.GetType().GetMethod("CodeText").Invoke(null,new[]{radio});
    Assert.AreEqual(expected,Get<string>(paper,"PrintedText"));Assert.True(Get<bool>(paper,"Revealed"));
@@ -154,7 +154,7 @@ namespace LighthouseKeepers.Net.Tests
    CrewDuties.Preference=CrewDuty.Machinist;Call(paper,"Refresh");
    Assert.True(Sample(contact.position,false,true),"Near-key trigger must also work as a controller fallback.");
    Call(state,"Tick",5d);Call(paper,"Refresh");Call(state,"Retry");Call(paper,"Refresh");
-   Assert.False(Get<bool>(paper,"Revealed"));StringAssert.Contains("PRESS ENTER",Get<string>(paper,"PrintedText"));
+   Assert.False(Get<bool>(paper,"Revealed"));StringAssert.Contains("TOUCH PAPER OR ENTER",Get<string>(paper,"PrintedText"));
    Assert.AreEqual(expected,paper.GetType().GetMethod("CodeText").Invoke(null,new[]{Get<object>(state,"Radio")}));
   }
   [UnityTest] public IEnumerator OwenReadsTheBenchAndRelaysAllFourButtons()
@@ -211,6 +211,7 @@ namespace LighthouseKeepers.Net.Tests
    }
    yield return null;
    foreach(var hand in hands){
+    foreach(var r in hand.GetComponentsInChildren<Renderer>())r.enabled=true;
     Assert.NotNull(hand.Direct);
     var input=new GameObject("Controlled test grip").AddComponent<XRDirectInteractor>();input.transform.SetParent(hand.transform,false);input.transform.localPosition=HandRig.ToolGripPoint;
     input.selectInput=new XRInputButtonReader("Test grip",inputSourceMode:XRInputButtonReader.InputSourceMode.ManualValue);input.selectInput.manualPerformed=true;input.selectInput.manualValue=1;
@@ -220,8 +221,15 @@ namespace LighthouseKeepers.Net.Tests
     Assert.True(grab.isSelected);Assert.Less(Quaternion.Angle(before,hand.VisualRotation),1,"Holding the walkie must not flip the wrist.");
     Assert.Less(Quaternion.Angle(trackedBefore,hand.transform.localRotation),1);
     Vector3 contact=grab.transform.TransformPoint(new Vector3(0,-.035f,0));
-    Assert.Less(Vector3.Distance(contact,hand.TrackedToolContact.position),.015f,"Case must sit within the curled fingers.");
-    var center=hand.TrackedToolContact.position;Capture("walkie-"+hand.Node,center+rig.Camera.transform.forward*.35f+Vector3.up*.12f,center);
+    Assert.Less(Vector3.Distance(contact,hand.TrackedToolContact.position+hand.TrackedToolContact.rotation*(new Vector3(0,-.051f,.035f)-HandRig.ToolGripPoint)),.006f,"Case must sit within the curled fingers.");
+    var skin=hand.GetComponentInChildren<SkinnedMeshRenderer>();var baked=new Mesh();skin.BakeMesh(baked);
+    float penetration=0;int deep=0;
+    foreach(var vertex in baked.vertices){var q=grab.transform.InverseTransformPoint(skin.transform.TransformPoint(vertex));if(Mathf.Abs(q.y)>.09f)continue;
+     float d=Mathf.Min(.020f-Mathf.Abs(q.x),.0125f-Mathf.Abs(q.z));penetration=Mathf.Max(penetration,d);if(d>.002f)deep++;}
+    foreach(var other in hands)if(other&&other!=hand)foreach(var r in other.GetComponentsInChildren<Renderer>())r.enabled=false;
+    Call(Get<object>(state,"Engine"),"Reset",1f,0f,false);yield return null;
+    var center=grab.transform.TransformPoint(new Vector3(0,-.035f,0));Capture("walkie-"+hand.Node,center+grab.transform.rotation*new Vector3(.10f,.06f,.38f),center);
+    UnityEngine.Object.Destroy(baked);Assert.Zero(deep,"Fingers/palm must wrap outside the radio case, not through it. Deep vertices="+deep+" max="+penetration);
     manager.SelectExit((IXRSelectInteractor)input,(IXRSelectInteractable)grab);yield return null;yield return null;
     Assert.True(Get<bool>(radios,"Carried"));UnityEngine.Object.Destroy(input.gameObject);UnityEngine.Object.Destroy(hand.gameObject);
    }
@@ -229,7 +237,7 @@ namespace LighthouseKeepers.Net.Tests
   static void Capture(string name,Vector3 position,Vector3 target)
   {
    if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)return;
-   string folder=Path.GetFullPath("Docs/Verification/FinalTouches/Polish");Directory.CreateDirectory(folder);
+   string folder=Path.GetFullPath("Docs/Verification/FinalTouches/CrewPolish");Directory.CreateDirectory(folder);
    var go=new GameObject("Final touches verification camera");var camera=go.AddComponent<Camera>();camera.CopyFrom(Camera.main);camera.enabled=false;camera.stereoTargetEye=StereoTargetEyeMask.None;camera.fieldOfView=58;camera.nearClipPlane=.025f;
    camera.transform.SetPositionAndRotation(position,Quaternion.LookRotation(target-position));
    // View from the keeper's actual headlamp, not from an unlit third-person camera.

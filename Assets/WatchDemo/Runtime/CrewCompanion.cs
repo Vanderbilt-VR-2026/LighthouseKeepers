@@ -64,6 +64,7 @@ namespace LighthouseKeepers.WatchDemo {
    }
    return hasGoal&&!agent.pathPending&&Vector3.Distance(Position,goal)<=tuning.arriveDistance+.1f;
   }
+  void ReleaseWorkForRest(){if(holding||pumping||WorkingStep!=KeeperStep.None){Release();}}
   void RouteBlocked(){
    // Closed lesson gates, a player or a dropped tool are temporary obstacles, not a WAIT order.
    Release();hasGoal=false;still=0;nextPath=Time.time+Mathf.Max(.5f,tuning.repathSeconds);statusKey="companion.blocked";
@@ -99,6 +100,9 @@ namespace LighthouseKeepers.WatchDemo {
      if(Vector3.Distance(Position+Vector3.up,hand)<tuning.reach){agent.ResetPath();rescueHand=Vector3.MoveTowards(Position+Vector3.up*1.15f,hand,tuning.reach);if(watch.CompanionRescue(rescueHand))statusKey="companion.rescuing";}
     }
     CheckRoute();return;
+   }
+   if(watch.Bunks&&watch.Bunks.SoloWaiting){
+    ReleaseWorkForRest();MoveTo(watch.Bunks.CompanionStanding);statusKey="companion.wait";CheckRoute();return;
    }
    if(command==CompanionCommand.Wait){Release();if(statusKey!="companion.blocked")statusKey="companion.wait";return;}
    if((s.Day>1||s.Survival)&&!dutyExplained&&!s.Recovery.LessonActive&&!s.Recovery.AnyDown){dutyExplained=true;Report(KeeperStrings.Get(s.Survival&&s.Day==1?(Duty==CrewDuty.Machinist?"companion.firstPipeWorker":"companion.firstPipeHolder"):Duty==CrewDuty.Machinist?"companion.dutyMachinist":"companion.dutyLightkeeper"));}

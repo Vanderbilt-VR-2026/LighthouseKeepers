@@ -14,7 +14,8 @@ namespace LighthouseKeepers.WatchDemo
             var contact=new Vector3(0,-.035f,0);
             var wrap=Quaternion.LookRotation(left?Vector3.left:Vector3.right,Vector3.back);
             var rotation=hand.rotation*Quaternion.Inverse(wrap);
-            return new Pose(hand.position-rotation*contact,rotation);
+            var fittedContact=new Vector3(0,-.051f,.035f);
+            return new Pose(hand.position+hand.rotation*(fittedContact-HandRig.ToolGripPoint)-rotation*contact,rotation);
         }
         public override void Process(XRGrabInteractable grab,XRInteractionUpdateOrder.UpdatePhase phase,ref Pose targetPose,ref Vector3 localScale)
         {

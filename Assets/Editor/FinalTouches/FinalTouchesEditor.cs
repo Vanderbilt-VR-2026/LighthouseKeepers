@@ -11,9 +11,9 @@ namespace LighthouseKeepers.FinalTouches.Editor
     {
         void OnPreprocessModel()
         {
-            if(assetPath!="Assets/WatchDemo/Resources/FinalTouches/ManualBilgePump.fbx"&&assetPath!="Assets/WatchDemo/Resources/FinalTouches/SaltwaterTelegram.fbx")return;
+            if(!assetPath.StartsWith("Assets/WatchDemo/Resources/FinalTouches/")||!assetPath.EndsWith(".fbx"))return;
             var model=(ModelImporter)assetImporter;
-            model.globalScale=1;model.useFileScale=true;model.importAnimation=false;
+            model.globalScale=1;model.useFileScale=true;model.importAnimation=false;model.isReadable=assetPath.EndsWith("KeeperBunks.fbx");
             model.importCameras=false;model.importLights=false;
             model.materialImportMode=ModelImporterMaterialImportMode.ImportStandard;
         }

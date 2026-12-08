@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace LighthouseKeepers.Net
 {
-    // Wire values 0..4 are the shared HandPose enum: Open, Fist, WrapGrip, Pinch, PumpHandle.
+    // Wire values 0..5 are the shared HandPose enum: Open, Fist, WrapGrip, Pinch, PumpHandle, RadioGrip.
     // This is a packet, not a second gameplay HandPose definition. Finger bones are never transmitted.
     public struct KeeperPoseFrame
     {
@@ -17,7 +17,7 @@ namespace LighthouseKeepers.Net
         public bool Valid => Actor > 0 && Sequence > 0 && Position(Head) && Position(Left) && Position(Right) &&
             Rotation(HeadRotation) && Rotation(LeftRotation) && Rotation(RightRotation) &&
             (Left - Head).sqrMagnitude <= 9 && (Right - Head).sqrMagnitude <= 9 &&
-            LeftPose <= 4 && RightPose <= 4 && Analog(LeftGrip) && Analog(LeftTrigger) && Analog(RightGrip) && Analog(RightTrigger);
+            LeftPose <= 5 && RightPose <= 5 && Analog(LeftGrip) && Analog(LeftTrigger) && Analog(RightGrip) && Analog(RightTrigger);
         public static bool Finite(float v) => !float.IsNaN(v) && !float.IsInfinity(v);
         static bool Analog(float v) => Finite(v) && v >= 0 && v <= 1;
         static bool Position(Vector3 v) => Finite(v.x) && Finite(v.y) && Finite(v.z) && v.sqrMagnitude < 1000000;

@@ -17,6 +17,7 @@ namespace LighthouseKeepers.Net
         FusionLobbyTransport lobby;
         XROrigin rig;
         Transform left, right;
+        LighthouseKeepers.Gameplay.Interaction.HandRig leftHand,rightHand;
         float nextSend, nextScan;
         int serial;
         byte leftPose, rightPose;
@@ -30,7 +31,7 @@ namespace LighthouseKeepers.Net
             channel.Received += Receive; channel.SessionChanged += Clear; channel.ActorLeft += Remove;
         }
         public void SetHandPose(bool isLeft, byte sharedHandPose)
-        { if (sharedHandPose <= 4) { if (isLeft) leftPose = sharedHandPose; else rightPose = sharedHandPose; } }
+        { if (sharedHandPose <= 5) { if (isLeft) leftPose = sharedHandPose; else rightPose = sharedHandPose; } }
         public string NameFor(int actor)
         {
             if (channel.TryPlayer(actor, out var peer))
@@ -68,6 +69,8 @@ namespace LighthouseKeepers.Net
                 if (rig) foreach (var t in rig.GetComponentsInChildren<Transform>(true))
                 { if (t.name == "Left Controller") left = t; if (t.name == "Right Controller") right = t; }
             }
+            if(left&&!leftHand)leftHand=left.GetComponentInChildren<LighthouseKeepers.Gameplay.Interaction.HandRig>();
+            if(right&&!rightHand)rightHand=right.GetComponentInChildren<LighthouseKeepers.Gameplay.Interaction.HandRig>();
             if (channel.IsHost && NetworkPrefabRegistry.Player)
                 foreach (var peer in channel.Runner.ActivePlayers)
                     if (!players.TryGetValue(peer.RawEncoded,out var existing) || !existing || !existing.IsValid)
@@ -84,7 +87,7 @@ namespace LighthouseKeepers.Net
             var l = left ? left : head; var r = right ? right : head;
             var frame = new KeeperPoseFrame { Actor = channel.LocalActorId, Sequence = ++serial,
                 Head = head.position, HeadRotation = head.rotation, Left = l.position, LeftRotation = l.rotation,
-                Right = r.position, RightRotation = r.rotation, LeftPose = leftPose, RightPose = rightPose };
+                Right = r.position, RightRotation = r.rotation, LeftPose = leftHand?(byte)leftHand.CurrentPose:leftPose, RightPose = rightHand?(byte)rightHand.CurrentPose:rightPose };
 #if UNITY_EDITOR
             if(!XRSettings.isDeviceActive)
             {

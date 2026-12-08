@@ -1,3 +1,21 @@
+## Latest steering — remote movement, uniforms and physical doors
+
+Finish before the next install: send reliable floor/stature with remote poses;
+verify stairs and ceiling clearance; create older navy-uniform Keeper (full beard)
+and Machinist (moustache), preserving the new hardhat lamps; physical hand/body doors,
+clear Floor 4 glazing and a glass gallery door with opening-dependent storm audio.
+The preceding crew/bunk/sea checkpoint passed 20 Edit Mode + 25 Play Mode cases.
+No new APK has been installed since v65. Continue on final-touches / PR #152.
+
+## Current follow-up — crew, bunks and coastal surge (PR #152)
+
+In progress: telegram accepts an open hand or fist; visible working hardhat lamps;
+two separate bunks with shared rest; storm-driven sea rise and exterior intake pipe;
+walkie finger wrap. Network target LK-FINAL-TOUCHES3 / LK-Lab-Coop-v66.
+Run the focused interaction, authority and quality checks; inspect rendered evidence;
+then build, publish and install without launching. v65 remains the last verified APK
+until that work succeeds. Two-headset usability remains a headset check.
+
 # Active checkpoint — final touches playtest polish (#152)
 
 The latest headset feedback is implemented on `final-touches` in `~/LighthouseKeepers-FinalTouches`, based on merged Sprint 5. Root `coop/two-headsets` and the Sprint 5 worktree remain untouched. Network **LK-FINAL-TOUCHES2 / LK-Lab-Coop-v65**; both testers must update together.

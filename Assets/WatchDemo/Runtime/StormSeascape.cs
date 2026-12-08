@@ -14,6 +14,8 @@ namespace LighthouseKeepers.WatchDemo
         [SerializeField, Tooltip("Lightning envelope release (1/s). Attack is near-instant.")] float lightningRelease=2.5f;
         static readonly int Waves=Shader.PropertyToID("_LK_OceanWaves"),Storm=Shader.PropertyToID("_LK_StormIntensity"),Lightning=Shader.PropertyToID("_LK_Lightning"),
             LightningDir=Shader.PropertyToID("_LK_LightningDir"),BeamPos=Shader.PropertyToID("_LK_BeamPos"),BeamDir=Shader.PropertyToID("_LK_BeamDir");
+        Transform waterSurface;float datum;
+        public float SurfaceHeight=>waterSurface?waterSurface.position.y:datum;
         WatchDemoController watch;WatchBeacon beacon;Light gentleFlash,shellFlash;
         float storm,flash,nextSearch,searchUntil;Vector3 strikeDir=new Vector3(.5f,.55f,.65f).normalized;bool rising;
         Mesh ocean,coast;Material coastMaterial,optionalSky;Material previousSky;
@@ -33,6 +35,7 @@ namespace LighthouseKeepers.WatchDemo
         // Public for Editor capture/inspection; idempotent per ocean object.
         public void Build(Transform water)
         {
+            waterSurface=water;datum=water.position.y;
             var visuals=LighthouseKeepers.Core.VisualPassSettings.Current;
             if(visuals&&visuals.eliStormSky){var skyShader=Resources.Load<Shader>("EliStormSky");if(skyShader){previousSky=RenderSettings.skybox;optionalSky=previousSky?new Material(previousSky):new Material(skyShader);optionalSky.shader=skyShader;RenderSettings.skybox=optionalSky;}}
             var filter=water.GetComponent<MeshFilter>();var renderer=water.GetComponent<MeshRenderer>();if(!filter||!renderer)return;
@@ -66,6 +69,12 @@ namespace LighthouseKeepers.WatchDemo
             // Storm worsens each watch: day 1 -> 0, day 3 -> 1.
             float target=watch&&watch.State?.Storm!=null?(watch.State.Storm.Stage-1)/3f:0;
             storm=Mathf.MoveTowards(storm,target,Time.deltaTime/Mathf.Max(.1f,stormEaseSeconds));
+            if(waterSurface&&watch&&watch.State!=null) {
+                var settings=LighthouseKeepers.Core.FinalTouchesTuning.Current;
+                float rise=LighthouseKeepers.Core.StormSurgeModel.SeaRise(watch.State.Elapsed,watch.State.Storm?.Stage??1,watch.State.WaterDanger,settings);
+                var pos=waterSurface.position;pos.y=Mathf.MoveTowards(pos.y,datum+rise,Time.deltaTime*settings.risingSeaSpeedMPerSecond);waterSurface.position=pos;
+                Shader.SetGlobalFloat("_LK_CoastalSurge",1);
+            }
             float raw=0;
             if(gentleFlash&&gentleFlash.isActiveAndEnabled)raw=Mathf.Max(raw,gentleFlash.intensity/.35f);
             if(shellFlash&&shellFlash.isActiveAndEnabled)raw=Mathf.Max(raw,shellFlash.intensity/1.2f);
@@ -86,6 +95,7 @@ namespace LighthouseKeepers.WatchDemo
         }
         void OnDestroy()
         {
+            Shader.SetGlobalFloat("_LK_CoastalSurge",0);
             Shader.SetGlobalFloat(Waves,0);Shader.SetGlobalFloat(Lightning,0);Shader.SetGlobalVector(BeamPos,Vector4.zero);
             if(optionalSky&&RenderSettings.skybox==optionalSky)RenderSettings.skybox=previousSky;Release(optionalSky);Release(ocean);Release(coast);Release(coastMaterial);
         }

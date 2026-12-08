@@ -59,7 +59,7 @@ namespace LighthouseKeepers.Gameplay.Interaction
                 if (grab.GetComponent<IHandPoseTarget>() != null && !grab.GetComponent<PhysicalGrip>()) continue;
                 var feedback = grab.GetComponent<PhysicalGrip>();
                 if (!feedback) feedback = grab.gameObject.AddComponent<PhysicalGrip>();
-                feedback.Configure(grab.attachTransform ? grab.attachTransform : feedback.AttachTransform, HandPose.WrapGrip);
+                feedback.Configure(grab.attachTransform ? grab.attachTransform : feedback.AttachTransform, feedback.RequiredPose);
                 if (grab.name.ToLowerInvariant().Contains("wrench")) WrenchInteraction.Install(grab);
             }
             StationInteractionBinding.BindLoadedScenes();

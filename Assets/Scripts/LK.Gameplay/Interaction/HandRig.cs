@@ -55,7 +55,16 @@ namespace LighthouseKeepers.Gameplay.Interaction
         public int ActorId { get => actorId; set => actorId = value; }
         public XRNode Node => hand;
         public Transform IndexTip => bones != null ? bones[10] : null;
+        public HandPose CurrentPose => selectedPose ?? HandPose.Open;
         public bool IsPointing => !selectedPose.HasValue && gripBlend > .5f && triggerBlend < .4f;
+        // Contact uses the visible joints, so an open palm, fist or fingertip all work.
+        public bool Touches(Transform space, Bounds volume)
+        {
+            if (bones == null || !space) return false;
+            foreach (var joint in bones)
+                if (joint && volume.Contains(space.InverseTransformPoint(joint.position))) return true;
+            return false;
+        }
         public static float FreeFingerCurl(int bone, float grip, float trigger)
             => Mathf.Clamp01(bone >= 2 && bone <= 10 ? trigger : grip);
         public XRDirectInteractor Direct => direct;
@@ -205,7 +214,19 @@ namespace LighthouseKeepers.Gameplay.Interaction
             reader.manualValue = value; reader.manualPerformed = state.Pressed;
             reader.manualFramePerformed = state.PressedFrame; reader.manualFrameCompleted = state.ReleasedFrame;
         }
-        Quaternion PoseRotation(HandPose pose, int index) => data.poses[pose == HandPose.PumpHandle ? 2 : (int)pose].rotations[index];
+        // Fitted to the radio case; the wrist and the accepted wrench pose stay unchanged.
+        public static Quaternion RadioFingerRotation(int index)
+        {
+            if(index==2)return Quaternion.Euler(90,0,0);
+            if(index==3)return Quaternion.Euler(0,0,0);
+            if(index==4)return Quaternion.Euler(-30,0,0);
+            int finger=index>=21?21:index>=16?16:index>=11?11:index>=6?6:-1;
+            if(finger<0)return Quaternion.identity;
+            var angles=finger==6?new Vector3(60,40,50):finger==11?new Vector3(55,60,50):finger==16?new Vector3(60,40,60):new Vector3(35,45,20);
+            int joint=index-finger;
+            return Quaternion.Euler(joint==1?angles.x:joint==2?angles.y:joint==3?angles.z:0,0,0);
+        }
+        Quaternion PoseRotation(HandPose pose,int index) => pose==HandPose.RadioGrip?RadioFingerRotation(index):data.poses[pose==HandPose.PumpHandle?2:(int)pose].rotations[index];
         void LateUpdate()
         {
             if (!visual) return;
