@@ -3,6 +3,7 @@ using UnityEngine;
 namespace LighthouseKeepers.Lobby
 {
     public enum CoopAction { Starter, RadioPower, RadioTune, RadioCode, Microphone, Bed, Retry, Replay, GridCircuit, GridReset, EnginePrime, EngineChoke, BeaconIgnition, BeaconAlign, WrenchClutch, PAReplay, StatusRequest, PressureValve, HandheldRadio, FlareFire, LanternWick, RecoveryGrip, RecoveryDrill, AuthenticateCall, BriefingComplete, EngineAssist, KeeperBreath, ScareDoor, ManualPump, SwingDoor }
+    public interface ICoopArrivalSpawn {bool GalleryArrival {get;}}
     public interface ICoopDoorView {
         bool DoorCommand(int actor,int door,Vector3 hand,bool held);
         void DoorContact(int actor,Vector3 head,Vector3 left,Vector3 right);

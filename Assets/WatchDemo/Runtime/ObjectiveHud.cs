@@ -118,6 +118,7 @@ namespace LighthouseKeepers.WatchDemo
   {if(after>before&&Time.unscaledTime>=nextTypeClick&&typeSound&&typeClick){typeSound.pitch=.96f+(after%5)*.02f;typeSound.PlayOneShot(typeClick);nextTypeClick=Time.unscaledTime+.065f;}}
   string ActionTitle(int value)=>value==(int)KeeperStep.RadioCode&&watch.State.ScriptedPartner&&GetComponent<CrewCompanion>() is CrewCompanion helper&&!helper.CodeDelivered?KeeperStrings.Get("radio.askOwen"):watch.State.Director!=null?watch.State.Director.Instruction((KeeperStep)value):value== -2?KeeperStrings.Get("hud.complete"):value<0?KeeperStrings.Get("hud.rest"):watch.State.Definition.tasks[value].taskText;
   string Title(int value){
+   if(watch.War&&watch.War.Instruction!=null)return watch.War.Instruction;
    if(watch.State.Scare.Active&&GetComponent<NightmareScene>() is NightmareScene scene)return scene.Instruction;
    var step=(KeeperStep)value;
    if(watch.State.Survival){
@@ -182,6 +183,7 @@ namespace LighthouseKeepers.WatchDemo
    if(near){inputIcon.Set(button=="TRIGGER");inputLabel.text=KeeperStrings.Get("input."+button);}
 
    if(s.Scare.Active&&GetComponent<NightmareScene>() is NightmareScene sceneInfo){floor.text=sceneInfo.Location;partner.text="";inputIcon.gameObject.SetActive(false);inputLabel.gameObject.SetActive(false);}
+   if(watch.War&&watch.War.Instruction!=null){floor.text=watch.War.Location;partner.text="";inputIcon.gameObject.SetActive(false);inputLabel.gameObject.SetActive(false);}
    label.text=string.Format(KeeperStrings.Get("hud.dutyRecall"),KeeperStrings.Get("duty."+watch.CurrentDuty));
    icon.Set(station);
    var nightmare=GetComponent<NightmareScene>();bool nightmareLine=s.Scare.Active&&nightmare;

@@ -7,7 +7,7 @@ namespace LighthouseKeepers.WatchDemo
     {
         WatchDemoController watch;HandheldCrewRadio[] radios;
         bool radioTaken;
-        public KeeperStep Step=>watch.State.Day!=1||watch.State.Failed||watch.State.Recovery.AnyDown?KeeperStep.None:
+        public KeeperStep Step=>watch.War&&watch.War.Active&&watch.State.Power==PowerState.Off?KeeperStep.None:watch.State.Day!=1||watch.State.Failed||watch.State.Recovery.AnyDown?KeeperStep.None:
             !radioTaken?KeeperStep.GrabWalkie:KeeperStep.None;
         public Transform Target {
             get {

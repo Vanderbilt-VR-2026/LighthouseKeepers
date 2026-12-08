@@ -127,6 +127,7 @@ namespace LighthouseKeepers.Net
             rig.transform.SetPositionAndRotation(new Vector3(-.9f,.04f,host?-9.15f:-7.65f),Quaternion.LookRotation(Vector3.left));
             var board=GameObject.Find("House wall briefing board");
             if(board){var direction=board.transform.position-rig.transform.position;direction.y=0;rig.transform.rotation=Quaternion.LookRotation(direction);}
+            if(watch is ICoopArrivalSpawn arrival&&arrival.GalleryArrival){var t=LighthouseKeepers.Core.WartimeTuning.Current;rig.transform.SetPositionAndRotation(Duty(channel.LocalActorId)==CrewDuty.Machinist?t.gunSpawn:t.searchSpawn,Quaternion.Euler(0,-65,0));}
             if(collider)collider.enabled=enabled;
             Physics.SyncTransforms();
 #if UNITY_EDITOR

@@ -92,6 +92,7 @@ namespace LighthouseKeepers.WatchDemo
         void Update()
         {
             var s=watch.State;
+            if(s.Survival&&WartimeTuning.Current.typedOnly){Cue=0;localReplayCue=0;SilencePlayback();return;}
             if(localReplayCue>0){localReplayAge+=Time.deltaTime;if(localReplayAge>PresentationSeconds(localReplayCue)+2.2f){localReplayCue=0;StopStatic();}}
             var yaw=Quaternion.Euler(0,head.eulerAngles.y,0);belt.transform.parent.SetPositionAndRotation(head.position+Vector3.down*.75f+yaw*new Vector3(.18f,0,.02f),yaw);
             // The quieter receiver carries the same voice upstairs without doubling it beside the wall set.
@@ -230,7 +231,8 @@ namespace LighthouseKeepers.WatchDemo
         }
         void Enqueue(int id){if(id>=76){QueueSituational(id);return;}if(id!=6&&!spoken.Contains(id)&&pending.Count<16&&!pending.Contains(id))AddPending(id);}
         bool CuePermitted(int id)=>watch.State.Survival?SurvivalRecordedCue(id):HarborEditorialPolicy.Allows(id);
-        void AddPending(int id){if(!CuePermitted(id))return;pending.Add(id);queuedAt[id]=Time.time;}
+        void AddPending(int id){if(watch.State.Survival&&WartimeTuning.Current.typedOnly)return;
+            if(!CuePermitted(id))return;pending.Add(id);queuedAt[id]=Time.time;}
         void PruneInstructions(){float lifetime=watch.State.Master?watch.State.Master.instructionLifetimeSeconds:20;for(int i=pending.Count-1;i>=0;i--){int id=pending[i];if(!Relevant(id)||(HarborCueRules.InstructionExpires(id)&&!(id==4&&FuelExplanationPending)&&queuedAt.TryGetValue(id,out float at)&&Time.time-at>lifetime)){pending.RemoveAt(i);queuedAt.Remove(id);}}}
         bool CanPlayQueued(int id)
         {
@@ -259,6 +261,7 @@ namespace LighthouseKeepers.WatchDemo
         }
         void Play(int id,int serial,float age)
         {
+            if(watch.State.Survival&&WartimeTuning.Current.typedOnly)return;
             if(!CuePermitted(id))return;
             sceneCaption=sceneSpeaker=null;
             int requested=id;

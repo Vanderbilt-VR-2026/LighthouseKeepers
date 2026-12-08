@@ -26,7 +26,7 @@ namespace LighthouseKeepers.WatchDemo {
   public void SetCommand(CompanionCommand value){command=value;statusKey="companion.follow";Release();hasGoal=false;readFor=0;nextPath=0;still=0;}
   bool Spawn(){
    navigation=new HunterNavigation(HorrorTuning.Current,Resources.Load<NavMeshData>("HunterNavigation"));
-   if(!navigation.SampleFloor(tuning.start,out var start)){navigation.Dispose();navigation=null;return false;}
+   if(!navigation.SampleFloor(watch.GalleryArrival?LighthouseKeepers.Core.WartimeTuning.Current.searchSpawn:tuning.start,out var start)){navigation.Dispose();navigation=null;return false;}
    actor=new GameObject("Owen — scripted keeper");actor.transform.position=start;
    agent=actor.AddComponent<NavMeshAgent>();agent.height=1.8f;agent.radius=.2f;agent.speed=tuning.walkSpeed;agent.acceleration=6;agent.angularSpeed=160;agent.stoppingDistance=tuning.arriveDistance;agent.autoBraking=true;
    var prefab=Resources.Load<GameObject>(Duty==CrewDuty.Machinist?"PF_HarborMachinist":"PF_CompanionKeeper");if(!prefab){Retire();return false;}
@@ -75,6 +75,7 @@ namespace LighthouseKeepers.WatchDemo {
    if(!Active){if(Time.time<nextPath)return;nextPath=Time.time+3;if(!Spawn())return;}
    if(night!=s.Day||s.Elapsed<lastWatchElapsed){ClearStationMemory();dutyExplained=firstPipeMessageCleared=false;night=s.Day;learnedCode="";wantsCode=false;reportUntil=0;SetCommand(CompanionCommand.Work);}
    lastWatchElapsed=s.Elapsed;if(s.BriefingHeld){Release();return;}
+   if(watch.War&&watch.War.Instruction!=null){Release();reportUntil=0;if(agent.isOnNavMesh)agent.ResetPath();statusKey="companion.wait";return;}
    // The first solo keeper learns movement and takes a radio before Owen
    // starts work or describes controls on a different floor.
    if(s.Survival&&watch.CurrentInstruction==KeeperStep.GrabWalkie){Release();statusKey="companion.wait";return;}

@@ -68,7 +68,7 @@ namespace LighthouseKeepers.WatchDemo
         public string CaptureState()
         {
             var value=state.Capture(flood.Height);value.revision=Revision;value.sleeping=sleeping;value.fade=currentFade;
-            value.beds=crewBeds;value.keepers=crewKeepers;value.notice=crewNotice;value.sleepDay=sleepDay;value.bedMask=bedMask;value.doorSea=Doors?Doors.Door(0).State.Angle:0;value.doorTower=Doors?Doors.Door(1).State.Angle:-90;value.doorGallery=Doors?Doors.Door(2).State.Angle:0;value.lowerBunkActor=lowerBunkActor;value.upperBunkActor=upperBunkActor;if(immersionWorld&&immersionWorld.Narrator)immersionWorld.Narrator.Capture(value);if(adaptiveMusic)adaptiveMusic.Capture(value);return JsonUtility.ToJson(value);
+            value.wartime=War?War.Frame:new LighthouseKeepers.Core.WartimeFrame();value.beds=crewBeds;value.keepers=crewKeepers;value.notice=crewNotice;value.sleepDay=sleepDay;value.bedMask=bedMask;value.doorSea=Doors?Doors.Door(0).State.Angle:0;value.doorTower=Doors?Doors.Door(1).State.Angle:-90;value.doorGallery=Doors?Doors.Door(2).State.Angle:0;value.lowerBunkActor=lowerBunkActor;value.upperBunkActor=upperBunkActor;if(immersionWorld&&immersionWorld.Narrator)immersionWorld.Narrator.Capture(value);if(adaptiveMusic)adaptiveMusic.Capture(value);return JsonUtility.ToJson(value);
         }
         public bool ApplyState(string json)=>ApplyHostSnapshot(JsonUtility.FromJson<WatchSnapshot>(json));
         public string DescribeState()=>$"day={state.Day} elapsed={state.Elapsed:F2} water={flood.Height:F4} power={state.Power} tasks={state.CompletedTasks}";
@@ -137,12 +137,14 @@ namespace LighthouseKeepers.WatchDemo
             if(!state.Survival){SabotagePresentation.Create(this);DrownedAppearance.Create(this);}
             ConnectedMachinePresentation.Create(this);
             CrewCompanion.Create(this,head);CrewRecovery.Create(this);NightmareScene.Create(this);if(!state.Survival){PossessionLesson.Create(this);RadioAuthentication.Create(this);}recoveryView=GetComponent<CrewRecovery>();
+            War=WartimeDirector.Create(this,head);
             arrivalBriefing=InWorldBriefing.Create(this,head);
             if(state.NetworkRehearsal){flood.Paused=true;clock.text=LighthouseKeepers.Core.PlayerStrings.Get("legacy.WatchDemoController.1");}
             if(state.RemoteReplica){flood.Paused=true;clock.text=LighthouseKeepers.Core.PlayerStrings.Get("legacy.WatchDemoController.2");}
         }
         void BeginWatch()
         {
+            if(War&&!state.RemoteReplica)War.ResetWatch();
             if(coop!=null&&!state.RemoteReplica)Revision++;
             flood.ResetFlood();flood.SetHeight(.02f);flood.RiseSpeed=(state.HasPower(PowerCircuit.Pump)?poweredLeakRiseMPerSecond:unpoweredLeakRiseMPerSecond)*state.FloodRiseMultiplier;flood.SurgePerMetre=.1f;flood.ResumeFlood();
             if(generator)generator.ResetInteraction();
@@ -248,6 +250,7 @@ namespace LighthouseKeepers.WatchDemo
             {Revision=snapshot.revision;if(generator)generator.ResetInteraction();
             if(engineControls&&!state.RemoteReplica)engineControls.ResetProps();
             if(beaconStation&&!state.RemoteReplica)beaconStation.ResetProps();if(pipeRepair)pipeRepair.ResetView();if(radio)radio.ResetReplicaInteraction();whoosh.Play();if(menu)menu.Close();}
+            if(War)War.Apply(snapshot.wartime);
             if(adaptiveMusic)adaptiveMusic.Apply(snapshot);
             if(Doors){Doors.Door(0).State.Apply(snapshot.doorSea);Doors.Door(1).State.Apply(snapshot.doorTower);Doors.Door(2).State.Apply(snapshot.doorGallery);}
             SetBunkOccupants(snapshot.lowerBunkActor,snapshot.upperBunkActor);SetBedMask(snapshot.bedMask);if(immersionWorld&&immersionWorld.Narrator)immersionWorld.Narrator.Apply(snapshot);

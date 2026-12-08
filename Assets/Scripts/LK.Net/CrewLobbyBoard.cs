@@ -58,7 +58,8 @@ namespace LighthouseKeepers.Net
             Label(pages[4].transform,"Settings heading",new Vector2(0,211),new Vector2(1000,50),32).text="STATION SETTINGS";
             Label(pages[4].transform,"Settings explanation",new Vector2(0,141),new Vector2(1000,45),23).text="Set the board at a comfortable reading height.";
             Key(pages[4].transform,"LowerBoard",new Vector2(0,20),new Vector2(650,85),()=>screen.SetLowered(!screen.IsLowered));Text("LowerBoard",S("height"));
-            Key(pages[4].transform,"CampaignWip",new Vector2(0,-110),new Vector2(850,75),()=>{WatchModeSelection.Selected=KeeperGameMode.Campaign;Show(Page.Choice);});Text("CampaignWip",S("Campaign"));
+            Key(pages[4].transform,"WartimePreview",new Vector2(0,-80),new Vector2(850,65),()=>{WartimeTuning.TogglePreview();Text("WartimePreview",WartimeTuning.Current.Selected?"WARTIME OPENING: ON":"WARTIME OPENING: OFF");});Text("WartimePreview",WartimeTuning.Current.Selected?"WARTIME OPENING: ON":"WARTIME OPENING: OFF");
+            Key(pages[4].transform,"CampaignWip",new Vector2(0,-170),new Vector2(850,75),()=>{WatchModeSelection.Selected=KeeperGameMode.Campaign;Show(Page.Choice);});Text("CampaignWip",S("Campaign"));
             Key(root,"FlowBack",new Vector2(0,-377),new Vector2(300,48),()=>{if(page==Page.Host||page==Page.Join)transport.LeaveGame();Show(page==Page.Main||page==Page.Choice||page==Page.Settings?Page.Main:Page.Choice);});Text("FlowBack",S("back"));
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             for(int day=2;day<=3;day++){int selected=day;Key(pages[4].transform,"DevStartDay"+day,new Vector2(day==2?-200:200,-259),new Vector2(375,40),()=>{LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=selected;});Text("DevStartDay"+day,"DEV: SELECT NIGHT "+day);}

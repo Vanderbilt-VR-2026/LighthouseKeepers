@@ -18,7 +18,7 @@ namespace LighthouseKeepers.WatchDemo
             var b=w.gameObject.AddComponent<InWorldBriefing>();b.watch=w;b.head=head;b.Build();
             // Always offer the folder on arrival. Returning players can skip immediately;
             // a saved read receipt must not silently remove the first in-world instruction.
-            b.finished=false;
+            b.finished=w.GalleryArrival;
             if(w.State.Coop==null)w.State.HoldBriefing(!b.finished);
             if(!b.finished)b.Open();else b.folder.gameObject.SetActive(false);
             return b;
