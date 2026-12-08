@@ -83,6 +83,11 @@ namespace LighthouseKeepers.Core.Progression
                 Math.Max(0,to-Math.Max(from,WindowStart(i)-Math.Max(lead,approachDanger+1))));
             return true;
         }
+        public bool HoldForDefense(double from,double to,float lead,float limit){
+            if(ReadOnly||Lost||!frame.cleared||to<from)return false;int i=TrackingShip(to);
+            if(i<0||(frame.entered&(1<<i))!=0||frame.hold[i]>=limit||to<WindowStart(i)-lead)return false;
+            frame.hold[i]+=(float)Math.Min(limit-frame.hold[i],to-from);return true;
+        }
         public float Steady(int i) => frame.steady[i]/steadySeconds;
         public int TrackingShip(double now){if(!frame.cleared)return -1;for(int i=0;i<Count;i++)if((!events[i].safePreview||events[i].aimingTutorial)&&!Passed(i)&&now>=events[i].sightedAtSeconds+frame.departureWait&&now<Exit(i))return i;return -1;}
         public bool InWindow(int i, double now) => !Passed(i) && now >= WindowStart(i) && now < Exit(i);
@@ -143,6 +148,10 @@ namespace LighthouseKeepers.Core.Progression
             }
             return changed;
         }
+        public bool WreckFromMine(double now){
+            if(ReadOnly||Lost||!double.IsFinite(now))return false;
+            for(int i=0;i<Count;i++)if(!events[i].safePreview&&InWindow(i,now)){frame.seen|=1<<i;frame.entered|=1<<i;frame.dark[i]=events[i].darkGraceSeconds;frame.wreck=i;frame.wreckAt=now;return true;}return false;
+        }
         public ShipFrame Capture() => frame.Copy();
         public bool ValidReplica(ShipFrame source, double now)
         {
@@ -155,7 +164,7 @@ namespace LighthouseKeepers.Core.Progression
                 double start = Math.Max(e.sightedAtSeconds,window-approachDanger);
                 if (source.wreck == i && (source.dark[i] != e.darkGraceSeconds || source.wreckAt < start || source.wreckAt > window + e.windowSeconds + source.delay[i])) return false;
                 if ((source.passed & bit) != 0 && source.dark[i] != 0) return false;
-                if (source.hold[i]>now+.001 || e.safePreview&&source.hold[i]!=0 || source.delay[i]>now+.001 || source.steady[i]>steadySeconds+.001 || (!wheelTracking || e.safePreview&&!e.aimingTutorial)&&(source.delay[i]!=0||source.steady[i]!=0)) return false;
+                if (source.hold[i]>now+.001 || source.delay[i]>now+.001 || source.steady[i]>steadySeconds+.001 || (!wheelTracking || e.safePreview&&!e.aimingTutorial)&&(source.delay[i]!=0||source.steady[i]!=0)) return false;
                 if (source.dark[i] > e.darkGraceSeconds + .001 || e.safePreview && (source.dark[i] != 0 || source.wreck == i) ||
                     (source.seen & bit) != 0 && now+.001 < e.sightedAtSeconds+source.departureWait || (source.entered & bit) != 0 && now < start ||
                     (source.passed & bit) != 0 && now+.001 < window + e.windowSeconds + source.delay[i]) return false;

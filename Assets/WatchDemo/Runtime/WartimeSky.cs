@@ -3,7 +3,7 @@ namespace LighthouseKeepers.WatchDemo
 {
  public sealed class WartimeSky:MonoBehaviour
  {
-  WartimeDirector owner;Transform[] sweeps=new Transform[3],flak=new Transform[3];LineRenderer bolt;Material beamMat,flashMat;Mesh cone;AudioSource siren,crack;ParticleSystem sparks;bool sirenStarted;
+  WartimeDirector owner;Transform[] sweeps=new Transform[3],flak=new Transform[3];LineRenderer bolt;Material beamMat,flashMat;Mesh cone;AudioSource siren,crack;ParticleSystem sparks;bool sirenStarted;double lastClock;
   public static WartimeSky Create(WartimeDirector d){var o=new GameObject("Wartime city and tower strike");o.transform.SetParent(d.transform,false);var f=o.AddComponent<WartimeSky>();f.owner=d;f.Build();return f;}
   public static Mesh Cone(float length,float radius)
   {
@@ -27,6 +27,7 @@ namespace LighthouseKeepers.WatchDemo
   public void Strike(){crack.Play();sparks.Emit(64);foreach(var h in Object.FindObjectsByType<HandRig>(FindObjectsSortMode.None))h.Pulse(.16f,.08f);owner.GetComponent<ImmersionAtmosphere>()?.ShipPassageLightning();}
   public void Sample(WartimeFrame f)
   {
+   if(f.clock<lastClock){sirenStarted=false;siren.Stop();crack.Stop();sparks.Clear();}lastClock=f.clock;
    bool opening=f.Has(1)&&f.day==1&&f.clock<WartimeTuning.Current.openingSeconds;
    if(opening&&!sirenStarted&&f.clock>0&&f.clock<5){sirenStarted=true;siren.Play();}
    if(!opening&&siren.isPlaying)siren.Stop();

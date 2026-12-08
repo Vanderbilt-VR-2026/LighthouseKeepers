@@ -75,7 +75,8 @@ namespace LighthouseKeepers.WatchDemo {
    if(!Active){if(Time.time<nextPath)return;nextPath=Time.time+3;if(!Spawn())return;}
    if(night!=s.Day||s.Elapsed<lastWatchElapsed){ClearStationMemory();dutyExplained=firstPipeMessageCleared=false;night=s.Day;learnedCode="";wantsCode=false;reportUntil=0;SetCommand(CompanionCommand.Work);}
    lastWatchElapsed=s.Elapsed;if(s.BriefingHeld){Release();return;}
-   if(watch.War&&watch.War.Instruction!=null){Release();reportUntil=0;if(agent.isOnNavMesh)agent.ResetPath();statusKey="companion.wait";return;}
+   if(watch.War&&watch.War.NeedsSpotter){ReleaseWorkForRest();reportUntil=0;MoveTo(LighthouseKeepers.Core.WartimeTuning.Current.searchSpawn);statusKey="companion.wait";return;}
+   if(watch.War&&watch.War.Instruction!=null&&watch.War.Frame.clock<LighthouseKeepers.Core.WartimeTuning.Current.openingSeconds){Release();reportUntil=0;if(agent.isOnNavMesh)agent.ResetPath();statusKey="companion.wait";return;}
    // The first solo keeper learns movement and takes a radio before Owen
    // starts work or describes controls on a different floor.
    if(s.Survival&&watch.CurrentInstruction==KeeperStep.GrabWalkie){Release();statusKey="companion.wait";return;}
@@ -106,7 +107,7 @@ namespace LighthouseKeepers.WatchDemo {
     ReleaseWorkForRest();MoveTo(watch.Bunks.CompanionStanding);statusKey="companion.wait";CheckRoute();return;
    }
    if(command==CompanionCommand.Wait){Release();if(statusKey!="companion.blocked")statusKey="companion.wait";return;}
-   if((s.Day>1||s.Survival)&&!dutyExplained&&!s.Recovery.LessonActive&&!s.Recovery.AnyDown){dutyExplained=true;Report(KeeperStrings.Get(s.Survival&&s.Day==1?(Duty==CrewDuty.Machinist?"companion.firstPipeWorker":"companion.firstPipeHolder"):Duty==CrewDuty.Machinist?"companion.dutyMachinist":"companion.dutyLightkeeper"));}
+   if((s.Day>1||s.Survival)&&!dutyExplained&&!s.Recovery.LessonActive&&!s.Recovery.AnyDown){dutyExplained=true;if(watch.War&&watch.War.Active&&!s.Engine.Running)Report(Duty==CrewDuty.Machinist?"On Floor 2, hold START ASSIST while I pull the cord.":"On Floor 2, pull the cord. I will hold START ASSIST.");else Report(KeeperStrings.Get(s.Survival&&s.Day==1?(Duty==CrewDuty.Machinist?"companion.firstPipeWorker":"companion.firstPipeHolder"):Duty==CrewDuty.Machinist?"companion.dutyMachinist":"companion.dutyLightkeeper"));}
    bool support=command==CompanionCommand.Work||command==CompanionCommand.Help;
    // The initial pipe instruction is obsolete as soon as the joint is fixed.
    if(s.Survival&&s.Day==1&&s.Repaired&&!firstPipeMessageCleared){firstPipeMessageCleared=true;reportUntil=radioPoseUntil=0;var voice=FindAnyObjectByType<HarborRadio>();if(voice)voice.ClearSilentLine(KeeperStrings.Get("companion.name"));}
@@ -170,6 +171,7 @@ namespace LighthouseKeepers.WatchDemo {
    possession=Mathf.MoveTowards(possession,amount,Time.deltaTime*.65f);float maximum=PossessionLesson.SafeLift(Position+Vector3.up*1.8f,HorrorTuning.Current.possessionLift,HorrorTuning.Current.ceilingClearance,ceilingHits);
    lift=Mathf.Min(maximum,Mathf.MoveTowards(lift,amount*maximum,Time.deltaTime*(down?HorrorTuning.Current.possessionRiseSpeed:HorrorTuning.Current.possessionRiseSpeed*1.8f)));model.FullBody.Possession=possession;model.FullBody.VisualLift=lift;
    if(down){left=Position+Vector3.up*1.05f-right*.22f+forward*.55f;r=Position+Vector3.up*(.85f+.11f*Mathf.Sin(Time.time*1.7f)*possession)+right*(.25f+.06f*Mathf.Sin(Time.time*1.1f)*possession);}nameRoot.gameObject.SetActive(!down);
+   if(watch.War&&watch.War.NeedsSpotter&&watch.War.Defense&&Vector3.Distance(Position,LighthouseKeepers.Core.WartimeTuning.Current.searchSpawn)<1.4f){left=watch.War.Defense.SearchGrip;r=left+watch.War.Defense.Search.right*.16f;handRotation=watch.War.Defense.Search.rotation;}
    model.FullBody.ApplyPose(new KeeperPoseFrame{Actor=WatchState.CompanionActor,Sequence=1,Head=Position+Vector3.up*model.FullBody.ReferenceEyeHeight,HeadRotation=working?Quaternion.RotateTowards(rotation,Quaternion.LookRotation((workHand-(Position+Vector3.up*1.66f)).normalized),18):rotation,Left=left,Right=r,LeftRotation=rotation*Quaternion.Euler(90,0,0),RightPose=(byte)(working||holding||rescuing?2:0),RightRotation=working||holding||rescuing||Time.unscaledTime<radioPoseUntil?handRotation:rotation*Quaternion.Euler(90,0,0),LeftGrip=.5f,RightGrip=working||holding||rescuing||Time.unscaledTime<radioPoseUntil?1:.5f},Time.deltaTime,Position.y);
    nameRoot.SetPositionAndRotation(Position+Vector3.up*(1.36f+lift)-right*.14f+forward*.19f,rotation*Quaternion.Euler(0,180,0));
    if(workWrench)workWrench.SetActive(workingPipe);

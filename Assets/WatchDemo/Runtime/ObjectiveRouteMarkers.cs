@@ -71,7 +71,7 @@ namespace LighthouseKeepers.WatchDemo
             if(!marker||!watch||watch.State==null||!director)return;
             if(watch.ObjectivePresentationBlocked||watch.State.Scare.Paused||watch.State.Failed){Hide();return;}
             if(Time.unscaledTime<next)return;next=Time.unscaledTime+.25f;
-            int target=watch.InstructionFloor(watch.CurrentInstruction);
+            int target=watch.War&&watch.War.GuidanceFloor>=0?watch.War.GuidanceFloor:watch.InstructionFloor(watch.CurrentInstruction);
             ShowTransition(CurrentRoom(),target);
         }
         public void ShowTransition(int room,int destination)

@@ -3,13 +3,14 @@ namespace LighthouseKeepers.WatchDemo
 {
  public sealed partial class WartimeDirector:MonoBehaviour
  {
+  public WartimeDefense Defense {get;private set;}
   WatchDemoController watch;WartimeState model;WartimeSky sky;Transform head;double lastProgress,nextReminder;string progress="";int shownDay;bool observedStrike;
   public WartimeFrame Frame=>model.Frame;public bool Active=>Frame.flags!=0;
   public static WartimeDirector Create(WatchDemoController w,Transform eyes)
   {
    if(!w.State.Survival)return null;var d=w.gameObject.AddComponent<WartimeDirector>();d.watch=w;d.head=eyes;
    d.model=new WartimeState(WartimeTuning.Current,w.State.Day,WartimeTuning.Current.Selected?WartimeTuning.Current.Flags:0);
-   d.shownDay=w.State.Day;d.sky=WartimeSky.Create(d);d.nextReminder=WartimeTuning.Current.idleReminderSeconds;
+   d.shownDay=w.State.Day;d.sky=WartimeSky.Create(d);d.Defense=WartimeDefense.Create(d,w);d.Defense.gameObject.SetActive(d.Frame.Has(2));d.nextReminder=WartimeTuning.Current.idleReminderSeconds;
    if(w.State.Coop==null&&w.GalleryArrival)d.PlaceArrival(true);return d;
   }
   public void PlaceArrival(bool gun)
@@ -19,17 +20,30 @@ namespace LighthouseKeepers.WatchDemo
    if(body)body.enabled=on;Physics.SyncTransforms();
   }
   public string Instruction {
-   get {if(!Frame.Has(1)||Frame.day!=1||Frame.clock>WartimeTuning.Current.openingSeconds)return null;
+   get {if(Tutorial&&Frame.clock>=WartimeTuning.Current.firstMineSeconds){
+     bool spot=watch.State.Coop!=null&&watch.CurrentDuty==CrewDuty.Lightkeeper;
+     if(spot)return Frame.searchActor!=0?"SPOT THE MINE • Sweep the searchlight over the water.\nKeep it lit while your partner fires.":"USE THE SEARCHLIGHT • Grab its handle.\nSqueeze the SIDE GRIP with your middle finger.";
+     return Frame.gunActor!=0?"AIM AT THE MINE • Move both handles together.\nSqueeze either INDEX TRIGGER to fire.":"USE THE DECK GUN • Put a hand on each handle.\nSqueeze BOTH SIDE GRIPS with your middle fingers.";}
+    if(Frame.Has(2)&&Frame.lessonCleared&&Frame.day==1&&!watch.State.Engine.Running){if(ObjectiveHud.FloorAt(head.position.y)==2)return null;return "CHANNEL CLEAR • Restore power together.\nGo DOWNSTAIRS to FLOOR 2. Restart the generator.";}
+    if(model.LiveMines&&!Tutorial)return "MINES AHEAD • Return to the FLOOR 4 GALLERY.\nOne spots with the searchlight; one fires the deck gun.";
+    if(!Frame.Has(1)||Frame.day!=1||Frame.clock>WartimeTuning.Current.openingSeconds)return null;
     if(!Frame.struck)return "NIGHT WATCH • Stay on the gallery.\nLEFT STICK walks. SIDE GRIP holds a control.";
-    return "POWER LOST • Stay together.\nGo downstairs to FLOOR 2. Restart the generator.";}
+    return Frame.Has(2)?"POWER LOST • Stay on the gallery.\nA mine is drifting in. Find the two gun grips.":"POWER LOST • Stay together.\nGo downstairs to FLOOR 2. Restart the generator.";}
   }
-  public string Location=>!Frame.struck?"FLOOR 4 • GALLERY":"DOWNSTAIRS • FLOOR 2";
+  public int GuidanceFloor=>Instruction==null?-1:NeedsSpotter||!Frame.struck?4:2;
+  public string Location=>Tutorial||model.LiveMines||!Frame.struck?"FLOOR 4 • GALLERY":"DOWNSTAIRS • FLOOR 2";
   void Update()
   {
    var s=watch.State;if(!Active&&!s.RemoteReplica)return;
    if(!s.ReadOnly){
     if(shownDay!=s.Day){shownDay=s.Day;model=new WartimeState(WartimeTuning.Current,s.Day,Frame.flags);observedStrike=false;}
     if(model.Tick(Time.deltaTime,s.Coop==null||s.Coop.Ready,watch.Sleeping||s.Failed||s.BriefingHeld)){s.EngageWatch();s.Engine?.Reset(Mathf.Max(.8f,s.Engine.Fuel),0,false);}
+   }
+   if(!s.ReadOnly&&!watch.Sleeping&&!s.Failed&&!s.BriefingHeld&&(s.Coop==null||s.Coop.Ready)){
+    if(s.Ships!=null&&s.Ships.ClearanceGranted&&s.Ships.TrackingShip(s.Elapsed)>=0)model.StartWave();
+    if(model.LiveMines&&s.Ships!=null)s.Ships.HoldForDefense(System.Math.Max(0,s.Elapsed-Time.deltaTime),s.Elapsed,20,90);
+    var helper=watch.GetComponent<CrewCompanion>();if(s.Coop==null&&helper&&helper.Active&&Vector3.Distance(helper.Position,WartimeTuning.Current.searchSpawn)<1.4f)model.SoloSpot();
+    if(s.Ships!=null&&model.ConvoyImpact(s.Ships.AnyWindow(s.Elapsed))&&Frame.impacts>=2)s.Ships.WreckFromMine(s.Elapsed);
    }
    if(Frame.struck&&!observedStrike){observedStrike=true;if(Frame.clock-WartimeTuning.Current.strikeSeconds<2)sky.Strike();}
    sky.Sample(Frame);
@@ -39,11 +53,19 @@ namespace LighthouseKeepers.WatchDemo
     if(Frame.clock>=nextReminder&&Frame.clock-lastProgress>=WartimeTuning.Current.idleReminderSeconds){watch.GetComponent<ObjectiveHud>()?.RevealFor(8);nextReminder=Frame.clock+WartimeTuning.Current.repeatReminderSeconds;}
    }
   }
-  public bool Apply(WartimeFrame value)=>model.Apply(value);
-  public void ResetWatch(){model=new WartimeState(WartimeTuning.Current,watch.State.Day,Frame.flags);shownDay=watch.State.Day;observedStrike=false;progress="";nextReminder=WartimeTuning.Current.idleReminderSeconds;}
+  public bool Tutorial=>model.Tutorial;
+  public bool NeedsSpotter=>model.LiveMines||Tutorial;
+  public Vector3 MinePosition(int i)=>model.MinePosition(i);
+  public bool CanSeeMine(int i)=>model.CanSeeMine(i);
+  public bool Control(int actor,int tool,Vector3 l,Vector3 r,bool lg,bool rg,bool fire,bool held)=>!watch.State.ReadOnly&&!watch.State.Failed&&!watch.Sleeping&&!watch.State.BriefingHeld&&model.Control(actor,tool,l,r,lg,rg,fire,held);
+  public void Release(int actor)=>model.Leave(actor);
+  public bool Apply(WartimeFrame value){if(!model.Apply(value))return false;Defense.gameObject.SetActive(value.Has(2));return true;}
+  public void ResetWatch(){model=new WartimeState(WartimeTuning.Current,watch.State.Day,Frame.flags);shownDay=watch.State.Day;observedStrike=false;progress="";if(watch.GalleryArrival)PlaceArrival(watch.State.Coop==null||watch.CurrentDuty==CrewDuty.Machinist);nextReminder=WartimeTuning.Current.idleReminderSeconds;}
  }
- public sealed partial class WatchDemoController:ICoopArrivalSpawn
+ public sealed partial class WatchDemoController:ICoopArrivalSpawn,ICoopWartimeView
  {
+  public bool WarControl(int actor,int tool,Vector3 l,Vector3 r,bool lg,bool rg,bool trigger,bool held)=>War&&War.Control(actor,tool,l,r,lg,rg,trigger,held);
+  public void WarActorLeft(int actor){if(War)War.Release(actor);}
   public WartimeDirector War {get;private set;}
   public bool GalleryArrival=>state!=null&&state.Survival&&state.Day==1&&WartimeTuning.Current.Selected&&WartimeTuning.Current.coldOpen;
  }

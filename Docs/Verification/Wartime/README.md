@@ -3,3 +3,7 @@
 ## Cold open
 
 2026-12-08: three Edit Mode state tests and one actual Lab Play Mode test passed. The latter loaded the Survival scene, verified gallery arrival, confirmed the briefing was initially closed, waited through the strike, observed power off, and verified no camera rotation or fall below the gallery. The captured view revealed overly bright city beams and an unrelated companion pipe caption; beam opacity was reduced and the companion now waits during the opening. Target headset readability, audio balance and 72 Hz are pending.
+
+## Mounted defense
+
+Seven state tests pass, including harmless introductory mines, invalid/one-hand inputs, exclusive ownership, disconnect expiry, finite replica validation, bounded escalating mine counts and persistent searchlight reveal. Two Lab Play Mode tests pass; the mine completion test was rerun after correcting the FBX root scale and now asserts actual visible mesh bounds. Both cold-open and mine completion ran in the real gallery, with Owen spawned and active. Original Blender models total 740 pedestal / 2,836 gun / 1,644 mine triangles. Gun control captions were turned to face the operator after visual inspection. These checks do not establish worn controller reach or transport synchronization.

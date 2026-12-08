@@ -2,7 +2,8 @@ using System;
 using UnityEngine;
 namespace LighthouseKeepers.Lobby
 {
-    public enum CoopAction { Starter, RadioPower, RadioTune, RadioCode, Microphone, Bed, Retry, Replay, GridCircuit, GridReset, EnginePrime, EngineChoke, BeaconIgnition, BeaconAlign, WrenchClutch, PAReplay, StatusRequest, PressureValve, HandheldRadio, FlareFire, LanternWick, RecoveryGrip, RecoveryDrill, AuthenticateCall, BriefingComplete, EngineAssist, KeeperBreath, ScareDoor, ManualPump, SwingDoor }
+    public enum CoopAction { Starter, RadioPower, RadioTune, RadioCode, Microphone, Bed, Retry, Replay, GridCircuit, GridReset, EnginePrime, EngineChoke, BeaconIgnition, BeaconAlign, WrenchClutch, PAReplay, StatusRequest, PressureValve, HandheldRadio, FlareFire, LanternWick, RecoveryGrip, RecoveryDrill, AuthenticateCall, BriefingComplete, EngineAssist, KeeperBreath, ScareDoor, ManualPump, SwingDoor, WarGun, WarSearch }
+    public interface ICoopWartimeView {bool WarControl(int actor,int tool,Vector3 left,Vector3 right,bool leftGrip,bool rightGrip,bool trigger,bool held);void WarActorLeft(int actor);}
     public interface ICoopArrivalSpawn {bool GalleryArrival {get;}}
     public interface ICoopDoorView {
         bool DoorCommand(int actor,int door,Vector3 hand,bool held);

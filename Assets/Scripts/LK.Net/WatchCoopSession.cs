@@ -243,6 +243,13 @@ namespace LighthouseKeepers.Net
                 }
                 if(recovery.KeeperDown(actor)&&c.action!=CoopAction.Retry&&c.action!=CoopAction.StatusRequest)return -1;
             }
+            if(c.action==CoopAction.WarGun||c.action==CoopAction.WarSearch){
+                if(!(watch is ICoopWartimeView war)||c.value!=0&&c.value!=1)return -1;
+                int tool=c.action==CoopAction.WarGun?0:1;
+                if(!c.pressed)return war.WarControl(actor,tool,default,default,false,false,false,false)?1:-1;
+                if(!poses.Sample(actor,out var p))return -1;
+                return war.WarControl(actor,tool,p.Left,p.Right,p.LeftGrip>.35f&&(tool==0||c.value==0),p.RightGrip>.35f&&(tool==0||c.value==1),p.LeftTrigger>.4f||p.RightTrigger>.4f,true)?1:-1;
+            }
             if(c.action==CoopAction.SwingDoor) {
                 if(c.value!=(int)c.value||c.value<0||c.value>5||!(watch is ICoopDoorView doors))return -1;
                 int door=(int)c.value/2;
@@ -318,7 +325,7 @@ namespace LighthouseKeepers.Net
         }
         void Left(int actor)
         {
-            (watch as ICoopDoorView)?.DoorActorLeft(actor);(watch as ICoopManualPumpView)?.ManualPumpActorLeft(actor);(watch as ICoopEngineAssistView)?.EngineActorLeft(actor);PressureView?.PressureActorLeft(actor);ConnectedView?.RadioActorLeft(actor);
+            (watch as ICoopWartimeView)?.WarActorLeft(actor);(watch as ICoopDoorView)?.DoorActorLeft(actor);(watch as ICoopManualPumpView)?.ManualPumpActorLeft(actor);(watch as ICoopEngineAssistView)?.EngineActorLeft(actor);PressureView?.PressureActorLeft(actor);ConnectedView?.RadioActorLeft(actor);
             nonces.Remove(actor);acknowledged.Remove(actor);commands.Remove(actor);beds.Remove(actor);lastPull.Remove(actor);rateStart.Remove(actor);rateCount.Remove(actor);
             if(micActor==actor){micActor=0;micPressed=false;}
             if(wrenchActor==actor){wrenchActor=0;wrenchPressed=false;}

@@ -8,6 +8,10 @@ namespace LighthouseKeepers.Core
   public bool typedOnly=true;
   [Min(3)] public float strikeSeconds=10,openingSeconds=30,idleReminderSeconds=10,repeatReminderSeconds=25;
   [Range(0,.3f)] public float warMusicVolume=.12f;
+  [Min(1)] public float firstMineSeconds=20,mineDriftSeconds=65,minimumDriftSeconds=30,revealSeconds=12;
+  [Range(1,10)] public float roundsPerSecond=6,searchHalfAngle=9;
+  [Min(.1f)] public float toolLeaseSeconds=.45f,gripReach=.95f,mineHitRadius=1.8f,mountHeight=1.22f;
+  public float mountYaw=-65,yawRange=65;
   public Vector3 gunMount=new(-3.40f,9.93f,2.10f),searchMount=new(-1.65f,9.93f,3.65f);
   public Vector3 gunSpawn=new(-2.95f,9.97f,1.90f),searchSpawn=new(-1.35f,9.97f,3.12f);
   public Vector3 city=new(-160,2,150);

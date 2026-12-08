@@ -15,3 +15,8 @@ t=np.arange(int(sr*3.5))/sr;a=noise(len(t),7000)*np.exp(-t*26)*2+noise(len(t),24
 for delay,gain in [(.21,.32),(.48,.21),(.87,.12)]:
  n=int(delay*sr);a[n:]+=a[:-n].copy()*gain
 save('strike',a*np.minimum(t/.001,1)*np.minimum((3.5-t)/.25,1))
+t=np.arange(int(sr*.55))/sr
+save('gun',noise(len(t),9000)*np.exp(-t*55)*2+np.sin(t*2*np.pi*90)*np.exp(-t*16)*.6+noise(len(t),700)*np.exp(-t*7)*.3)
+t=np.arange(sr*4)/sr;a=noise(len(t),280)*np.exp(-t*2)*2+noise(len(t),6000)*np.exp(-t*4)*.7
+for d,g in [(.45,.4),(.8,.25),(1.2,.15)]:n=int(d*sr);a[n:]+=a[:-n].copy()*g
+save('mine',a*np.minimum((4-t)/.4,1))

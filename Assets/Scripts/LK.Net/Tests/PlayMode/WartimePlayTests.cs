@@ -18,6 +18,22 @@ namespace LighthouseKeepers.Net.Tests {
    Assert.True(UnityEngine.JsonUtility.FromJson<WartimeFrame>(UnityEngine.JsonUtility.ToJson(Get<WartimeFrame>(war,"Frame"))).Valid());
    Capture();PlayerPrefs.SetInt(WartimeTuning.Preference,old);WatchModeSelection.Selected=mode;
   }
-  void Capture(){var c=Camera.main;var rt=new RenderTexture(1600,1000,24);var t=new Texture2D(1600,1000,TextureFormat.RGB24,false);var prior=RenderTexture.active;c.targetTexture=rt;c.Render();RenderTexture.active=rt;t.ReadPixels(new Rect(0,0,1600,1000),0,0);t.Apply();System.IO.Directory.CreateDirectory("Docs/Verification/Wartime");System.IO.File.WriteAllBytes("Docs/Verification/Wartime/cold-gallery.png",t.EncodeToPNG());c.targetTexture=null;RenderTexture.active=prior;rt.Release();Object.Destroy(rt);Object.Destroy(t);}
+
+  [UnityTest]public IEnumerator MineLessonCanBeCompletedInTheActualGallery(){
+#if UNITY_EDITOR
+   UnityEditor.EditorUtility.audioMasterMute=true;
+#endif
+   PlayerPrefs.SetInt(WartimeTuning.Preference,1);WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
+   yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return new WaitForSeconds(2);
+   var war=Find("WartimeDirector");var frame=Get<WartimeFrame>(war,"Frame");frame.clock=22;war.GetType().GetMethod("Apply").Invoke(war,new object[]{frame});yield return new WaitForSeconds(.3f);
+   Assert.True(Get<bool>(war,"Tutorial"));Assert.IsNotNull(Find("CrewCompanion"));Assert.True(Get<bool>(Find("CrewCompanion"),"Active"));
+   var defense=Find("WartimeDefense");Assert.NotNull(defense);var pivot=Get<Transform>(defense,"Gun").position;foreach(var r in defense.GetComponentsInChildren<MeshRenderer>())if(r.name.Contains("DeckGun")){Assert.Greater(r.bounds.size.magnitude,.5f,r.name);Assert.Less(r.bounds.size.magnitude,4,r.name);}
+   var mine=(Vector3)war.GetType().GetMethod("MinePosition").Invoke(war,new object[]{0});var d=(mine-pivot).normalized;var side=Vector3.Cross(Vector3.up,d).normalized;var mid=pivot-d*.42f;
+   Assert.True((bool)war.GetType().GetMethod("Control").Invoke(war,new object[]{1,0,mid-side*.21f,mid+side*.21f,true,true,true,true}));
+   yield return new WaitForSeconds(.25f);Assert.True(Get<WartimeFrame>(war,"Frame").lessonCleared);Assert.Greater(Get<WartimeFrame>(war,"Frame").shotSerial,0);
+   Assert.True(Get<string>(war,"Instruction").Contains("FLOOR 2"));
+   var cam=Camera.main;cam.transform.rotation=Quaternion.LookRotation((pivot+Vector3.up*.1f)-cam.transform.position);Capture("defense-gallery");
+  }
+  void Capture(string name="cold-gallery"){var evidence=new GameObject("Evidence camera");var c=evidence.AddComponent<Camera>();c.CopyFrom(Camera.main);c.stereoTargetEye=StereoTargetEyeMask.None;c.transform.SetPositionAndRotation(Camera.main.transform.position,Camera.main.transform.rotation);if(name=="defense-gallery"){c.transform.position=new Vector3(-2.35f,11.8f,1.45f);c.transform.LookAt(new Vector3(-3.4f,11.15f,2.2f));}var rt=new RenderTexture(1600,1000,24);var t=new Texture2D(1600,1000,TextureFormat.RGB24,false);var prior=RenderTexture.active;c.targetTexture=rt;c.Render();RenderTexture.active=rt;t.ReadPixels(new Rect(0,0,1600,1000),0,0);t.Apply();System.IO.Directory.CreateDirectory("Docs/Verification/Wartime");System.IO.File.WriteAllBytes("Docs/Verification/Wartime/"+name+".png",t.EncodeToPNG());c.targetTexture=null;RenderTexture.active=prior;rt.Release();Object.Destroy(rt);Object.Destroy(t);Object.Destroy(evidence);}
  }
 }
