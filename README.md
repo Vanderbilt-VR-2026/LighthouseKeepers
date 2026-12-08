@@ -1,6 +1,6 @@
 # Lighthouse Keepers
 
-> **Final Touches test build:** [Download v67 APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-finishing-pass-2026-12-08/LighthouseKeepers-Finishing-Pass.apk) · [Changes and eight-step headset check](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-finishing-pass-2026-12-08). Install this preview on **both** Quests. It adds the finished beacon, grips, headlamp controls, bedroom and lobby polish to the shared pump/door/crew work. The Sprint 5 download below remains the graded submission.
+> **Wartime opening preview — v68:** [Download the Quest APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/wartime-opening-v68-2026-12-08/LighthouseKeepers-Wartime-v68.apk) · [Eight-step headset check](Docs/Wartime/HeadsetTest.md) · [PR #153](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/153). Install this exact APK on **both** Quests; the lobby must show **LK-WARTIME1**. Choose Survival with **Station Settings → WARTIME OPENING: ON**. Gallery strike, shared gun/searchlight, mines, tanker spectacle, sky flare and crew score are included. The graded Sprint 5 game below remains a separate release.
 
 **Sprint 5 final submission · Meta Quest 3 · 1–2 players**
 

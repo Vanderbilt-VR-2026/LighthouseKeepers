@@ -1,8 +1,14 @@
-# Active checkpoint — Wartime opening v68 verification
+# Active checkpoint — Wartime opening v68 delivered
 
-[PR #153](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/153), branch `wartime-opening`, is stacked on Final Touches #152. All five features are implemented: gallery strike, gun/searchlight/mines, outer-channel tanker attack, shared parachute flare and crew score. The safe first mine, typed one-action prompts, ten-second idle recall and quiet unrelated tools protect first-time learning. [Design](../Wartime/Design.md) · [Headset test](../Wartime/HeadsetTest.md) · [Evidence](../Verification/Wartime/README.md).
+[PR #153](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/153), branch `wartime-opening`, is stacked on Final Touches #152. All five features are implemented: gallery strike, shared gun/searchlight/mines, outer-channel tanker attack, shared parachute flare and crew score. The safe first mine, one-action typed prompts, ten-second idle recall and quiet unrelated tools protect initial learning. [Design](../Wartime/Design.md) · [Eight-step headset test](../Wartime/HeadsetTest.md) · [Evidence](../Verification/Wartime/README.md).
 
-105 Edit Mode checks pass, including unchanged Quest baseline 3/3. Actual-Lab Play Mode and live two-Editor Photon checks pass; staged poses are not headset acceptance. Final source is being prepared for the v68 Android build/install. Both peers will require **LK-WARTIME1 / LK-Lab-Coop-v68**. No main merge, no self-approval, no automatic game launch. Stable `stable-before-wow` v66 and delivered Final Touches v67 remain available; the root Storm Watch experiment and graded Sprint 5 remain separate.
+[Download v68 APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/wartime-opening-v68-2026-12-08/LighthouseKeepers-Wartime-v68.apk) · [Preview release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/wartime-opening-v68-2026-12-08). Both peers require **LK-WARTIME1 / LK-Lab-Coop-v68**. Installed on the connected Quest 3 **without launching**; installed and anonymous-download hashes match.
+
+105 Edit Mode checks pass, including unchanged Quest baseline 3/3. Five actual-Lab Play Mode scenarios pass; the final solo spotter pose was rechecked and inspected. Actual two-Editor Photon checks cover join, host policy, guest hits, leases, release/timeout/disconnect, shared flare and score. Staged poses and explicit dawn callbacks are not a natural headset watch. First-time comprehension, hand reach, audible balance and sustained 72 Hz remain pending.
+
+Unity Android IL2CPP ARM64 build: 0 errors / 10 warnings. Source `8332dc27308d5fcd5471aad074a3ed0f9d32668d`; SHA-256 `0b7054ff5dbc503e933c8462786eab01d76ea2f37b7bcdaca4650767d1e7dcb6`. Actual APK VR manifest, signing, ZIP and runtime protocol checks pass. Subsequent handoff commits only document these files.
+
+Next: run the headset checklist with a novice and a second Quest. Disable individual features in WartimeTuning or the entire opening in lobby Station Settings if acceptance fails. No main merge, self-approval or automatic launch. Protected `stable-before-wow` v66 and delivered Final Touches v67 remain available. The root Storm Watch experiment and graded Sprint 5 release are unchanged.
 
 ---
 

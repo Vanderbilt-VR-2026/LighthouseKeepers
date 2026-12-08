@@ -35,3 +35,13 @@ Scene images were inspected. Corrections included offset sight rings, an existin
 **Still requires headset acceptance:** first-time comprehension, both-hand gun reach/aiming feel, natural role swapping, readable text in both eyes, audible mix, a full cooperative watch, and sustained 72 Hz during overlapping effects. The target budget is 13.89 ms; it has not been measured for this preview. See the [eight-step check](../../Wartime/HeadsetTest.md).
 
 Final solo presentation recheck: Owen faces the searchlight while spotting, closes his fingers on the handle and braces its housing. The actual-gallery mine lesson passes again in the isolated peer fixture; [report](solo-spotter-play.xml) and [inspected image](solo-spotter.png). This is an animated IK pose, not recorded human motion.
+
+## Delivered Android artifact
+
+Unity 6000.3.23f1 built IL2CPP ARM64 from `8332dc27308d5fcd5471aad074a3ed0f9d32668d`: **0 errors / 10 warnings**. Actual APK ZIP integrity, VR manifest, native libraries, signing and embedded v68 runtime/protocol strings passed. The build record includes automatic importer serialization differences; those and generated render-prefilter changes were reviewed and excluded from the source handoff.
+
+Installed using `adb install -r`, without launching. The installed base APK and anonymous GitHub download both match SHA-256 `0b7054ff5dbc503e933c8462786eab01d76ea2f37b7bcdaca4650767d1e7dcb6`.
+
+[APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/wartime-opening-v68-2026-12-08/LighthouseKeepers-Wartime-v68.apk) · [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/wartime-opening-v68-2026-12-08) · [Build](build.json) · [APK verification](apk-verification.json) · [Install receipt](install-receipt.json) · [Public download](public-download.json)
+
+This proves packaging and installation, not headset execution. The game was deliberately left closed.
