@@ -1,4 +1,14 @@
-# Active checkpoint — Final Touches v66 delivered (PR #152)
+# Active checkpoint — Final Touches grip, beacon and finishing pass (PR #152)
+
+Working on `final-touches` in `~/LighthouseKeepers-FinalTouches`. Latest feedback keeps the wheel's basic handling and asks for a clearer directional lamp/beam on the ship, livable bedroom details, a liquid fuel stream, Y headlamp toggle, larger controls and open stair drops/jumping. These join the fitted pump/wheel grips, lobby/role-card cleanup and AETHER calm music.
+
+Implementation is under verification. Network **LK-FINAL-TOUCHES4 / LK-Lab-Coop-v67**, including the per-keeper lamp override in the pose packet. No current APK has been built or installed for this pass. The published v66 release below remains the last delivered build. Quest was disconnected at the last check; recheck before delivery and install without launch if available. Do not merge/approve #152 or touch the root checkout.
+
+Next: compile and run focused grip, control, navigation, beam, music and baseline tests; inspect actual scene captures; exercise two live Photon Editors including independent lamp states; commit/push, build a fresh APK and publish its source/hash receipt. Keep headset usability and sustained performance pending until actually measured.
+
+---
+
+# Previous checkpoint — Final Touches v66 delivered (PR #152)
 
 The crew, bunk, sea and physical-door follow-up is built, installed without launch and published. Worktree `~/LighthouseKeepers-FinalTouches`, branch `final-touches`; root checkout and Sprint 5 worktree untouched. [APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-crew-doors-2026-12-08/LighthouseKeepers-Crew-Doors.apk) · [Preview release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-crew-doors-2026-12-08) · [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152).
 

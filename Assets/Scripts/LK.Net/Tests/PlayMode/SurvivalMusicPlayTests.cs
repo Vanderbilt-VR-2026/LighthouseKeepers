@@ -14,6 +14,35 @@ namespace LighthouseKeepers.Net.Tests
   static MonoBehaviour Find(string name){foreach(var x in UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))if(x.GetType().Name==name)return x;return null;}
   static object Get(object x,string name)=>x.GetType().GetProperty(name).GetValue(x);
   static object Call(object x,string name,params object[] args)=>x.GetType().GetMethod(name,BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).Invoke(x,args);
+
+  [UnityTest] public IEnumerator AetherIsCalmAndPressureUsesTheExistingNonHorrorScore()
+  {
+#if UNITY_EDITOR
+   UnityEditor.EditorUtility.audioMasterMute=true;
+#endif
+   var previous=WatchModeSelection.Selected;int previousDay=LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay;
+   try{
+    WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
+    yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return new WaitForSeconds(.3f);
+    var music=Find("AdaptiveMusic");Assert.AreEqual("calm-watch",Get(music,"MainClip"));
+    var flags=BindingFlags.Instance|BindingFlags.NonPublic;var type=music.GetType();
+    var clips=(AudioClip[])type.GetField("clips",flags).GetValue(music);
+    Assert.AreEqual("tension",clips[1].name);Assert.AreEqual("crisis",clips[2].name);
+    Assert.Greater(clips[0].length,500);Assert.AreEqual(AudioClipLoadType.Streaming,clips[0].loadType);
+    var choose=type.GetMethod("ChooseSurvival");
+    Assert.AreEqual(0,choose.Invoke(null,new object[]{.2f,false,false,.58f,.80f}));
+    Assert.AreEqual(1,choose.Invoke(null,new object[]{.2f,true,false,.58f,.80f}));
+    Assert.AreEqual(2,choose.Invoke(null,new object[]{.85f,false,false,.58f,.80f}));
+    Assert.False((bool)Call(music,"RequestAccent",0d),"The horror trailer accent must not leak into Survival.");
+    var deck=(AudioSource[])type.GetField("deck",flags).GetValue(music);
+    Call(music,"Transition",0,0d,0f);yield return new WaitForSeconds(.3f);
+    int active=(int)type.GetField("active",flags).GetValue(music);deck[active].time=70;
+    Call(music,"Transition",1,0d,0f);yield return null;
+    Assert.Greater((float)type.GetField("calmCursor",flags).GetValue(music),69,"Keep the position in the calm song.");
+    Call(music,"Transition",0,0d,0f);yield return null;
+    active=(int)type.GetField("active",flags).GetValue(music);Assert.Greater(deck[active].time,69,"Resume after the danger, instead of repeating the intro.");
+   }finally{WatchModeSelection.Selected=previous;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=previousDay;}
+  }
   [UnityTest] public IEnumerator SurvivalScoreKeepsPlayingAcrossTheOldSilenceWindowAndRecoversAStoppedDeck()
   {
 #if UNITY_EDITOR

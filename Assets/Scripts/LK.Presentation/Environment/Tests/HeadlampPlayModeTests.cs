@@ -28,6 +28,10 @@ namespace LighthouseKeepers.Presentation.Environment.Tests
             var state=watch.GetType().GetProperty("State").GetValue(watch);var engine=state.GetType().GetProperty("Engine").GetValue(state);
             Assert.NotNull(engine);var reset=engine.GetType().GetMethod("Reset");reset.Invoke(engine,new object[]{1f,0f,true});yield return null;
             Assert.IsFalse(mine.enabled,"Working room lights make the headlamp unnecessary.");
+            controller.GetType().GetMethod("ToggleManual").Invoke(controller,null);yield return null;
+            Assert.IsTrue(mine.enabled,"Y can switch on the headlamp while room power is on.");
+            controller.GetType().GetMethod("ToggleManual").Invoke(controller,null);yield return null;
+            Assert.IsFalse(mine.enabled,"A second Y press switches it off.");
             reset.Invoke(engine,new object[]{1f,0f,false});yield return null;
             Assert.IsTrue(mine.enabled,"An outage automatically turns on the headlamp.");Assert.AreEqual(LightType.Spot,mine.type);Assert.AreEqual(LightShadows.None,mine.shadows);
             Assert.That(mine.intensity,Is.EqualTo(48.6f).Within(.001f));

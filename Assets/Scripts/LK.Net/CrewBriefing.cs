@@ -8,7 +8,7 @@ namespace LighthouseKeepers.Net
         public static bool Seen=>PlayerPrefs.GetInt(Preference,0)==1;
         public int Page {get;private set;}
         public event Action Closed;
-        TMP_Text title,body,footer,count;Button back,next;BriefingIllustration drawing;RawImage artwork;Texture2D arrival,duties;
+        TMP_Text title,body,footer,count,controlsRight;RectTransform controls;Button back,next;BriefingIllustration drawing;RawImage artwork;Texture2D arrival,duties;
         static string S(string key)=>PlayerStrings.Get((WatchModeSelection.Selected==KeeperGameMode.Survival&&(key.StartsWith("title.")||key.StartsWith("body.")&&key!="body.2"||key.StartsWith("footer."))?"survival.briefing.":"briefing.")+key);
         public static CrewBriefing Create(Transform parent,Action closed)
         {var c=new GameObject("Harbor duty folder",typeof(RectTransform)).AddComponent<CrewBriefing>();c.transform.SetParent(parent,false);c.Closed+=closed;c.Build();return c;}
@@ -34,6 +34,15 @@ namespace LighthouseKeepers.Net
             arrival=Resources.Load<Texture2D>("CrewBriefing/Arrival");duties=Resources.Load<Texture2D>("CrewBriefing/Duties");
             drawing=Rect("Ink illustration",new Vector2(-368,-8),new Vector2(236,330)).gameObject.AddComponent<BriefingIllustration>();drawing.color=new Color(.12f,.23f,.25f);drawing.raycastTarget=false;
             body=Text("Briefing instructions",new Vector2(128,-12),new Vector2(710,360),27);
+            controls=Rect("Large controller cards",Vector2.zero,new Vector2(1030,380));
+            for(int side=0;side<2;side++){
+                float x=side==0?-263:263;var card=Rect(side==0?"Left controller card":"Right controller card",new Vector2(x,-4),new Vector2(500,382));
+                card.SetParent(controls,false);card.gameObject.AddComponent<Image>().color=new Color(.74f,.70f,.57f);card.GetComponent<Image>().raycastTarget=false;
+                var heading=Text(side==0?"Left hand heading":"Right hand heading",new Vector2(x,158),new Vector2(448,44),29);heading.fontStyle=FontStyles.Bold;heading.text=PlayerStrings.Get(side==0?"briefing.controls.leftTitle":"briefing.controls.rightTitle");heading.transform.SetParent(controls,false);
+            }
+            controls.SetAsFirstSibling(); // Ink remains above each card.
+            controlsRight=Text("Right hand controls",new Vector2(263,-30),new Vector2(448,315),28);controlsRight.transform.SetParent(controls,false);
+            controlsRight.text=PlayerStrings.Get("briefing.controls.right");
             footer=Text("Briefing footer",new Vector2(0,-214),new Vector2(1010,50),21);footer.alignment=TextAlignmentOptions.Center;
             back=Button("BriefingBack",S("back"),new Vector2(-360,-282),Back);
             Button("BriefingSkip",S("skip"),new Vector2(0,-282),Skip);
@@ -46,6 +55,10 @@ namespace LighthouseKeepers.Net
             if(!title)return;title.text=S("title."+Page);body.text=S("body."+Page);footer.text=S("footer."+Page);count.text=(Page+1)+" / 3";
             back.interactable=Page>0;transform.Find("BriefingNext label").GetComponent<TMP_Text>().text=S(Page==2?"finish":"next");drawing.Page=Page;drawing.SetAllDirty();
             artwork.texture=Page==0?arrival:Page==1?duties:null;artwork.enabled=artwork.texture;drawing.enabled=!artwork.enabled;
+            bool controllerPage=Page==2;controls.gameObject.SetActive(controllerPage);drawing.enabled=!controllerPage&&!artwork.enabled;
+            // Two readable cards replace arrows around a small controller diagram.
+            body.rectTransform.anchoredPosition=controllerPage?new Vector2(-263,-30):new Vector2(128,-12);
+            body.rectTransform.sizeDelta=controllerPage?new Vector2(448,315):new Vector2(710,360);body.fontSize=controllerPage?28:27;
         }
     }
     // Exact controller diagram and missing-art fallback in the UI batch.

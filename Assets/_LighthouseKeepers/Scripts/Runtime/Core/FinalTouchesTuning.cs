@@ -26,6 +26,13 @@ namespace LighthouseKeepers.Core
         [Min(0)] public float maximumSeaRiseM=1.65f;
         [Min(0)] public float risingSeaSpeedMPerSecond=.06f;
         [Range(0,.25f)] public float swellLeakVariation=.10f;
+        [Header("Finishing pass")]
+        [Range(.2f,.8f),Tooltip("Small intentional hop; click the left stick. XRI retains collision and gravity.")] public float jumpHeightM=.55f;
+        [Range(.025f,.2f)] public float beaconBeamOpacity=.09f;
+        [Range(1,8)] public float beaconHullLight=4.5f;
+        [Min(120)] public float beaconReachM=280f;
+        [Range(.006f,.02f)] public float fuelStreamWidthM=.012f;
+        [Range(4,30)] public float fuelDropletsPerSecond=18f;
         static FinalTouchesTuning current;
         public static FinalTouchesTuning Current
         {

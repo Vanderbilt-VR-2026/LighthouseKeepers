@@ -78,6 +78,35 @@ namespace LighthouseKeepers.Net.Tests
             Click(Button("CampaignWip"));Assert.AreEqual(LighthouseKeepers.Core.KeeperGameMode.Campaign,LighthouseKeepers.Core.WatchModeSelection.Selected);Assert.IsTrue(Button("HostPlay").IsActive());
             Click(Button("FlowBack"));Click(Button("Play"));Assert.AreEqual(LighthouseKeepers.Core.KeeperGameMode.Survival,LighthouseKeepers.Core.WatchModeSelection.Selected);yield return null;
         }
+        [UnityTest] public IEnumerator RoleCardsKeepTheirHierarchyThroughSelectionAndPointerFeedback()
+        {
+            Click(Button("Play"));
+            var board=root.GetComponent<CrewLobbyBoard>();
+            var page=typeof(CrewLobbyBoard).GetNestedType("Page",BindingFlags.NonPublic);
+            typeof(CrewLobbyBoard).GetMethod("Show",Private).Invoke(board,new[]{System.Enum.Parse(page,"Host")});
+            var transport=root.GetComponent<CrewLobbyTransport>();
+            var previous=LighthouseKeepers.Lobby.CrewDuties.Preference;
+            try{
+                for(int i=0;i<6;i++){
+                    var duty=i%2==0?LighthouseKeepers.Lobby.CrewDuty.Lightkeeper:LighthouseKeepers.Lobby.CrewDuty.Machinist;
+                    var card=Button("HostDuty"+duty);Click(card);yield return null;
+                    Assert.AreEqual(duty,transport.LocalDuty);AssertTextFits();
+                    var title=card.transform.Find("Label").GetComponent<TMP_Text>();
+                    var row=card.transform.Find("Duty line 0").GetComponent<TMP_Text>();
+                    var status=card.transform.Find("Duty ownership").GetComponent<TMP_Text>();
+                    ExecuteEvents.Execute(card.gameObject,new PointerEventData(EventSystem.current),ExecuteEvents.pointerExitHandler);
+                    Assert.Greater(title.rectTransform.anchoredPosition.y-title.rectTransform.rect.height/2,row.rectTransform.anchoredPosition.y+row.rectTransform.rect.height/2,"Role title must stay above its duties, including after hover resets.");
+                    StringAssert.Contains("SELECTED",status.text);
+                    Assert.AreEqual(1,root.GetComponentsInChildren<TMP_Text>().Count(t=>t.name=="Duty ownership"&&t.text.Contains("SELECTED")));
+                    var bounds=card.GetComponent<RectTransform>().rect;
+                    foreach(var label in card.GetComponentsInChildren<TMP_Text>()){
+                        var rect=label.rectTransform;Assert.IsTrue(bounds.Contains(rect.anchoredPosition+rect.rect.min),label.name);Assert.IsTrue(bounds.Contains(rect.anchoredPosition+rect.rect.max-Vector2.one*.01f),label.name);
+                    }
+                }
+                Assert.IsTrue(Button("StartCrew").IsInteractable());
+                foreach(var art in root.GetComponentsInChildren<CrewLobbyArt>())Assert.NotNull(art.GetComponent<CanvasRenderer>());
+            }finally{LighthouseKeepers.Lobby.CrewDuties.Preference=previous;}
+        }
         [UnityTest] public IEnumerator ExistingAlphanumericPadSupportsSixCharactersAndBackspaceWithoutKeyboard()
         {
             OpenPad();

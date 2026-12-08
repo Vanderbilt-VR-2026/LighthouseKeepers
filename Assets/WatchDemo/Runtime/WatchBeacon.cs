@@ -1,4 +1,6 @@
 using UnityEngine;
+using LighthouseKeepers.Core;
+using LighthouseKeepers.Core.Progression;
 namespace LighthouseKeepers.WatchDemo
 {
     // Adapted from parked ShipBeaconPresentation: light/beam/emission follow the existing day authority.
@@ -14,15 +16,14 @@ namespace LighthouseKeepers.WatchDemo
         public float degreesPerSecond=18;
         WatchState watch;bool powered,initialized;float speed;
         MaterialPropertyBlock block;
-        Renderer visibleBeam;float brightness=1,previousAlignment=.5f;
+        Renderer visibleBeam,aimingLens;Material opticalGlass;float brightness=1;
         public bool Lit=>powered;
         public float SpinFraction=>speed;
         void Awake(){block=new MaterialPropertyBlock();Apply(false);}
-        public void Bind(WatchState state){watch=state;watch.Changed+=Changed;Changed();}
+        public void Bind(WatchState state){watch=state;BuildOptics();watch.Changed+=Changed;Changed();}
         void Changed()
         {
-            if(watch.Beacon!=null&&watch.AimingShip<0){float angle=watch.Beacon.Alignment;rotor.Rotate(Vector3.up,(angle-previousAlignment)*270,Space.Self);previousAlignment=angle;}
-            brightness=watch.Beacon?.Brightness??1;bool next=watch.BeaconShining&&(!watch.Immersion||!watch.Failed);if(initialized&&powered==next){if(watch.Beacon!=null)Apply(powered);return;}
+            brightness=watch.Beacon?.Brightness??1;bool next=watch.BeamEnergized&&(!watch.Immersion||!watch.Failed);if(initialized&&powered==next){if(watch.Beacon!=null)Apply(powered);return;}
             powered=next;Apply(powered);
             audioSource.PlayOneShot(powered?powerUp:powerDown,.35f);
             if(!powered)speed=0;
@@ -32,25 +33,44 @@ namespace LighthouseKeepers.WatchDemo
         {
             lantern.enabled=beam.enabled=on;
             if(visibleBeam)visibleBeam.enabled=on;
-            block.SetColor("_BaseColor",on?new Color(.8f,.42f,.12f,lensAlpha):new Color(.07f,.065f,.05f,lensAlpha));
-            block.SetColor("_EmissionColor",on?new Color(1,.30f,.045f)*(.7f*brightness):Color.black);
+            block.Clear();block.SetColor("_BaseColor",on?new Color(.64f,.70f,.64f,lensAlpha):new Color(.07f,.075f,.07f,lensAlpha));
+            block.SetColor("_EmissionColor",on?new Color(1,.75f,.40f)*(.045f*brightness):Color.black);
             foreach(var lens in lenses)lens.SetPropertyBlock(block);
-            if(visibleBeam){block.SetColor("_BaseColor",new Color(1,.76f,.40f,.025f*brightness));visibleBeam.SetPropertyBlock(block);}
+            if(aimingLens){block.Clear();block.SetColor("_BaseColor",on?new Color(1,.90f,.61f)*Mathf.Lerp(.25f,1,brightness):new Color(.09f,.12f,.12f));aimingLens.SetPropertyBlock(block);}
+            if(visibleBeam){block.Clear();block.SetColor("_BaseColor",new Color(1,.84f,.58f,FinalTouchesTuning.Current.beaconBeamOpacity*brightness));visibleBeam.SetPropertyBlock(block);}
         }
         void Update()
         {
-            if(!powered)return;
-            speed=Mathf.MoveTowards(speed,1,Time.deltaTime/spinUpSeconds);
+            if(watch?.Beacon==null)return;
+            float heading=ShipNavigation.Heading(watch.Beacon.Alignment),pitch=0;
+            rotor.rotation=Quaternion.Euler(0,heading,0);
             if(watch.AimingShip>=0){
-                float heading=LighthouseKeepers.Core.Progression.ShipNavigation.Heading(watch.Beacon.Alignment);
-                rotor.rotation=Quaternion.Euler(0,heading,0);
                 var target=watch.ShipPoint(watch.AimingShip,watch.Elapsed);
-                float pitch=Mathf.Atan2(beam.transform.position.y-target.y,new Vector2(target.x,target.z).magnitude)*Mathf.Rad2Deg;
-                beam.transform.rotation=Quaternion.Euler(pitch,heading,0);
-            }else rotor.Rotate(Vector3.up,degreesPerSecond*speed*Time.deltaTime,Space.Self);
+                pitch=Mathf.Atan2(beam.transform.position.y-target.y,Vector3.ProjectOnPlane(target-beam.transform.position,Vector3.up).magnitude)*Mathf.Rad2Deg;
+            }
+            beam.transform.rotation=Quaternion.Euler(pitch,heading,0);
+            speed=Mathf.MoveTowards(speed,powered?1:0,Time.deltaTime/spinUpSeconds);
             lantern.intensity=1.8f*speed*brightness;beam.intensity=6*speed*brightness;
+            // The distant ship shader receives this one analytic cone. It uses the
+            // actual wheel direction and tolerance, without adding a long-range
+            // real-time light or changing host-owned guidance/pass/fail rules.
+            var tune=FinalTouchesTuning.Current;
+            Shader.SetGlobalVector("_LK_BeaconOrigin",new Vector4(beam.transform.position.x,beam.transform.position.y,beam.transform.position.z,tune.beaconReachM));
+            Shader.SetGlobalVector("_LK_BeaconDirection",new Vector4(beam.transform.forward.x,beam.transform.forward.y,beam.transform.forward.z,Mathf.Cos(watch.BeamTolerance*Mathf.Deg2Rad)));
+            Shader.SetGlobalFloat("_LK_BeaconAmount",powered?speed*brightness*tune.beaconHullLight:0);
+        }
+        void BuildOptics()
+        {
+            if(aimingLens)return;
+            var parts=gameObject.AddComponent<M2StationParts>();parts.Initialize();
+            var hood=parts.Part("Directional brass reflector housing",beam.transform,new Vector3(0,0,-.11f),new Vector3(.40f,.12f,.40f),parts.Dark,PrimitiveType.Cylinder);
+            hood.transform.localRotation=Quaternion.Euler(90,0,0);
+            var rim=parts.Part("Reflector brass rim",beam.transform,new Vector3(0,0,.018f),new Vector3(.365f,.018f,.365f),parts.Brass,PrimitiveType.Cylinder);rim.transform.localRotation=Quaternion.Euler(90,0,0);
+            opticalGlass=new Material(Shader.Find("Universal Render Pipeline/Unlit")){name="Directional lighthouse optic"};
+            var lens=parts.Part("Single forward aiming lens",beam.transform,new Vector3(0,0,.039f),new Vector3(.315f,.018f,.315f),opticalGlass,PrimitiveType.Cylinder);lens.transform.localRotation=Quaternion.Euler(90,0,0);aimingLens=lens.GetComponent<Renderer>();
+            for(int i=0;i<8;i++){float angle=i*Mathf.PI/4;parts.Part("Optic rim fastening",beam.transform,new Vector3(Mathf.Cos(angle)*.176f,Mathf.Sin(angle)*.176f,.04f),Vector3.one*.015f,parts.Metal,PrimitiveType.Sphere);}
         }
         public void SetVisibleBeam(Renderer renderer){visibleBeam=renderer;Apply(powered);}
-        void OnDestroy(){if(watch!=null)watch.Changed-=Changed;}
+        void OnDestroy(){if(watch!=null)watch.Changed-=Changed;if(opticalGlass)Destroy(opticalGlass);Shader.SetGlobalFloat("_LK_BeaconAmount",0);}
     }
 }

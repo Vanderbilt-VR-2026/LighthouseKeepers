@@ -8,7 +8,7 @@ namespace LighthouseKeepers.WatchDemo
 {
     public sealed class ManualBilgePump : MonoBehaviour
     {
-        WatchDemoController watch;FinalTouchesTuning tuning;Transform lever,handle,hand;XRSimpleInteractable grab;
+        WatchDemoController watch;FinalTouchesTuning tuning;Transform lever,handle,hand,gripContact;XRSimpleInteractable grab;
         PhysicalGrip physical;TextMesh label;Transform needle;AudioSource sound;AudioClip gulp,click;float nextSend;
         int serial;bool selected;float shownPhase;
         public float RenderedPhase=>shownPhase;
@@ -43,6 +43,8 @@ namespace LighthouseKeepers.WatchDemo
             lever=M2StationParts.Root("Pump lever pivot",transform,new Vector3(0,.065f,.14f));
             importedLever.SetParent(lever,true);
             handle=M2StationParts.Root("Manual pump hand contact",lever,new Vector3(0,.27f,.24f));
+            gripContact=M2StationParts.Root("Fitted palm around pump crossbar",handle,Vector3.zero);
+            gripContact.localRotation=Quaternion.Euler(0,180,0);
             var col=handle.gameObject.AddComponent<BoxCollider>();col.size=new Vector3(.24f,.08f,.08f);
             grab=handle.gameObject.AddComponent<XRSimpleInteractable>();grab.colliders.Add(col);
             physical=handle.gameObject.AddComponent<PhysicalGrip>();physical.Configure(handle,HandPose.PumpHandle);physical.IncludeVisuals(importedLever);
@@ -86,7 +88,7 @@ namespace LighthouseKeepers.WatchDemo
             bool localContact=selected&&hand&&(s.ManualPump.Holder==0||s.ManualPump.Holder==localActor);
             shownPhase=localContact?PhaseAt(hand.position):SmoothRemotePhase(shownPhase,s.ManualPump.Phase,Time.unscaledDeltaTime);
             lever.localRotation=Quaternion.Euler(Mathf.Lerp(-35,35,shownPhase),0,0);
-            if(physical.HoldingHand)physical.HoldingHand.SetConstrainedGrip(handle);
+            if(physical.HoldingHand)physical.HoldingHand.SetToolGrip(gripContact,HandRig.PumpGripPoint);
             float limit=s.Tuning?s.Tuning.failWaterHeightM:.55f;
             needle.localPosition=new Vector3(.32f,Mathf.Lerp(-.02f,.22f,Mathf.Clamp01(watch.WaterHeight/limit)),.046f);
             string text=s.ManualPump.Holder!=0&&s.ManualPump.Holder!=localActor&&!selected

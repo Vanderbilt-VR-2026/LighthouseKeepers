@@ -19,15 +19,14 @@ namespace LighthouseKeepers.Presentation.Environment.Tests
             for(int i=0;i<10;i++)yield return null;
             Assert.That(GameObject.Find("Playtest world fixes"),Is.Not.Null,"Runtime playtest fixes must bootstrap on Lab load.");
         }
-        [UnityTest] public IEnumerator OpenStairwellEdgesAreGuardedWhileStairWalkLinesStayClear()
+        [UnityTest] public IEnumerator OpenStairwellEdgesAllowDropsOntoSolidLowerFloors()
         {
-            // Cross each open radial edge 0.5 m above the floor: a guard must stop the walk before the 3.3 m drop.
+            // Every visible opening must also be physically open; the lower floor still catches the capsule.
             foreach(var (floorY,from,to,radius) in new[]{(6.6f,325f,315f,2.6f),(6.6f,325f,315f,3.4f),(9.9f,325f,315f,1.4f),(9.9f,325f,315f,2.5f),(9.9f,135f,145f,2.5f)})
             {
                 Vector3 a=Polar(from,radius,floorY+.5f),b=Polar(to,radius,floorY+.5f);
-                Assert.That(Physics.Raycast(a,(b-a).normalized,out var hit,(b-a).magnitude,~0,QueryTriggerInteraction.Ignore),Is.True,$"Open edge at floor {floorY} az {from}->{to} r {radius}");
-                Assert.That(hit.collider.name,Does.StartWith(GuardPrefix));
-                Assert.That(Physics.Raycast(b,Vector3.down,out var below,6,~0,QueryTriggerInteraction.Ignore)&&below.point.y<floorY-2.5f,Is.True,"Guard must sit on the drop side of the edge");
+                Assert.That(Physics.Raycast(a,(b-a).normalized,out var hit,(b-a).magnitude,~0,QueryTriggerInteraction.Ignore),Is.False,$"Invisible obstruction at floor {floorY} az {from}->{to} r {radius}: {hit.collider}");
+                Assert.That(Physics.Raycast(b,Vector3.down,out var below,6,~0,QueryTriggerInteraction.Ignore)&&below.point.y<floorY-2.5f,Is.True,"The opening must lead to a real lower landing or floor");
             }
             // Stair departure (F3) and arrival (F4) walk-line points from lighthouse-layout.json stay unobstructed by guards.
             var buffer=new Collider[16];
@@ -65,7 +64,7 @@ namespace LighthouseKeepers.Presentation.Environment.Tests
             var lens=R("Fresnel prism ring").sharedMaterial;
             Assert.That(lens.GetFloat("_Surface"),Is.EqualTo(1f),"Fresnel lens must be transparent");
             Assert.That(lens.GetFloat("_Smoothness"),Is.GreaterThanOrEqualTo(.8f));Assert.That(lens.IsKeywordEnabled("_EMISSION"),Is.True,"Lens keeps its powered emission tint");
-            var glass=R("SM_Glass_Lantern_0").sharedMaterial;Assert.That(glass.GetFloat("_Surface"),Is.EqualTo(1f));Assert.That(glass.GetFloat("_Smoothness"),Is.GreaterThanOrEqualTo(.8f),"Lantern glazing needs visible reflections");
+            var glass=R("SM_Glass_Lantern_0").sharedMaterial;Assert.That(glass.GetTag("RenderType",false),Is.EqualTo("Transparent"));Assert.That(glass.GetFloat("_Opacity"),Is.InRange(.01f,.04f),"Gallery glass must stay transparent enough to see the ship.");
             yield return null;
         }
     }

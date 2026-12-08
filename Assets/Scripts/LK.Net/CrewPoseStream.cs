@@ -32,7 +32,7 @@ namespace LighthouseKeepers.Net
             channel.Received += Receive; channel.SessionChanged += Clear; channel.ActorLeft += Remove;
         }
         public void SetHandPose(bool isLeft, byte sharedHandPose)
-        { if (sharedHandPose <= 5) { if (isLeft) leftPose = sharedHandPose; else rightPose = sharedHandPose; } }
+        { if (sharedHandPose <= 6) { if (isLeft) leftPose = sharedHandPose; else rightPose = sharedHandPose; } }
         public string NameFor(int actor)
         {
             if (channel.TryPlayer(actor, out var peer))
@@ -90,7 +90,7 @@ namespace LighthouseKeepers.Net
             stature.Observe(head.position.y-floor,.05f);
             float standing=LocalKeeperBody.Current&&LocalKeeperBody.Current.StandingHeight>0?LocalKeeperBody.Current.StandingHeight:stature.Height>0?stature.Height:1.665f;
             var frame = new KeeperPoseFrame { Actor = channel.LocalActorId, Sequence = ++serial,
-                Head = head.position, HeadRotation = head.rotation, FloorY=floor, StandingHeight=standing, Left = l.position, LeftRotation = l.rotation,
+                Head = head.position, HeadRotation = head.rotation, FloorY=floor, StandingHeight=standing, LampMode=LighthouseKeepers.Core.KeeperLampControl.Mode, Left = l.position, LeftRotation = l.rotation,
                 Right = r.position, RightRotation = r.rotation, LeftPose = leftHand?(byte)leftHand.CurrentPose:leftPose, RightPose = rightHand?(byte)rightHand.CurrentPose:rightPose };
 #if UNITY_EDITOR
             if(!XRSettings.isDeviceActive)

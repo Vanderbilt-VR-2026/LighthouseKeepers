@@ -5,6 +5,8 @@ using LighthouseKeepers.Gameplay.Interaction;
 using LighthouseKeepers.Lobby;
 using Unity.XR.CoreUtils;
 using UnityEngine;
+using UnityEngine.XR;
+using LighthouseKeepers.Net;
 
 namespace LighthouseKeepers.WatchDemo
 {
@@ -21,12 +23,13 @@ namespace LighthouseKeepers.WatchDemo
         readonly RaycastHit[] hits = new RaycastHit[24];
         readonly int[] lastActor = new int[2];
         KeeperHelmet[] helmets=System.Array.Empty<KeeperHelmet>();float nextHelmetScan;
+        bool previousY;
 
         public IEnumerable<Light> Lights { get { if (local) yield return local; if (partner) yield return partner; } }
         public static KeeperHeadlamps Create(WatchDemoController w, Transform trackedHead)
         {
             var c = w.gameObject.AddComponent<KeeperHeadlamps>();
-            c.watch = w; c.head = trackedHead; c.Build(); return c;
+            c.watch = w; c.head = trackedHead; KeeperLampControl.Reset(); c.Build(); return c;
         }
         void Build()
         {
@@ -79,25 +82,42 @@ namespace LighthouseKeepers.WatchDemo
             foreach(var l in Lights){l.range=tune.lanternHighRange;l.intensity=tune.lanternHighIntensity;l.spotAngle=horror.lanternHighBeamAngle;l.innerSpotAngle=horror.lanternHighBeamInner;}
             // The room lights are the primary working light. The helmet beam is
             // automatic backup for an outage, disabled circuit, or blackout scene.
-            bool active=!watch.Sleeping&&!s.Failed&&!s.HasPower(PowerCircuit.Lights);
+            bool roomPower=s.HasPower(PowerCircuit.Lights),allowed=!watch.Sleeping&&!s.Failed;
+            KeeperLampControl.ObservePower(roomPower);
+            InputDevices.GetDeviceAtXRNode(XRNode.LeftHand).TryGetFeatureValue(CommonUsages.secondaryButton,out bool y);
+            if(y&&!previousY&&allowed)ToggleManual();previousY=y;
+            bool active=allowed&&KeeperLampControl.IsLit(roomPower,KeeperLampControl.Mode);
             local.enabled=active;
             if(Time.unscaledTime>=nextHelmetScan){nextHelmetScan=Time.unscaledTime+1;helmets=FindObjectsByType<KeeperHelmet>(FindObjectsSortMode.None);}
-            foreach(var helmet in helmets)if(helmet&&helmet.Lit!=active)helmet.SetLit(active);
             watch.DrownedViewers(out int a,out var p,out var f,out int b,out var q,out var g);
             var locations=s.Coop as ICoopKeeperLocations;int localActor=locations?.LocalActor??0;
-            bool other=false;Vector3 eye=default, forward=default;
-            if(localActor!=0&&a!=0&&a!=localActor){other=true;eye=p;forward=f;}
-            else if(localActor!=0&&b!=0&&b!=localActor){other=true;eye=q;forward=g;}
+            foreach(var helmet in helmets)if(helmet){bool on=allowed&&LitFor(helmet.Actor,localActor,roomPower);if(helmet.Lit!=on)helmet.SetLit(on);}
+            bool other=false;int otherActor=WatchState.CompanionActor;Vector3 eye=default, forward=default;
+            if(localActor!=0&&a!=0&&a!=localActor){other=true;eye=p;forward=f;otherActor=a;}
+            else if(localActor!=0&&b!=0&&b!=localActor){other=true;eye=q;forward=g;otherActor=b;}
             if(!other){companion??=watch.GetComponent<CrewCompanion>();if(companion)other=companion.HeadlampPose(out eye,out forward);}
-            if(other&&forward.sqrMagnitude>.5f){var qhat=Quaternion.LookRotation(forward,Vector3.up);partner.transform.SetPositionAndRotation(eye+qhat*KeeperHelmet.LensOffset,qhat);partner.enabled=active;}
+            bool otherActive=allowed&&LitFor(otherActor,localActor,roomPower);
+            if(other&&forward.sqrMagnitude>.5f){var qhat=Quaternion.LookRotation(forward,Vector3.up);partner.transform.SetPositionAndRotation(eye+qhat*KeeperHelmet.LensOffset,qhat);partner.enabled=otherActive;}
             else partner.enabled=false;
             if(s.ReadOnly||s.Lanterns==null)return;
             // In solo, slot zero uses the actual tracked head even before a network pose exists.
             if(a==0){p=head.position;f=head.forward;}
-            Observe(0,a,p,f,active);
-            if(b!=0)Observe(1,b,q,g,active);
-            else if(other&&s.ScriptedPartner)Observe(1,WatchState.CompanionActor,eye,forward,active);
+            Observe(0,a,p,f,allowed&&LitFor(a,localActor,roomPower));
+            if(b!=0)Observe(1,b,q,g,allowed&&LitFor(b,localActor,roomPower));
+            else if(other&&s.ScriptedPartner)Observe(1,WatchState.CompanionActor,eye,forward,otherActive);
             else Observe(1,0,Vector3.zero,Vector3.forward,false);
+        }
+        public void ToggleManual()
+        {
+            if(!watch||watch.Sleeping||watch.State.Failed)return;
+            KeeperLampControl.Toggle(watch.State.HasPower(PowerCircuit.Lights));
+        }
+        static bool LitFor(int actor,int localActor,bool roomPower)
+        {
+            byte mode=KeeperLampControl.Auto;
+            if(actor==localActor||actor==0)mode=KeeperLampControl.Mode;
+            else if(CrewPoseStream.Active&&CrewPoseStream.Active.SampleVisual(actor,out var pose))mode=pose.LampMode;
+            return KeeperLampControl.IsLit(roomPower,mode);
         }
         void OnDestroy(){if(local)Destroy(local.gameObject);if(partner)Destroy(partner.gameObject);if(cookie)Destroy(cookie);}
     }

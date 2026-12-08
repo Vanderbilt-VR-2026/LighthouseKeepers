@@ -92,7 +92,7 @@ namespace LighthouseKeepers.Net.Tests
         [Test] public void PosePacketHasOnlyThreeTransformsAndCompactHandStates()
         {
             var pose=ValidPose(1);pose.LeftPose=4;pose.RightPose=3;pose.LeftGrip=.75f;pose.RightTrigger=.5f;
-            byte[] bytes=pose.Encode();Assert.AreEqual(118,bytes.Length);
+            byte[] bytes=pose.Encode();Assert.AreEqual(119,bytes.Length);
             Assert.IsTrue(KeeperPoseFrame.TryDecode(bytes,out var read));
             Assert.AreEqual(pose.LeftPose,read.LeftPose);Assert.AreEqual(pose.RightTrigger,read.RightTrigger);
         }

@@ -2482,11 +2482,11 @@
     },
     {
       "key": "briefing.body.2",
-      "text": "<b>LEFT STICK</b> — push to walk towards things. Hold A to run.\n<b>RIGHT STICK</b> — turn.\n<b>SIDE GRIP</b> — squeeze with your middle finger to hold a tool.\n<b>FRONT TRIGGER</b> — select menus or use a held tool.\n<b>B</b> — recall your current objective. Hold B to keep it visible.\n<b>Y or WRIST GLANCE</b> — recall guidance.\n<b>X</b> — hold your breath.\n<b>LEFT MENU BUTTON</b> — open the watch and re-read the briefing."
+      "text": "<b>STICK</b>\nWalk. Click the stick to jump.\n\n<b>SIDE GRIP — either hand</b>\nHold to grab. Release to let go.\n\n<b>Y — HEADLAMP</b>\nSwitch your helmet light on/off."
     },
     {
       "key": "briefing.footer.2",
-      "text": "Contains jump scares and possession. Skip or finish to begin; reopen from the left Menu button."
+      "text": "Left MENU: reopen this briefing. Hold X to hold your breath. Lamps come on automatically in a blackout."
     },
     {
       "key": "lesson.unknown",
@@ -2886,7 +2886,7 @@
     },
     {
       "key": "survival.briefing.footer.2",
-      "text": "B: objective · LEFT MENU: re-read the briefing."
+      "text": "Left MENU: reopen this briefing. Helmet lights come on automatically when room power fails."
     },
     {
       "key": "survival.watch",
@@ -3031,6 +3031,18 @@
     {
       "key": "survival.partner.manualPump",
       "text": "Partner is pumping. Prepare tools; repair together when water is safe."
+    },
+    {
+      "key": "briefing.controls.leftTitle",
+      "text": "LEFT HAND"
+    },
+    {
+      "key": "briefing.controls.rightTitle",
+      "text": "RIGHT HAND"
+    },
+    {
+      "key": "briefing.controls.right",
+      "text": "<b>STICK</b>\nTurn to face a new direction.\n\n<b>INDEX TRIGGER — either hand</b>\nUse a held tool or select a button.\n\n<b>A — RUN     B — NEXT JOB</b>\nHold A to run. Press B for help."
     }
   ]
 }

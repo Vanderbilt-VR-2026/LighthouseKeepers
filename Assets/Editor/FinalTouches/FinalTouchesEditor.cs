@@ -13,7 +13,7 @@ namespace LighthouseKeepers.FinalTouches.Editor
         {
             if(!assetPath.StartsWith("Assets/WatchDemo/Resources/FinalTouches/")||!assetPath.EndsWith(".fbx"))return;
             var model=(ModelImporter)assetImporter;
-            model.globalScale=1;model.useFileScale=true;model.importAnimation=false;model.isReadable=assetPath.EndsWith("KeeperBunks.fbx");
+            model.globalScale=1;model.useFileScale=true;model.importAnimation=false;model.isReadable=assetPath.EndsWith("KeeperBunks.fbx")||assetPath.EndsWith("WatchBelongings.fbx");
             model.importCameras=false;model.importLights=false;
             model.materialImportMode=ModelImporterMaterialImportMode.ImportStandard;
         }

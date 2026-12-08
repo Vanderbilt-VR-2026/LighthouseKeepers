@@ -44,6 +44,12 @@ namespace LighthouseKeepers.Gameplay.Interaction
         Vector3 constrainedPoint = new Vector3(0, -.018f, .025f);
         // Centre of the space inside the authored WrapGrip fingers, not the palm surface.
         public static readonly Vector3 ToolGripPoint = new Vector3(0, -.048f, .055f);
+        // Measured against the actual skinned glove, for the 44 mm pump handle
+        // and 29 mm round wheel rim. These are inside the fingers, not the palm.
+        public static readonly Vector3 PumpGripPoint = new(0,-.06605f,.05335f);
+        public static readonly Vector3 WheelGripPoint = new(0,-.06371f,.05289f);
+        static readonly float[] PumpAngles={75.51f,0,-30,10,51.43f,55,10,61.54f,55,10.09f,53.08f,55,87.70f,109.64f,55};
+        static readonly float[] WheelAngles={67.20f,0,-30,10.22f,63.14f,55,17.13f,65,55,10.44f,65,55,75.61f,65.01f,55.20f};
         XRDirectInteractor direct;
         HandPose? selectedPose;
         UnityEngine.Object poseOwner;
@@ -226,7 +232,18 @@ namespace LighthouseKeepers.Gameplay.Interaction
             int joint=index-finger;
             return Quaternion.Euler(joint==1?angles.x:joint==2?angles.y:joint==3?angles.z:0,0,0);
         }
-        Quaternion PoseRotation(HandPose pose,int index) => pose==HandPose.RadioGrip?RadioFingerRotation(index):data.poses[pose==HandPose.PumpHandle?2:(int)pose].rotations[index];
+        public static Quaternion RoundHandleFingerRotation(int index,bool wheel,bool left)
+        {
+            var angles=wheel?WheelAngles:PumpAngles;
+            // Oppose the thumb across the handle, instead of leaving it sticking
+            // out along the bar. Mirror only yaw/roll for the left glove.
+            if(index==2){float side=left?-1:1;return Quaternion.AngleAxis((wheel?57.59f:59.36f)*side,Vector3.forward)*Quaternion.AngleAxis((wheel?9.82f:10.01f)*side,Vector3.up)*Quaternion.AngleAxis(wheel?65.09f:75.91f,Vector3.right);}
+            if(index==3)return Quaternion.Euler(-15,0,0);
+            if(index==4)return Quaternion.Euler(wheel?34.11f:29.77f,0,0);
+            if(index>=6){int finger=(index-6)/5,joint=(index-6)%5;if(finger<4&&joint>=1&&joint<=3)return Quaternion.Euler(angles[3+finger*3+joint-1],0,0);}
+            return Quaternion.identity;
+        }
+        Quaternion PoseRotation(HandPose pose,int index) => pose==HandPose.RadioGrip?RadioFingerRotation(index):pose==HandPose.PumpHandle||pose==HandPose.WheelGrip?RoundHandleFingerRotation(index,pose==HandPose.WheelGrip,hand==XRNode.LeftHand):data.poses[(int)pose].rotations[index];
         void LateUpdate()
         {
             if (!visual) return;

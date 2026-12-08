@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "clients": [
+    {
+      "ready": true,
+      "valid": true,
+      "poses": [
+        {
+          "actor": 2,
+          "pose": 6,
+          "lamp": 1
+        },
+        {
+          "actor": 3,
+          "pose": 6,
+          "lamp": 1
+        }
+      ]
+    },
+    {
+      "ready": true,
+      "valid": true,
+      "poses": [
+        {
+          "actor": 3,
+          "pose": 6,
+          "lamp": 1
+        },
+        {
+          "actor": 2,
+          "pose": 6,
+          "lamp": 1
+        }
+      ]
+    }
+  ],
+  "scope": "Two live Editors: host/join, role swap, no role-card overflow, launch, wheel pose 6 and manual lamp On replicated. Controlled inactive hand fixture; no physical headset use."
+}

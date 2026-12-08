@@ -10,6 +10,7 @@ namespace LighthouseKeepers.Core
         Material glass;
         MaterialPropertyBlock block;
         public bool Lit {get;private set;}
+        public int Actor {get;set;}
         public Vector3 LensPosition=>transform.TransformPoint(LensOffset);
         public Renderer Lens=>lens;
         public static KeeperHelmet Create(Transform parent,Vector3 eyes,Quaternion rotation)

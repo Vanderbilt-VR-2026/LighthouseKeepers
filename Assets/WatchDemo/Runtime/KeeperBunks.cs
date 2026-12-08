@@ -13,7 +13,7 @@ namespace LighthouseKeepers.WatchDemo
         WatchDemoController watch;Transform head;
         readonly Transform[] grips=new Transform[2];readonly TextMeshPro[] labels=new TextMeshPro[2];
         readonly int[] occupants=new int[2];
-        Material blanket,linen;int localRequest=-1;float nextText;
+        Material blanket,linen,leather,enamel;int localRequest=-1;float nextText;
         public Vector3 SleepCentre=>transform.position+Vector3.up*1.3f;
         public bool SoloWaiting=>localRequest>=0&&watch.State.HumanKeeperCount==1&&!watch.Sleeping;
         public Vector3 CompanionStanding=>transform.TransformPoint(new Vector3(-1.03f,0,localRequest==0?.72f:-.55f));
@@ -38,6 +38,8 @@ namespace LighthouseKeepers.WatchDemo
         {
             blanket=Cloth("Berth wool",new Color(.19f,.28f,.28f));linen=Cloth("Berth linen",new Color(.65f,.61f,.51f));
             var model=Instantiate(Resources.Load<GameObject>("FinalTouches/KeeperBunks"),transform);
+            // Blender FBX converts the lateral axis. Keep the ladder and wardrobe facing the room.
+            model.transform.localScale=new Vector3(-1,1,1);
             foreach(var r in model.GetComponentsInChildren<MeshRenderer>()) {
                 var materials=r.sharedMaterials;
                 for(int i=0;i<materials.Length;i++) {
@@ -62,6 +64,24 @@ namespace LighthouseKeepers.WatchDemo
                 labels[i].rectTransform.sizeDelta=new Vector2(.36f,.14f);labels[i].fontSize=.34f;labels[i].alignment=TextAlignmentOptions.Center;labels[i].color=new Color(.91f,.79f,.48f);
                 var plate=GameObject.CreatePrimitive(PrimitiveType.Cube);plate.name="Fitted bunk nameplate";plate.transform.SetParent(root.transform,false);plate.transform.localScale=new Vector3(.016f,.16f,.39f);
                 plate.GetComponent<Renderer>().sharedMaterial=Resources.Load<Material>("VisualMaterials/Iron");Destroy(plate.GetComponent<Collider>());
+            }
+            DressAlcove();
+        }
+        void DressAlcove()
+        {
+            var asset=Resources.Load<GameObject>("FinalTouches/WatchBelongings");if(!asset)return;
+            var model=Instantiate(asset,transform);model.name="Two keepers' belongings";
+            model.transform.localScale=new Vector3(-1,1,1);
+            leather=new Material(Shader.Find("Universal Render Pipeline/Lit")){name="Worn boot leather"};leather.SetColor("_BaseColor",new Color(.26f,.16f,.085f));leather.SetFloat("_Smoothness",.27f);
+            enamel=new Material(Shader.Find("Universal Render Pipeline/Lit")){name="Old cream enamel"};enamel.SetColor("_BaseColor",new Color(.70f,.72f,.60f));enamel.SetFloat("_Smoothness",.52f);
+            foreach(var r in model.GetComponentsInChildren<MeshRenderer>()){
+                var materials=r.sharedMaterials;
+                for(int i=0;i<materials.Length;i++){
+                    string n=materials[i].name;
+                    materials[i]=n.StartsWith("Wool")?blanket:n.StartsWith("Leather")?leather:n.StartsWith("Enamel")?enamel:Resources.Load<Material>(n.StartsWith("Wood")?"VisualMaterials/Wood":n.StartsWith("Brass")?"FinalTouches/PumpBrassMat":"VisualMaterials/Iron");
+                }
+                r.sharedMaterials=materials;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                r.gameObject.AddComponent<MeshCollider>().sharedMesh=r.GetComponent<MeshFilter>().sharedMesh;
             }
         }
         public bool CanReach(int slot,Vector3 eyes,Vector3 left,Vector3 right)
@@ -88,6 +108,6 @@ namespace LighthouseKeepers.WatchDemo
                 labels[i].text=(i==0?"LOWER BUNK":"UPPER BUNK")+"\n"+hint;
             }
         }
-        void OnDestroy(){if(blanket)Destroy(blanket);if(linen)Destroy(linen);}
+        void OnDestroy(){if(blanket)Destroy(blanket);if(linen)Destroy(linen);if(leather)Destroy(leather);if(enamel)Destroy(enamel);}
     }
 }

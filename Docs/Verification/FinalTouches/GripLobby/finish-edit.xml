@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="72" result="Failed(Child)" total="72" passed="71" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-08 07:25:55Z" end-time="2026-12-08 07:25:57Z" duration="1.7401035">
+  <test-suite type="TestSuite" id="1000" name="Lighthouse Keepers" fullname="Lighthouse Keepers" runstate="Runnable" testcasecount="756" result="Failed" site="Child" start-time="2026-12-08 07:25:55Z" end-time="2026-12-08 07:25:57Z" duration="1.740104" total="72" passed="71" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1184" name="LK.Environment.Tests.dll" fullname="/Users/aneeshvasamreddy/LighthouseKeepers-FinalTouches/Library/ScriptAssemblies/LK.Environment.Tests.dll" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-12-08 07:25:55Z" end-time="2026-12-08 07:25:57Z" duration="1.390363" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24004" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1185" name="LighthouseKeepers" fullname="LighthouseKeepers" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-12-08 07:25:55Z" end-time="2026-12-08 07:25:57Z" duration="1.388742" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1186" name="Editor" fullname="LighthouseKeepers.Editor" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-12-08 07:25:55Z" end-time="2026-12-08 07:25:57Z" duration="1.387203" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1187" name="Environment" fullname="LighthouseKeepers.Editor.Environment" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-12-08 07:25:55Z" end-time="2026-12-08 07:25:57Z" duration="1.385588" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1188" name="Tests" fullname="LighthouseKeepers.Editor.Environment.Tests" runstate="Runnable" testcasecount="43" result="Passed" start-time="2026-12-08 07:25:55Z" end-time="2026-12-08 07:25:57Z" duration="1.384182" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestFixture" id="1133" name="QualityBaselineTests" fullname="LighthouseKeepers.Editor.Environment.Tests.QualityBaselineTests" classname="LighthouseKeepers.Editor.Environment.Tests.QualityBaselineTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-08 07:25:55Z" end-time="2026-12-08 07:25:57Z" duration="1.378221" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1134" name="AndroidQuestSettingsAndWorldTextureImportsMatchFieldManual" fullname="LighthouseKeepers.Editor.Environment.Tests.QualityBaselineTests.AndroidQuestSettingsAndWorldTextureImportsMatchFieldManual" methodname="AndroidQuestSettingsAndWorldTextureImportsMatchFieldManual" classname="LighthouseKeepers.Editor.Environment.Tests.QualityBaselineTests" runstate="Runnable" seed="1421614158" result="Passed" start-time="2026-12-08 07:25:55Z" end-time="2026-12-08 07:25:55Z" duration="0.036875" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1135" name="AuthoredLabHasBakedFixturesAndRouteProbes" fullname="LighthouseKeepers.Editor.Environment.Tests.QualityBaselineTests.AuthoredLabHasBakedFixturesAndRouteProbes" methodname="AuthoredLabHasBakedFixturesAndRouteProbes" classname="LighthouseKeepers.Editor.Environment.Tests.QualityBaselineTests" runstate="Runnable" seed="317866697" result="Passed" start-time="2026-12-08 07:25:55Z" end-time="2026-12-08 07:25:56Z" duration="1.149208" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1136" name="RuntimeNeverUsesViewportScalingAndEnablesFixedFoveation" fullname="LighthouseKeepers.Editor.Environment.Tests.QualityBaselineTests.RuntimeNeverUsesViewportScalingAndEnablesFixedFoveation" methodname="RuntimeNeverUsesViewportScalingAndEnablesFixedFoveation" classname="LighthouseKeepers.Editor.Environment.Tests.QualityBaselineTests" runstate="Runnable" seed="1114014236" result="Passed" start-time="2026-12-08 07:25:56Z" end-time="2026-12-08 07:25:57Z" duration="0.182550" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1403" name="LK.M3.Tests.dll" fullname="/Users/aneeshvasamreddy/LighthouseKeepers-FinalTouches/Library/ScriptAssemblies/LK.M3.Tests.dll" runstate="Runnable" testcasecount="187" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.175756" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24004" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1404" name="LighthouseKeepers" fullname="LighthouseKeepers" runstate="Runnable" testcasecount="165" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.138451" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1407" name="Tests" fullname="LighthouseKeepers.Tests" runstate="Runnable" testcasecount="155" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.090774" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1408" name="M3" fullname="LighthouseKeepers.Tests.M3" runstate="Runnable" testcasecount="146" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.077375" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1328" name="ShipAimingTests" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.020092" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1335" name="ContinuouslyTrackingWheelAllowsPassAndGuestSeesExactProgress" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests.ContinuouslyTrackingWheelAllowsPassAndGuestSeesExactProgress" methodname="ContinuouslyTrackingWheelAllowsPassAndGuestSeesExactProgress" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" seed="327362922" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.005025" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1337" name="CorruptDelayIsRejectedAndSnapshotIsDeepCopied" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests.CorruptDelayIsRejectedAndSnapshotIsDeepCopied" methodname="CorruptDelayIsRejectedAndSnapshotIsDeepCopied" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" seed="676048071" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000315" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1339" name="CrewHoldNeverProtectsAnEnteredWindowOrPreview" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests.CrewHoldNeverProtectsAnEnteredWindowOrPreview" methodname="CrewHoldNeverProtectsAnEnteredWindowOrPreview" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" seed="570044273" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000352" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1336" name="DelayedFirstShipDoesNotForceSimultaneousTracking" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests.DelayedFirstShipDoesNotForceSimultaneousTracking" methodname="DelayedFirstShipDoesNotForceSimultaneousTracking" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" seed="1650171512" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000577" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1338" name="OffshoreCrewHoldStopsVisualTravelButIsBoundedAndReplicates" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests.OffshoreCrewHoldStopsVisualTravelButIsBoundedAndReplicates" methodname="OffshoreCrewHoldStopsVisualTravelButIsBoundedAndReplicates" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" seed="1442931967" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.003285" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1340" name="OffshoreHoldHasNoVisualJump" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests.OffshoreHoldHasNoVisualJump" methodname="OffshoreHoldHasNoVisualJump" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" seed="382550219" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000431" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1330" name="PoweredButOffTargetStopsTravelAndWrecks" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests.PoweredButOffTargetStopsTravelAndWrecks" methodname="PoweredButOffTargetStopsTravelAndWrecks" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" seed="1504668633" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000409" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1331" name="ReacquiringBeamResumesAfterSteadyHoldAndNeverRewinds" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests.ReacquiringBeamResumesAfterSteadyHoldAndNeverRewinds" methodname="ReacquiringBeamResumesAfterSteadyHoldAndNeverRewinds" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" seed="255641598" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000150" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1333" name="RouteAndWheelBearingsMatchForEveryApproachAndPassagePoint" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests.RouteAndWheelBearingsMatchForEveryApproachAndPassagePoint" methodname="RouteAndWheelBearingsMatchForEveryApproachAndPassagePoint" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" seed="2064207891" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000336" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1332" name="SafePreviewDoesNotRequireSteering" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests.SafePreviewDoesNotRequireSteering" methodname="SafePreviewDoesNotRequireSteering" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" seed="161680138" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000146" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1329" name="SameWheelErrorIsForgivenEarlyAndPunishedLate" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests.SameWheelErrorIsForgivenEarlyAndPunishedLate" methodname="SameWheelErrorIsForgivenEarlyAndPunishedLate" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" seed="999944439" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.001927" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1334" name="StationaryWheelCannotGuideWholePassage" fullname="LighthouseKeepers.Tests.M3.ShipAimingTests.StationaryWheelCannotGuideWholePassage" methodname="StationaryWheelCannotGuideWholePassage" classname="LighthouseKeepers.Tests.M3.ShipAimingTests" runstate="Runnable" seed="1277050861" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000198" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1360" name="ShipWatchIntegrationTests" fullname="LighthouseKeepers.Tests.M3.ShipWatchIntegrationTests" classname="LighthouseKeepers.Tests.M3.ShipWatchIntegrationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.037335" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1361" name="CompletingPipeWaitsForPreviewThenHostAndGuestCanSeeSleepAndRetry" fullname="LighthouseKeepers.Tests.M3.ShipWatchIntegrationTests.CompletingPipeWaitsForPreviewThenHostAndGuestCanSeeSleepAndRetry" methodname="CompletingPipeWaitsForPreviewThenHostAndGuestCanSeeSleepAndRetry" classname="LighthouseKeepers.Tests.M3.ShipWatchIntegrationTests" runstate="Runnable" seed="415827573" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.027745" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1364" name="InvalidShipPayloadIsRejectedBeforeGuestStationStateChanges" fullname="LighthouseKeepers.Tests.M3.ShipWatchIntegrationTests.InvalidShipPayloadIsRejectedBeforeGuestStationStateChanges" methodname="InvalidShipPayloadIsRejectedBeforeGuestStationStateChanges" classname="LighthouseKeepers.Tests.M3.ShipWatchIntegrationTests" runstate="Runnable" seed="1268188141" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000633" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1365" name="LegacyUngatedNightTwoDoesNotLoseBeforeShipThreatButWrecksIfIgnored" fullname="LighthouseKeepers.Tests.M3.ShipWatchIntegrationTests.LegacyUngatedNightTwoDoesNotLoseBeforeShipThreatButWrecksIfIgnored" methodname="LegacyUngatedNightTwoDoesNotLoseBeforeShipThreatButWrecksIfIgnored" classname="LighthouseKeepers.Tests.M3.ShipWatchIntegrationTests" runstate="Runnable" seed="1434246591" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.004124" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1363" name="NightThreeRefilledTankCoversShipWatchAndTheWalkToBed" fullname="LighthouseKeepers.Tests.M3.ShipWatchIntegrationTests.NightThreeRefilledTankCoversShipWatchAndTheWalkToBed" methodname="NightThreeRefilledTankCoversShipWatchAndTheWalkToBed" classname="LighthouseKeepers.Tests.M3.ShipWatchIntegrationTests" runstate="Runnable" seed="543747257" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000697" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1362" name="WreckNamesTheShipReplicatesAndRetryClearsIt" fullname="LighthouseKeepers.Tests.M3.ShipWatchIntegrationTests.WreckNamesTheShipReplicatesAndRetryClearsIt" methodname="WreckNamesTheShipReplicatesAndRetryClearsIt" classname="LighthouseKeepers.Tests.M3.ShipWatchIntegrationTests" runstate="Runnable" seed="432515915" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000690" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1863" name="LK.Net.EditModeTests.dll" fullname="/Users/aneeshvasamreddy/LighthouseKeepers-FinalTouches/Library/ScriptAssemblies/LK.Net.EditModeTests.dll" runstate="Runnable" testcasecount="376" result="Failed" site="Child" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.146478" total="52" passed="51" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24004" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1864" name="LighthouseKeepers" fullname="LighthouseKeepers" runstate="Runnable" testcasecount="376" result="Failed" site="Child" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.146077" total="52" passed="51" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1865" name="Net" fullname="LighthouseKeepers.Net" runstate="Runnable" testcasecount="376" result="Failed" site="Child" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.145866" total="52" passed="51" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1866" name="Tests" fullname="LighthouseKeepers.Net.Tests" runstate="Runnable" testcasecount="376" result="Failed" site="Child" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.145593" total="52" passed="51" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1409" name="ArrivalBriefingTests" fullname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests" classname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests" runstate="Runnable" testcasecount="8" result="Failed" site="Child" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.028696" total="8" passed="7" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1417" name="ArtExistsAndControlsKeepTheExactNativeDiagram" fullname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests.ArtExistsAndControlsKeepTheExactNativeDiagram" methodname="ArtExistsAndControlsKeepTheExactNativeDiagram" classname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests" runstate="Runnable" seed="1839910040" result="Failed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.024018" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at LighthouseKeepers.Net.Tests.ArrivalBriefingTests.ArtExistsAndControlsKeepTheExactNativeDiagram () [0x000a6] in /Users/aneeshvasamreddy/LighthouseKeepers-FinalTouches/Assets/Scripts/LK.Net/Tests/EditMode/ArrivalBriefingTests.cs:35
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1415" name="AuthenticatedCommandWindowAcceptsArrivalCompletion" fullname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests.AuthenticatedCommandWindowAcceptsArrivalCompletion" methodname="AuthenticatedCommandWindowAcceptsArrivalCompletion" classname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests" runstate="Runnable" seed="1973766826" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000631" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1410" name="BothHumansMustFinishButNeedNotReadTogether" fullname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests.BothHumansMustFinishButNeedNotReadTogether" methodname="BothHumansMustFinishButNeedNotReadTogether" classname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests" runstate="Runnable" seed="99715324" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000434" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1412" name="DisconnectionCannotStrandTheRemainingKeeper" fullname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests.DisconnectionCannotStrandTheRemainingKeeper" methodname="DisconnectionCannotStrandTheRemainingKeeper" classname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests" runstate="Runnable" seed="57329290" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000086" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1416" name="HostClocksPauseAndReplicaCannotReleaseTheHold" fullname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests.HostClocksPauseAndReplicaCannotReleaseTheHold" methodname="HostClocksPauseAndReplicaCannotReleaseTheHold" classname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests" runstate="Runnable" seed="1435055121" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.002037" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1413" name="LateJoinCannotPauseAWatchThatAlreadyStarted" fullname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests.LateJoinCannotPauseAWatchThatAlreadyStarted" methodname="LateJoinCannotPauseAWatchThatAlreadyStarted" classname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests" runstate="Runnable" seed="753377627" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000098" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1411" name="SkipOrFinishDoesNotReleaseBeforeTransportIsReady" fullname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests.SkipOrFinishDoesNotReleaseBeforeTransportIsReady" methodname="SkipOrFinishDoesNotReleaseBeforeTransportIsReady" classname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests" runstate="Runnable" seed="2008195484" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000080" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1414" name="UnknownActorsAndEmptyRosterNeverReleaseTheGate" fullname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests.UnknownActorsAndEmptyRosterNeverReleaseTheGate" methodname="UnknownActorsAndEmptyRosterNeverReleaseTheGate" classname="LighthouseKeepers.Net.Tests.ArrivalBriefingTests" runstate="Runnable" seed="808907595" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000101" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1432" name="BeaconStationTests" fullname="LighthouseKeepers.Net.Tests.BeaconStationTests" classname="LighthouseKeepers.Net.Tests.BeaconStationTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.004149" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1435" name="GuestContinuingAloneRetainsCurrentDaySootRate" fullname="LighthouseKeepers.Net.Tests.BeaconStationTests.GuestContinuingAloneRetainsCurrentDaySootRate" methodname="GuestContinuingAloneRetainsCurrentDaySootRate" classname="LighthouseKeepers.Net.Tests.BeaconStationTests" runstate="Runnable" seed="247225269" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000287" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1433" name="PowerIgnitionAndAlignmentAreAllRequired" fullname="LighthouseKeepers.Net.Tests.BeaconStationTests.PowerIgnitionAndAlignmentAreAllRequired" methodname="PowerIgnitionAndAlignmentAreAllRequired" classname="LighthouseKeepers.Net.Tests.BeaconStationTests" runstate="Runnable" seed="1240009950" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000228" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1436" name="ReplicaAndInvalidAlignmentCannotMutateState" fullname="LighthouseKeepers.Net.Tests.BeaconStationTests.ReplicaAndInvalidAlignmentCannotMutateState" methodname="ReplicaAndInvalidAlignmentCannotMutateState" classname="LighthouseKeepers.Net.Tests.BeaconStationTests" runstate="Runnable" seed="1633207742" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000183" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1434" name="SootDimsAndMovementCleansButStationaryRagDoesNot" fullname="LighthouseKeepers.Net.Tests.BeaconStationTests.SootDimsAndMovementCleansButStationaryRagDoesNot" methodname="SootDimsAndMovementCleansButStationaryRagDoesNot" classname="LighthouseKeepers.Net.Tests.BeaconStationTests" runstate="Runnable" seed="886029123" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000190" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1437" name="BriefingTests" fullname="LighthouseKeepers.Net.Tests.BriefingTests" classname="LighthouseKeepers.Net.Tests.BriefingTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.044509" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1441" name="LargeControlCardsFitAndExplainHeadlampAndJump" fullname="LighthouseKeepers.Net.Tests.BriefingTests.LargeControlCardsFitAndExplainHeadlampAndJump" methodname="LargeControlCardsFitAndExplainHeadlampAndJump" classname="LighthouseKeepers.Net.Tests.BriefingTests" runstate="Runnable" seed="94193642" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.032957" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1440" name="SurvivalFloorGuideFitsTheActualPage" fullname="LighthouseKeepers.Net.Tests.BriefingTests.SurvivalFloorGuideFitsTheActualPage" methodname="SurvivalFloorGuideFitsTheActualPage" classname="LighthouseKeepers.Net.Tests.BriefingTests" runstate="Runnable" seed="1431045080" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.002918" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1438" name="ThreePagesBackFinishAndSkipRememberLocally" fullname="LighthouseKeepers.Net.Tests.BriefingTests.ThreePagesBackFinishAndSkipRememberLocally" methodname="ThreePagesBackFinishAndSkipRememberLocally" classname="LighthouseKeepers.Net.Tests.BriefingTests" runstate="Runnable" seed="594438786" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.004027" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1439" name="TwoPlayersReadIndependentlyAndAllPagesHaveTextAndDrawing" fullname="LighthouseKeepers.Net.Tests.BriefingTests.TwoPlayersReadIndependentlyAndAllPagesHaveTextAndDrawing" methodname="TwoPlayersReadIndependentlyAndAllPagesHaveTextAndDrawing" classname="LighthouseKeepers.Net.Tests.BriefingTests" runstate="Runnable" seed="1450038389" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.003872" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1458" name="CoopCommandWindowTests" fullname="LighthouseKeepers.Net.Tests.CoopCommandWindowTests" classname="LighthouseKeepers.Net.Tests.CoopCommandWindowTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.001709" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1459" name="EveryDeclaredActionIncludingWrenchClutchAcceptsFreshInputAndRejectsReplay" fullname="LighthouseKeepers.Net.Tests.CoopCommandWindowTests.EveryDeclaredActionIncludingWrenchClutchAcceptsFreshInputAndRejectsReplay" methodname="EveryDeclaredActionIncludingWrenchClutchAcceptsFreshInputAndRejectsReplay" classname="LighthouseKeepers.Net.Tests.CoopCommandWindowTests" runstate="Runnable" seed="686629883" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000311" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1460" name="RejectsOldDayReplayInvalidActorAndNonfiniteInputWithoutConsumingValidSequence" fullname="LighthouseKeepers.Net.Tests.CoopCommandWindowTests.RejectsOldDayReplayInvalidActorAndNonfiniteInputWithoutConsumingValidSequence" methodname="RejectsOldDayReplayInvalidActorAndNonfiniteInputWithoutConsumingValidSequence" classname="LighthouseKeepers.Net.Tests.CoopCommandWindowTests" runstate="Runnable" seed="230346981" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000258" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1464" name="CrewAvatarRoleTests" fullname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests" classname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.003640" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1465" name="CaptainComesFromHostFlagRatherThanPlayerNumberOrRosterOrder" fullname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests.CaptainComesFromHostFlagRatherThanPlayerNumberOrRosterOrder" methodname="CaptainComesFromHostFlagRatherThanPlayerNumberOrRosterOrder" classname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests" runstate="Runnable" seed="384208792" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000982" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1470" name="MissingPlayerIdDoesNotMatchAnUninitializedEntry" fullname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests.MissingPlayerIdDoesNotMatchAnUninitializedEntry" classname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.001025" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1468" name="MissingPlayerIdDoesNotMatchAnUninitializedEntry(null)" fullname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests.MissingPlayerIdDoesNotMatchAnUninitializedEntry(null)" methodname="MissingPlayerIdDoesNotMatchAnUninitializedEntry" classname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests" runstate="Runnable" seed="1938243695" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000148" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1469" name="MissingPlayerIdDoesNotMatchAnUninitializedEntry(&quot;&quot;)" fullname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests.MissingPlayerIdDoesNotMatchAnUninitializedEntry(&quot;&quot;)" methodname="MissingPlayerIdDoesNotMatchAnUninitializedEntry" classname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests" runstate="Runnable" seed="2017666172" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000035" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1467" name="MissingRosterEntryNeverGuessesACaptain" fullname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests.MissingRosterEntryNeverGuessesACaptain" methodname="MissingRosterEntryNeverGuessesACaptain" classname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests" runstate="Runnable" seed="1318785634" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000109" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1466" name="RejoiningGuestRetainsFishermanRoleWithANewActorAndArbitraryName" fullname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests.RejoiningGuestRetainsFishermanRoleWithANewActorAndArbitraryName" methodname="RejoiningGuestRetainsFishermanRoleWithANewActorAndArbitraryName" classname="LighthouseKeepers.Net.Tests.CrewAvatarRoleTests" runstate="Runnable" seed="394971746" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000284" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1508" name="CrewPolicyTests" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.019511" total="25" passed="25" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1519" name="CodeNormalizes" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.CodeNormalizes" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000979" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1517" name="CodeNormalizes(&quot; abc234 &quot;,&quot;ABC234&quot;)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.CodeNormalizes(&quot; abc234 &quot;,&quot;ABC234&quot;)" methodname="CodeNormalizes" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="1224334014" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000365" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1518" name="CodeNormalizes(&quot;XY9Z87&quot;,&quot;XY9Z87&quot;)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.CodeNormalizes(&quot;XY9Z87&quot;,&quot;XY9Z87&quot;)" methodname="CodeNormalizes" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="1351989941" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000067" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1535" name="CorruptPosesAndStaleSequencesAreRejected" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.CorruptPosesAndStaleSequencesAreRejected" methodname="CorruptPosesAndStaleSequencesAreRejected" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="34251601" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000867" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1530" name="DifferentActorsAtTheSameStationCannotPass" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.DifferentActorsAtTheSameStationCannotPass" methodname="DifferentActorsAtTheSameStationCannotPass" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="1833661627" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.001033" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1532" name="DisconnectAndForgedReleaseCannotTransferAStation" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.DisconnectAndForgedReleaseCannotTransferAStation" methodname="DisconnectAndForgedReleaseCannotTransferAStation" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="1484764346" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000685" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1531" name="DistinctFreshHoldsPassAndReleaseOrTimeoutClosesGate" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.DistinctFreshHoldsPassAndReleaseOrTimeoutClosesGate" methodname="DistinctFreshHoldsPassAndReleaseOrTimeoutClosesGate" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="1202603564" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000132" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1533" name="ExpiredLeaseCannotMoveANewOwnersProp" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.ExpiredLeaseCannotMoveANewOwnersProp" methodname="ExpiredLeaseCannotMoveANewOwnersProp" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="863340732" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.001287" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1527" name="GeneratedCodesCanBeEnteredOnTheOtherDevice" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.GeneratedCodesCanBeEnteredOnTheOtherDevice" methodname="GeneratedCodesCanBeEnteredOnTheOtherDevice" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="2120563084" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.002977" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1526" name="InvalidCodesAreRejected" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.InvalidCodesAreRejected" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.001734" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1520" name="InvalidCodesAreRejected(null)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.InvalidCodesAreRejected(null)" methodname="InvalidCodesAreRejected" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="1515083078" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000111" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1521" name="InvalidCodesAreRejected(&quot;&quot;)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.InvalidCodesAreRejected(&quot;&quot;)" methodname="InvalidCodesAreRejected" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="313583923" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000068" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1522" name="InvalidCodesAreRejected(&quot;ABC12&quot;)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.InvalidCodesAreRejected(&quot;ABC12&quot;)" methodname="InvalidCodesAreRejected" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="22746525" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000073" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1523" name="InvalidCodesAreRejected(&quot;ABC1234&quot;)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.InvalidCodesAreRejected(&quot;ABC1234&quot;)" methodname="InvalidCodesAreRejected" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="918919898" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000062" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1524" name="InvalidCodesAreRejected(&quot;ABC 23&quot;)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.InvalidCodesAreRejected(&quot;ABC 23&quot;)" methodname="InvalidCodesAreRejected" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="549716258" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000065" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1525" name="InvalidCodesAreRejected(&quot;AB0I23&quot;)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.InvalidCodesAreRejected(&quot;AB0I23&quot;)" methodname="InvalidCodesAreRejected" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="145656322" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000066" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1536" name="PoseInterpolationHoldsBoundedHistoryAndHidesStalledPlayers" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.PoseInterpolationHoldsBoundedHistoryAndHidesStalledPlayers" methodname="PoseInterpolationHoldsBoundedHistoryAndHidesStalledPlayers" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="1690377608" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000631" asserts="0">
+                <properties>
+                  <property name="Category" value="RequiresUnity" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1534" name="PosePacketHasOnlyThreeTransformsAndCompactHandStates" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.PosePacketHasOnlyThreeTransformsAndCompactHandStates" methodname="PosePacketHasOnlyThreeTransformsAndCompactHandStates" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="1322321308" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000893" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1528" name="ReadinessMustIncludeBothPlayersAndStaleReadyCannotReappear" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.ReadinessMustIncludeBothPlayersAndStaleReadyCannotReappear" methodname="ReadinessMustIncludeBothPlayersAndStaleReadyCannotReappear" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="2010030657" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.001770" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1529" name="TwoControllersFromOnePlayerNeverPassTheRealGate" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.TwoControllersFromOnePlayerNeverPassTheRealGate" methodname="TwoControllersFromOnePlayerNeverPassTheRealGate" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="358499636" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000109" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1515" name="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.002222" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1509" name="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes(&quot;LK_Lab_Environment&quot;,0,False)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes(&quot;LK_Lab_Environment&quot;,0,False)" methodname="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="2090352546" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000530" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1510" name="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes(&quot;LK_Lab_Environment&quot;,1,False)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes(&quot;LK_Lab_Environment&quot;,1,False)" methodname="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="1258222590" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000088" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1511" name="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes(&quot;LK_Lab_Environment&quot;,2,True)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes(&quot;LK_Lab_Environment&quot;,2,True)" methodname="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="1079312737" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000088" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1512" name="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes(&quot;LK_Lab_Environment&quot;,3,True)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes(&quot;LK_Lab_Environment&quot;,3,True)" methodname="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="1016852041" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000074" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1513" name="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes(&quot;LK_Bootstrap&quot;,2,False)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes(&quot;LK_Bootstrap&quot;,2,False)" methodname="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="679915090" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000074" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1514" name="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes(&quot;LK_StormWatch&quot;,2,False)" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes(&quot;LK_StormWatch&quot;,2,False)" methodname="UnreplicatedLabBlocksCrewLaunchButKeepsSoloAndHistoricalRoutes" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="2042678706" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000075" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1516" name="WrapperAndRawTransportBothRejectTwoReadyKeepersWithoutChangingRoster" fullname="LighthouseKeepers.Net.Tests.CrewPolicyTests.WrapperAndRawTransportBothRejectTwoReadyKeepersWithoutChangingRoster" methodname="WrapperAndRawTransportBothRejectTwoReadyKeepersWithoutChangingRoster" classname="LighthouseKeepers.Net.Tests.CrewPolicyTests" runstate="Runnable" seed="1990362942" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.001279" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1537" name="CrewPolishTests" fullname="LighthouseKeepers.Net.Tests.CrewPolishTests" classname="LighthouseKeepers.Net.Tests.CrewPolishTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.003267" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1539" name="CoastalRiseFollowsFloodButPressureDoesNotAccelerateTheWaveClock" fullname="LighthouseKeepers.Net.Tests.CrewPolishTests.CoastalRiseFollowsFloodButPressureDoesNotAccelerateTheWaveClock" methodname="CoastalRiseFollowsFloodButPressureDoesNotAccelerateTheWaveClock" classname="LighthouseKeepers.Net.Tests.CrewPolishTests" runstate="Runnable" seed="309798212" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.001314" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1540" name="FittedRadioPoseSurvivesTheNetworkPacket" fullname="LighthouseKeepers.Net.Tests.CrewPolishTests.FittedRadioPoseSurvivesTheNetworkPacket" methodname="FittedRadioPoseSurvivesTheNetworkPacket" classname="LighthouseKeepers.Net.Tests.CrewPolishTests" runstate="Runnable" seed="697547099" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000212" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1541" name="ManualHelmetSwitchReplicatesAndPowerChangesRestoreAutomaticBackup" fullname="LighthouseKeepers.Net.Tests.CrewPolishTests.ManualHelmetSwitchReplicatesAndPowerChangesRestoreAutomaticBackup" methodname="ManualHelmetSwitchReplicatesAndPowerChangesRestoreAutomaticBackup" classname="LighthouseKeepers.Net.Tests.CrewPolishTests" runstate="Runnable" seed="281138743" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000370" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1538" name="TwoSeparateBerthsRequireTwoDifferentKeepersAndClearOnExit" fullname="LighthouseKeepers.Net.Tests.CrewPolishTests.TwoSeparateBerthsRequireTwoDifferentKeepersAndClearOnExit" methodname="TwoSeparateBerthsRequireTwoDifferentKeepersAndClearOnExit" classname="LighthouseKeepers.Net.Tests.CrewPolishTests" runstate="Runnable" seed="1400463631" result="Passed" start-time="2026-12-08 07:25:57Z" end-time="2026-12-08 07:25:57Z" duration="0.000405" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /Users/aneeshvasamreddy/Library/Application Support/Lighthouse Keepers Team/Lighthouse Keepers/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

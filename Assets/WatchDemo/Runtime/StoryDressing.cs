@@ -6,7 +6,6 @@ namespace LighthouseKeepers.WatchDemo {
   void Start(){parts=gameObject.AddComponent<M2StationParts>();parts.Initialize();beacon=FindAnyObjectByType<WatchBeacon>();block=new MaterialPropertyBlock();
    // Keep the shell's actual glazing. Detached procedural rain panes floated outside
    // the F1 recess and read as a sheet of white dots in the headset.
-   var bulb=parts.Part("Amber lamp inside glass lens",beacon.rotor,new Vector3(0,.44f,0),new Vector3(.16f,.64f,.16f),parts.Brass,PrimitiveType.Capsule);core=bulb.GetComponent<Renderer>();
    paper=Mat("Logbook paper",new Color(.58f,.49f,.30f));ink=Mat("Aged photograph",new Color(.12f,.11f,.08f));oilskin=Mat("Keeper oilskin",new Color(.43f,.30f,.08f));
    // The old open logbook is replaced by the working telegram on this bench.
    var photo=M2StationParts.Root("Old keeper photograph",transform,new Vector3(-3.43f,1.55f,-9.9f));photo.rotation=Quaternion.Euler(0,90,0);parts.Part("Photograph frame",photo,Vector3.zero,new Vector3(.28f,.34f,.03f),Resources.Load<Material>("VisualMaterials/Wood"));parts.Part("Sepia photograph paper",photo,new Vector3(0,0,.02f),new Vector3(.23f,.29f,.008f),paper);parts.Part("Photograph head silhouette",photo,new Vector3(0,.055f,.027f),new Vector3(.07f,.085f,.004f),ink,PrimitiveType.Sphere);parts.Part("Photograph coat silhouette",photo,new Vector3(0,-.055f,.027f),new Vector3(.14f,.14f,.004f),ink);

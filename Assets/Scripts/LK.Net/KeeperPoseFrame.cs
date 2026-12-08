@@ -4,24 +4,24 @@ using UnityEngine;
 
 namespace LighthouseKeepers.Net
 {
-    // Wire values 0..5 are the shared HandPose enum: Open, Fist, WrapGrip, Pinch, PumpHandle, RadioGrip.
+    // Wire values 0..6 are the shared HandPose enum: Open, Fist, WrapGrip, Pinch, PumpHandle, RadioGrip, WheelGrip.
     // This is a packet, not a second gameplay HandPose definition. Finger bones are never transmitted.
     public struct KeeperPoseFrame
     {
         public int Actor, Sequence;
         public Vector3 Head, Left, Right;
         public Quaternion HeadRotation, LeftRotation, RightRotation;
-        public byte LeftPose, RightPose;
+        public byte LeftPose, RightPose, LampMode;
         public float LeftGrip, LeftTrigger, RightGrip, RightTrigger;
         // The sender supplies locomotion support and calibrated standing eye height.
         // Zero stature is reserved for local deterministic fixtures / non-networked actors.
         public float FloorY, StandingHeight;
-        public const int Bytes = 118;
+        public const int Bytes = 119;
         public bool Valid => Actor > 0 && Sequence > 0 && Position(Head) && Position(Left) && Position(Right) &&
             Rotation(HeadRotation) && Rotation(LeftRotation) && Rotation(RightRotation) &&
             (Left - Head).sqrMagnitude <= 9 && (Right - Head).sqrMagnitude <= 9 &&
             Finite(FloorY) && Finite(StandingHeight) && (StandingHeight==0 || StandingHeight>=.8f && StandingHeight<=2.25f && Head.y-FloorY>=.2f && Head.y-FloorY<=2.6f) &&
-            LeftPose <= 5 && RightPose <= 5 && Analog(LeftGrip) && Analog(LeftTrigger) && Analog(RightGrip) && Analog(RightTrigger);
+            LeftPose <= 6 && RightPose <= 6 && LampMode <= 2 && Analog(LeftGrip) && Analog(LeftTrigger) && Analog(RightGrip) && Analog(RightTrigger);
         public static bool Finite(float v) => !float.IsNaN(v) && !float.IsInfinity(v);
         static bool Analog(float v) => Finite(v) && v >= 0 && v <= 1;
         static bool Position(Vector3 v) => Finite(v.x) && Finite(v.y) && Finite(v.z) && v.sqrMagnitude < 1000000;
@@ -38,7 +38,7 @@ namespace LighthouseKeepers.Net
             Write(writer, Head, HeadRotation); Write(writer, Left, LeftRotation); Write(writer, Right, RightRotation);
             writer.Write(LeftPose); writer.Write(LeftGrip); writer.Write(LeftTrigger);
             writer.Write(RightPose); writer.Write(RightGrip); writer.Write(RightTrigger);
-            writer.Write(FloorY); writer.Write(StandingHeight);
+            writer.Write(FloorY); writer.Write(StandingHeight); writer.Write(LampMode);
             return stream.ToArray();
         }
         public static bool TryDecode(byte[] data, out KeeperPoseFrame frame)
@@ -50,7 +50,7 @@ namespace LighthouseKeepers.Net
             Read(reader, out frame.Head, out frame.HeadRotation); Read(reader, out frame.Left, out frame.LeftRotation); Read(reader, out frame.Right, out frame.RightRotation);
             frame.LeftPose = reader.ReadByte(); frame.LeftGrip = reader.ReadSingle(); frame.LeftTrigger = reader.ReadSingle();
             frame.RightPose = reader.ReadByte(); frame.RightGrip = reader.ReadSingle(); frame.RightTrigger = reader.ReadSingle();
-            frame.FloorY=reader.ReadSingle();frame.StandingHeight=reader.ReadSingle();
+            frame.FloorY=reader.ReadSingle();frame.StandingHeight=reader.ReadSingle();frame.LampMode=reader.ReadByte();
             return frame.Valid;
         }
         static void Write(BinaryWriter w, Vector3 p, Quaternion q)

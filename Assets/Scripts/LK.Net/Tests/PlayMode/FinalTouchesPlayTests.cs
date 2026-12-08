@@ -234,10 +234,110 @@ namespace LighthouseKeepers.Net.Tests
     Assert.True(Get<bool>(radios,"Carried"));UnityEngine.Object.Destroy(input.gameObject);UnityEngine.Object.Destroy(hand.gameObject);
    }
   }
+  [UnityTest] public IEnumerator PumpAndWheelFitBothHandsThroughTravelAndRelease()
+  {
+   StopHelper();Call(Get<object>(state,"Engine"),"Reset",1f,0f,true);yield return null;
+   var station=Find("WatchBeaconStation");var wheel=(Component)Get<object>(station,"Wheel");
+   var manager=UnityEngine.Object.FindAnyObjectByType<XRInteractionManager>();
+   for(int side=0;side<2;side++){
+    var hand=UnityEngine.Object.Instantiate(Resources.Load<GameObject>(side==0?"Hands/PF_Hand_L":"Hands/PF_Hand_R"),rig.transform,false).GetComponent<HandRig>();yield return null;
+    hand.Direct.enabled=false;
+    var input=new GameObject("Controlled fitted handle grip").AddComponent<XRDirectInteractor>();input.transform.SetParent(hand.transform,false);
+    input.selectInput=new XRInputButtonReader("Test grip",inputSourceMode:XRInputButtonReader.InputSourceMode.ManualValue);input.selectInput.manualPerformed=true;input.selectInput.manualValue=1;
+    yield return null;
+    for(int tool=0;tool<2;tool++){
+     var anchor=tool==0?Get<Transform>(pump,"Handle"):wheel.transform;var grab=anchor.GetComponent<XRSimpleInteractable>();
+     hand.transform.SetPositionAndRotation(tool==0?StrokePoint(0):anchor.TransformPoint(new Vector3(0,.20f,.035f)),Quaternion.identity);
+     manager.SelectEnter((IXRSelectInteractor)input,(IXRSelectInteractable)grab);yield return new WaitForSeconds(.15f);
+     Assert.True(grab.isSelected);Assert.AreEqual(tool==0?HandPose.PumpHandle:HandPose.WheelGrip,hand.CurrentPose);
+     for(int step=0;step<=8;step++){
+      float a=step*Mathf.PI/4;
+      hand.transform.position=tool==0?StrokePoint(Mathf.PingPong(step/4f,1)):anchor.TransformPoint(new Vector3(Mathf.Sin(a)*.20f,Mathf.Cos(a)*.20f,.035f));
+      yield return null;yield return null;
+      var skin=hand.GetComponentInChildren<SkinnedMeshRenderer>();var mesh=new Mesh();skin.BakeMesh(mesh);int deep=0;float worst=0;
+      foreach(var vertex in mesh.vertices){
+       var q=anchor.InverseTransformPoint(skin.transform.TransformPoint(vertex));float distance;
+       if(tool==0){if(Mathf.Abs(q.x)>.085f)continue;distance=Mathf.Sqrt(q.y*q.y+q.z*q.z);}
+       else distance=Mathf.Sqrt(Mathf.Pow(new Vector2(q.x,q.y).magnitude-.20f,2)+Mathf.Pow(q.z-.035f,2));
+       float depth=(tool==0?.022f:.0145f)-distance;if(depth>.0015f)deep++;worst=Mathf.Max(worst,depth);
+      }
+      UnityEngine.Object.Destroy(mesh);
+      Assert.Zero(deep,$"{hand.Node} {(tool==0?"pump":"wheel")} sample {step}: {deep} vertices penetrate; deepest {worst}m.");
+      Assert.Less(Quaternion.Angle(hand.transform.rotation,Quaternion.identity),.01f,"Never rotate the tracked controller to fit a visual hand.");
+      if(step==0||step==4){
+       var target=tool==0?anchor.position:anchor.TransformPoint(new Vector3(Mathf.Sin(a)*.20f,Mathf.Cos(a)*.20f,.035f));
+       Capture("fitted-"+(tool==0?"pump":"wheel")+"-"+hand.Node+"-"+step,target+anchor.TransformDirection(new Vector3(.17f,.18f,.45f)),target);
+      }
+     }
+     manager.SelectExit((IXRSelectInteractor)input,(IXRSelectInteractable)grab);yield return null;
+     Assert.AreEqual(HandPose.Open,hand.CurrentPose,"Release restores the free hand.");
+    }
+    UnityEngine.Object.Destroy(input.gameObject);UnityEngine.Object.Destroy(hand.gameObject);yield return null;
+   }
+  }
+  [UnityTest] public IEnumerator DirectionalBeaconFollowsTheWheelEvenWhenOffTarget()
+  {
+   StopHelper();Call(Get<object>(state,"Engine"),"Reset",1f,0f,true);Call(state,"SetCircuit",(int)PowerCircuit.Beacon,true);
+   Type navigation=null;foreach(var assembly in AppDomain.CurrentDomain.GetAssemblies()){navigation=assembly.GetType("LighthouseKeepers.Core.Progression.ShipNavigation");if(navigation!=null)break;}
+   float Heading(float value)=>(float)navigation.GetMethod("Heading").Invoke(null,new object[]{value});
+   var b=Get<object>(state,"Beacon");Call(b,"Ignite",true,true);Call(b,"Align",.2f);yield return new WaitForSeconds(.2f);
+   var visual=Find("WatchBeacon");var rotor=(Transform)visual.GetType().GetField("rotor").GetValue(visual);var beam=(Light)visual.GetType().GetField("beam").GetValue(visual);
+   Assert.True(Get<bool>(visual,"Lit"),"Misalignment must not switch the physical light off.");
+   Assert.Less(Mathf.Abs(Mathf.DeltaAngle(rotor.eulerAngles.y,Heading(.2f))),.05f);
+   Call(b,"Align",.7f);yield return null;
+   Assert.Less(Mathf.Abs(Mathf.DeltaAngle(rotor.eulerAngles.y,Heading(.7f))),.05f);
+   Assert.Less(Mathf.Abs(Mathf.DeltaAngle(beam.transform.eulerAngles.y,rotor.eulerAngles.y)),.05f);
+   Assert.NotNull(GameObject.Find("Single forward aiming lens"));Assert.IsNull(GameObject.Find("Amber lamp inside glass lens"));
+   Assert.Greater(Shader.GetGlobalFloat("_LK_BeaconAmount"),0);
+   rig.MoveCameraToWorldLocation(beam.transform.position+beam.transform.forward*1.6f+Vector3.up*.28f+beam.transform.right*.7f);yield return null;yield return null;
+   Capture("finish-beacon-optic",beam.transform.position+beam.transform.forward*1.6f+Vector3.up*.28f+beam.transform.right*.7f,beam.transform.position);
+   Call(b,"Ignite",false,true);yield return null;Assert.False(beam.enabled);Assert.Zero(Shader.GetGlobalFloat("_LK_BeaconAmount"));
+  }
+  [UnityTest] public IEnumerator FuelStreamCurvesSputtersAndStopsWhenReleased()
+  {
+   StopHelper();var controls=Find("WatchEngineControls");var can=(Component)Get<object>(controls,"FuelCan");var tip=Get<Transform>(can,"Tip");var filler=Get<Transform>(controls,"Filler");
+   Call(Get<object>(state,"Engine"),"Reset",.2f,0f,false);
+   can.transform.rotation=Quaternion.Euler(0,0,150);can.transform.position+=filler.position+new Vector3(.035f,.10f,.015f)-tip.position;
+   Assert.True((bool)Call(controls,"CanPour",true));Assert.False((bool)Call(controls,"CanPour",false));
+   ((Behaviour)controls).enabled=false;var effect=Find("FuelPourPresentation");
+   for(int i=0;i<18;i++){Call(effect,"Sample",true,tip.position,filler.position,1f/60);yield return null;}
+   var line=Get<LineRenderer>(effect,"Stream");Assert.True(line.enabled);Assert.Greater(line.positionCount,8);
+   Assert.Less(Vector3.Distance(line.GetPosition(0),tip.position),.0001f);Assert.Less(Vector3.Distance(line.GetPosition(line.positionCount-1),filler.position),.0001f);
+   var middle=Vector3.Lerp(tip.position,filler.position,(float)(line.positionCount/2)/(line.positionCount-1));Assert.Greater(Vector3.Distance(middle,line.GetPosition(line.positionCount/2)),.015f,"The stream must arc under gravity rather than stay a straight rod.");
+   var particles=Get<ParticleSystem>(effect,"Droplets");Assert.Greater(particles.particleCount,0);Assert.LessOrEqual(particles.particleCount,32);
+   Capture("finish-fuel-pour",filler.position+controls.transform.TransformDirection(new Vector3(.28f,.28f,.46f)),filler.position+Vector3.up*.07f);
+   Call(effect,"Sample",false,tip.position,filler.position,.02f);Assert.False(line.enabled);yield return new WaitForSeconds(.45f);Assert.Zero(particles.particleCount);
+  }
+  [UnityTest] public IEnumerator BedroomBelongingsStayInsideTheRoomAndOffTheWalkway()
+  {
+   StopHelper();Call(Get<object>(state,"Engine"),"Reset",1f,0f,true);yield return null;
+   var details=GameObject.Find("Two keepers' belongings");Assert.NotNull(details);int total=0;
+   foreach(var mesh in details.GetComponentsInChildren<MeshFilter>())foreach(var point in mesh.sharedMesh.vertices){
+    var p=mesh.transform.TransformPoint(point);total++;Assert.Less(new Vector2(p.x,p.z).magnitude,3.72f,"No prop may penetrate the bedroom's curved wall.");Assert.That(p.y,Is.InRange(6.64f,9.50f));Assert.Greater(p.x,1.78f,"Keep the stair/bedroom circulation strip clear.");
+   }
+   Assert.Greater(total,100);Assert.LessOrEqual(details.GetComponentsInChildren<Renderer>().Length,6);
+   rig.MoveCameraToWorldLocation(new Vector3(.40f,8.05f,-2.0f));yield return null;yield return null;
+   Capture("finish-bedroom",new Vector3(.40f,8.05f,-2.0f),new Vector3(2.4f,7.95f,-.30f));
+   Capture("finish-bedroom-details",new Vector3(1.38f,8.12f,-1.82f),new Vector3(2.07f,8.11f,-1.35f));
+  }
+  [UnityTest] public IEnumerator LeftStickHopUsesXriCollisionAndDoesNotRepeatWhileHeld()
+  {
+   StopHelper();var run=Find("KeeperRunInput");((Behaviour)run).enabled=false;
+   rig.MoveCameraToWorldLocation(new Vector3(.4f,8.30f,.4f));yield return new WaitForSeconds(.6f);
+   var jump=rig.GetComponentInChildren<UnityEngine.XR.Interaction.Toolkit.Locomotion.Jump.JumpProvider>();Assert.NotNull(jump);Assert.Zero(jump.inAirJumpCount);
+   float start=rig.Origin.transform.position.y,maximum=start;int ascents=0;bool wasJumping=false;
+   for(int i=0;i<90;i++){
+    Call(run,"SampleJump",true);yield return new WaitForSeconds(.016f);maximum=Mathf.Max(maximum,rig.Origin.transform.position.y);
+    if(jump.isJumping&&!wasJumping)ascents++;wasJumping=jump.isJumping;
+   }
+   Assert.Greater(maximum-start,.08f,"Pressing the left stick must leave the floor.");Assert.Less(maximum-start,.8f,"A small hop must not propel the player into the next storey.");
+   Assert.AreEqual(1,ascents,"Holding the button must not bounce repeatedly.");Assert.That(rig.Origin.transform.position.y,Is.EqualTo(start).Within(.1f),"The real floor must catch the player.");
+   Call(run,"SampleJump",false);yield return null;
+  }
   static void Capture(string name,Vector3 position,Vector3 target)
   {
    if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)return;
-   string folder=Path.GetFullPath("Docs/Verification/FinalTouches/CrewPolish");Directory.CreateDirectory(folder);
+   string folder=Path.GetFullPath((name.StartsWith("fitted-")||name.StartsWith("finish-"))?"Docs/Verification/FinalTouches/GripLobby":"Docs/Verification/FinalTouches/CrewPolish");Directory.CreateDirectory(folder);
    var go=new GameObject("Final touches verification camera");var camera=go.AddComponent<Camera>();camera.CopyFrom(Camera.main);camera.enabled=false;camera.stereoTargetEye=StereoTargetEyeMask.None;camera.fieldOfView=58;camera.nearClipPlane=.025f;
    camera.transform.SetPositionAndRotation(position,Quaternion.LookRotation(target-position));
    // View from the keeper's actual headlamp, not from an unlit third-person camera.

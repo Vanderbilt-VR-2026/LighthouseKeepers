@@ -142,6 +142,7 @@ namespace LighthouseKeepers.Net
         {
             if(!pose.Valid||!float.IsFinite(seconds)||seconds<0)return;
             if(rig==null&&!TryInitialize(out _))return;
+            if(Helmet)Helmet.Actor=pose.Actor;
             statureScale=Mathf.Clamp(float.IsFinite(scale)?scale:1,.55f,1.35f);transform.localScale=Vector3.one*statureScale;
             bool reset=!placed||Time.unscaledTime-lastPoseTime>.5f||(pose.Head-lastHead).sqrMagnitude>2.25f;
             lastPoseTime=Time.unscaledTime;
@@ -234,7 +235,7 @@ namespace LighthouseKeepers.Net
         }
         static Vector3 FingerCurls(byte pose,float grip,float trigger)
         {
-            if(pose==1||pose==2||pose==4||pose==5){grip=Mathf.Max(grip,.85f);trigger=Mathf.Max(trigger,.85f);}
+            if(pose==1||pose==2||pose==4||pose==5||pose==6){grip=Mathf.Max(grip,.85f);trigger=Mathf.Max(trigger,.85f);}
             if(pose==3)trigger=Mathf.Max(trigger,.85f);
             return new Vector3(grip,trigger,trigger*.65f); // Free grip leaves the thumb and index extended, matching the local pointing hand.
         }
