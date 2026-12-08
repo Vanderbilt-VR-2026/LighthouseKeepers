@@ -11,3 +11,7 @@ Seven state tests pass, including harmless introductory mines, invalid/one-hand 
 ## Outer-channel attack
 
 Eight state tests pass. A dedicated Lab Play Mode test verifies that the tanker flames render while the playable convoy remains unlost and its mine-impact counter remains zero. Attack start is host-owned, waits for a keeper to look toward the outer channel, and fires once on eligible watches. The visual inspection led to adding localized fire illumination to the existing sea and hull shaders; its global defaults to zero and clears on teardown. The supplied battle track is prepared with two-pass loudness normalization and a restrained gain, with four-second transitions to the existing calm music.
+
+## Parachute signal
+
+Nine state tests pass. The actual Lab test confirms an unheld pistol cannot fire, a released pistol returns to its gallery cradle, a valid upward shot raises the signal, and the sea-light global and deployed canopy are present. One-shot-per-watch, invalid/downward/indoor muzzles, descent, expiration and next-watch rearming are tested. Visual inspection caught an edge-on glow card in an alternate camera; the signal now uses a stereo-aware camera-facing shader. The existing authenticated pistol lease path is reused. A guest's local preview preference no longer overrides the host's initial placement or briefing policy.

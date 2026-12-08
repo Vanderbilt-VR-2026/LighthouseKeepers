@@ -49,7 +49,7 @@ Shader "LighthouseKeepers/Storm Ocean Waves" {
  float _ShoreFalloff,_ShoreAmplitude,_CalmStart,_CalmEnd,_CalmAmplitude,_FadeStart,_FadeEnd,_RingRatio;
  CBUFFER_END
  // Globals written by StormSeascape (all default to 0 when absent).
- float4 _LK_WarFire;
+ float4 _LK_WarFire,_LK_WarFlare;
  float _LK_OceanWaves,_LK_StormIntensity,_LK_Lightning,_LK_CoastalSurge;
  float4 _LK_LightningDir,_LK_BeamPos,_LK_BeamDir; // BeamPos.w=intensity 0..1, BeamDir.w=cos(half angle)
  struct A {float4 positionOS:POSITION;UNITY_VERTEX_INPUT_INSTANCE_ID};
@@ -155,6 +155,7 @@ Shader "LighthouseKeepers/Storm Ocean Waves" {
   half3 foamCol=_FoamColor.rgb*(0.45+0.55*noise)+flash*0.3;
   col=lerp(col,foamCol,foam*0.8);
   col=lerp(col,_HorizonColor.rgb+flash*0.12,i.data.w);
+  float3 flareRay=_LK_WarFlare.xyz-i.world;half flare=saturate(1-dot(flareRay,flareRay)/60000)*_LK_WarFlare.w;col+=half3(.16,.20,.18)*flare*(.35+.65*pow(saturate(dot(n,normalize(normalize(flareRay+1e-4)+v))),24));
   return half4(col,1);
  }
  ENDHLSL

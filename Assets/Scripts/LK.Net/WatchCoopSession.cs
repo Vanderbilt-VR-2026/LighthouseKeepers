@@ -204,7 +204,7 @@ namespace LighthouseKeepers.Net
                 {
                     var s=JsonUtility.FromJson<Envelope>(Encoding.UTF8.GetString(data));
                     if(s==null||s.protocol!=Protocol||s.nonce!=nonce||s.sequence<=receivedSequence||string.IsNullOrEmpty(s.world)||world!=null&&s.world!=world)return;
-                    if(!watch.ApplyState(s.state))return;world=s.world;receivedSequence=s.sequence;
+                    if(!watch.ApplyState(s.state))return;if(receivedSequence==0&&watch is ICoopArrivalSpawn initial){initial.AdoptHostArrival();PlaceKeeper(false);}world=s.world;receivedSequence=s.sequence;
                 }
                 else if(kind==CommandKind&&channel.IsHost&&channel.IsActorConnected(sender))
                 {

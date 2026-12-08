@@ -55,7 +55,7 @@ namespace LighthouseKeepers.WatchDemo
    searchLabel.text=watch.State.Coop==null?"OWEN • SPOTTING MINES":"SEARCHLIGHT\nSIDE GRIP • sweep the sea";
    searchCone.gameObject.SetActive(f.searchActor!=0||owner.Tutorial);
    for(int i=0;i<6;i++){
-    var m=f.mines[i];mines[i].gameObject.SetActive(m.status==1);if(m.status==1){mines[i].position=owner.MinePosition(i);mines[i].rotation=Quaternion.Euler(Mathf.Sin((float)f.clock*.7f+i)*7,i*37+Mathf.Sin((float)f.clock*.18f)*10,Mathf.Sin((float)f.clock*.5f+i)*6);float lit=owner.CanSeeMine(i)?1:.025f;block.SetColor("_EmissionColor",new Color(.17f,.23f,.20f)*lit);foreach(var r in mineRenderers[i])r.SetPropertyBlock(block);}
+    var m=f.mines[i];mines[i].gameObject.SetActive(m.status==1);if(m.status==1){mines[i].position=owner.MinePosition(i);mines[i].rotation=Quaternion.Euler(Mathf.Sin((float)f.clock*.7f+i)*7,i*37+Mathf.Sin((float)f.clock*.18f)*10,Mathf.Sin((float)f.clock*.5f+i)*6);float lit=owner.FlareLight>0?2:owner.CanSeeMine(i)?1:.025f;block.SetColor("_EmissionColor",new Color(.17f,.23f,.20f)*lit);foreach(var r in mineRenderers[i])r.SetPropertyBlock(block);}
     if((states[i]!=m.status||born[i]!=m.born)&&m.status>=2&&f.clock-m.ended<1.5){var p=owner.MinePosition(i);spray.transform.SetPositionAndRotation(p,Quaternion.Euler(-90,0,0));spray.Emit(160);boom.transform.position=p;if(boomClip)boom.PlayOneShot(boomClip);}
     states[i]=m.status;born[i]=m.born;
    }

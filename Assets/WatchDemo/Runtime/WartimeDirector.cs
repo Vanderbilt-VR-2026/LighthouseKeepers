@@ -10,7 +10,7 @@ namespace LighthouseKeepers.WatchDemo
   {
    if(!w.State.Survival)return null;var d=w.gameObject.AddComponent<WartimeDirector>();d.watch=w;d.head=eyes;
    d.model=new WartimeState(WartimeTuning.Current,w.State.Day,WartimeTuning.Current.Selected?WartimeTuning.Current.Flags:0,UnityEngine.Random.Range(1,int.MaxValue));
-   d.shownDay=w.State.Day;d.sky=WartimeSky.Create(d);d.Defense=WartimeDefense.Create(d,w);d.Defense.gameObject.SetActive(d.Frame.Has(2));WartimeSpectacle.Create(d);WartimeMusic.Create(d);d.nextReminder=WartimeTuning.Current.idleReminderSeconds;
+   d.shownDay=w.State.Day;d.sky=WartimeSky.Create(d);d.Defense=WartimeDefense.Create(d,w);d.Defense.gameObject.SetActive(d.Frame.Has(2));WartimeSpectacle.Create(d);WartimeMusic.Create(d);WartimeFlare.Create(d);d.nextReminder=WartimeTuning.Current.idleReminderSeconds;
    if(w.State.Coop==null&&w.GalleryArrival)d.PlaceArrival(true);return d;
   }
   public void PlaceArrival(bool gun)
@@ -57,6 +57,12 @@ namespace LighthouseKeepers.WatchDemo
    }
   }
   bool LookingAt(Vector3 point){if(Vector3.Angle(head.forward,point-head.position)<75)return true;var positions=watch.State.Coop as ICoopKeeperLocations;var views=watch.State.Coop as ICoopKeeperViews;if(positions!=null&&views!=null){positions.Locations(out int a,out var p,out int b,out var q);if(a!=0&&views.View(a,out var f)&&Vector3.Angle(f,point-p)<75)return true;if(b!=0&&views.View(b,out var g)&&Vector3.Angle(g,point-q)<75)return true;}return false;}
+  public bool FlareAvailable=>model.FlareAvailable;
+  public bool FlareLoaded=>model.FlareLoaded;
+  public float FlareLight=>model.FlareLight;
+  public float FlareAge=>model.FlareAge;
+  public Vector3 FlarePosition=>model.FlarePosition;
+  public bool FireParachute(Vector3 point,Vector3 forward)=>!watch.State.ReadOnly&&!watch.State.Failed&&!watch.Sleeping&&model.FireFlare(point,forward);
   public bool Tutorial=>model.Tutorial;
   public bool NeedsSpotter=>model.LiveMines||Tutorial;
   public Vector3 MinePosition(int i)=>model.MinePosition(i);
@@ -71,6 +77,7 @@ namespace LighthouseKeepers.WatchDemo
   public bool WarControl(int actor,int tool,Vector3 l,Vector3 r,bool lg,bool rg,bool trigger,bool held)=>War&&War.Control(actor,tool,l,r,lg,rg,trigger,held);
   public void WarActorLeft(int actor){if(War)War.Release(actor);}
   public WartimeDirector War {get;private set;}
-  public bool GalleryArrival=>state!=null&&state.Survival&&state.Day==1&&WartimeTuning.Current.Selected&&WartimeTuning.Current.coldOpen;
+  public void AdoptHostArrival(){GetComponent<InWorldBriefing>()?.AdoptHostArrival(GalleryArrival);}
+  public bool GalleryArrival=>state!=null&&state.Survival&&state.Day==1&&(War?War.Frame.Has(1):WartimeTuning.Current.Selected&&WartimeTuning.Current.coldOpen);
  }
 }

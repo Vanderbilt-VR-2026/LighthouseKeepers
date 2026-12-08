@@ -47,6 +47,20 @@ namespace LighthouseKeepers.Net.Tests {
    Assert.False(Get<bool>(Get<object>(Get<object>(Find("WatchDemoController"),"State"),"Ships"),"Lost"));Assert.Zero(Get<WartimeFrame>(war,"Frame").impacts);
    Capture("tanker-spectacle");
   }
-  void Capture(string name="cold-gallery"){var evidence=new GameObject("Evidence camera");var c=evidence.AddComponent<Camera>();c.CopyFrom(Camera.main);c.stereoTargetEye=StereoTargetEyeMask.None;c.transform.SetPositionAndRotation(Camera.main.transform.position,Camera.main.transform.rotation);if(name=="defense-gallery"){c.transform.position=new Vector3(-2.35f,11.8f,1.45f);c.transform.LookAt(new Vector3(-3.4f,11.15f,2.2f));}if(name=="tanker-spectacle"){c.transform.position=new Vector3(-4,11.6f,2);c.transform.LookAt(WartimeTuning.Current.tankerPosition+Vector3.up*4);c.fieldOfView=45;}var rt=new RenderTexture(1600,1000,24);var t=new Texture2D(1600,1000,TextureFormat.RGB24,false);var prior=RenderTexture.active;c.targetTexture=rt;c.Render();RenderTexture.active=rt;t.ReadPixels(new Rect(0,0,1600,1000),0,0);t.Apply();System.IO.Directory.CreateDirectory("Docs/Verification/Wartime");System.IO.File.WriteAllBytes("Docs/Verification/Wartime/"+name+".png",t.EncodeToPNG());c.targetTexture=null;RenderTexture.active=prior;rt.Release();Object.Destroy(rt);Object.Destroy(t);Object.Destroy(evidence);}
+
+  [UnityTest]public IEnumerator SharedFlareReturnsToCradleAndIlluminatesTheSea(){
+#if UNITY_EDITOR
+   UnityEditor.EditorUtility.audioMasterMute=true;
+#endif
+   PlayerPrefs.SetInt(WartimeTuning.Preference,1);WatchModeSelection.Selected=KeeperGameMode.Survival;LighthouseKeepers.StormWatch.WatchDayLaunch.RequestedDay=1;
+   yield return SceneManager.LoadSceneAsync("LK_Lab_Environment");yield return new WaitForSeconds(1);
+   var war=Find("WartimeDirector");var frame=Get<WartimeFrame>(war,"Frame");frame.clock=25;frame.lessonCleared=true;war.GetType().GetMethod("Apply").Invoke(war,new object[]{frame});yield return null;
+   var pistol=Find("WatchFlareGun");Assert.NotNull(pistol);Assert.False((bool)pistol.GetType().GetMethod("HostFire").Invoke(pistol,null),"An unheld pistol cannot spend the signal");
+   pistol.transform.position+=Vector3.right;pistol.GetType().GetMethod("OnNetworkReleased").Invoke(pistol,null);yield return new WaitForSeconds(2.4f);Assert.Less(Vector3.Distance(pistol.transform.position,WartimeTuning.Current.flareCradle+Vector3.up*.07f),.05f);
+   Assert.True((bool)war.GetType().GetMethod("FireParachute").Invoke(war,new object[]{WartimeTuning.Current.flareCradle+Vector3.up,Vector3.up}));yield return new WaitForSeconds(3);
+   Assert.Greater(Shader.GetGlobalVector("_LK_WarFlare").w,.9f);var canopy=GameObject.Find("Cloth canopy and eight suspension lines");Assert.NotNull(canopy);Assert.Greater(canopy.GetComponent<Renderer>().bounds.size.magnitude,4);
+   Capture("parachute-flare");
+  }
+  void Capture(string name="cold-gallery"){var evidence=new GameObject("Evidence camera");var c=evidence.AddComponent<Camera>();c.CopyFrom(Camera.main);c.stereoTargetEye=StereoTargetEyeMask.None;c.transform.SetPositionAndRotation(Camera.main.transform.position,Camera.main.transform.rotation);if(name=="defense-gallery"){c.transform.position=new Vector3(-2.35f,11.8f,1.45f);c.transform.LookAt(new Vector3(-3.4f,11.15f,2.2f));}if(name=="tanker-spectacle"){c.transform.position=new Vector3(-4,11.6f,2);c.transform.LookAt(WartimeTuning.Current.tankerPosition+Vector3.up*4);c.fieldOfView=45;}if(name=="parachute-flare"){c.transform.position=new Vector3(-4,11.6f,2);c.transform.LookAt(Get<Vector3>(Find("WartimeDirector"),"FlarePosition"));c.fieldOfView=50;}var rt=new RenderTexture(1600,1000,24);var t=new Texture2D(1600,1000,TextureFormat.RGB24,false);var prior=RenderTexture.active;c.targetTexture=rt;c.Render();RenderTexture.active=rt;t.ReadPixels(new Rect(0,0,1600,1000),0,0);t.Apply();System.IO.Directory.CreateDirectory("Docs/Verification/Wartime");System.IO.File.WriteAllBytes("Docs/Verification/Wartime/"+name+".png",t.EncodeToPNG());c.targetTexture=null;RenderTexture.active=prior;rt.Release();Object.Destroy(rt);Object.Destroy(t);Object.Destroy(evidence);}
  }
 }

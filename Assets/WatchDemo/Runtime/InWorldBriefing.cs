@@ -35,6 +35,7 @@ namespace LighthouseKeepers.WatchDemo
             paper=new Material(Resources.Load<Shader>("ImmersionLogbook"));ink=new Material(Resources.Load<Material>("HarborSubtitleSdf"));ink.renderQueue=paper.renderQueue+10;
             foreach(var g in folder.GetComponentsInChildren<Graphic>()){if(g is TMP_Text t)t.fontSharedMaterial=ink;else g.material=paper;}
         }
+        public void AdoptHostArrival(bool gallery){finished=gallery;if(finished)folder.gameObject.SetActive(false);else Open();nextSend=0;}
         public void Open()
         {
             folder.Open();Place();
