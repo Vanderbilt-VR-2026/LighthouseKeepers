@@ -6,9 +6,11 @@ One quiet yellow landmark replaces the breadcrumb trail. The Floor 2 manual pump
 
 Powered and emergency lighting have been rebaked around the five physical bulbs. The House stays at its accepted settings; tower bakes cover their rooms at the same fixture intensity. Dynamic fill comes from the bulb rather than the floor center. Quest pipeline settings and the existing light budget are unchanged. The older fixture test now checks readable Survival lighting rather than the superseded near-black lantern design.
 
-Verified so far: **51 Edit Mode and 24 Play Mode checks passed**, followed by **2 telegram checks** after final printing/bench-placement corrections. Inspected scene captures and corrected oversized text, mirrored paper UVs, ENTER label clipping and wrench overlap. Build/install/publication are the next step; no claim of a new installed APK until its receipt exists. See [current design](../FinalTouches/PlaytestPolish.md) and [evidence](../Verification/FinalTouches/Polish/README.md).
+Verified so far: **51 Edit Mode and 24 Play Mode checks passed**, followed by **2 telegram checks** after final printing/bench-placement corrections. Inspected scene captures and corrected oversized text, mirrored paper UVs, ENTER label clipping and wrench overlap. The fresh v65 APK is built, installed without launch, and published as a separate preview. Actual APK packaging and installed/public-download SHA-256 checks pass. See [current design](../FinalTouches/PlaytestPolish.md) and [evidence](../Verification/FinalTouches/Polish/README.md).
 
-Do not merge or approve #152. After the APK handoff, perform the eight-step headset checklist with both players; hand feel, stereo readability and sustained Quest performance remain pending.
+APK source: `e0d4f581fc550c242afb3f48a72177a29faecdf4`. Unity 6000.3.23f1, IL2CPP ARM64, 0 errors / 10 warnings. SHA-256 `056af1c029fccd5b831d6d138a94be65e01b7faf5a383581b4861398b68d1d07`. [Download](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-polish-2026-12-07/LighthouseKeepers-FinalTouches-Polish.apk) · [Preview release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-polish-2026-12-07) · [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152). Stable Sprint 5 remains Latest. Local APK: `~/Downloads/LighthouseKeepers-FinalTouches-Polish/LighthouseKeepers-FinalTouches-Polish.apk`.
+
+Next: perform the [eight-step headset checklist](../FinalTouches/HeadsetTest.md) with both players. Hand feel, stereo readability and sustained Quest performance remain pending. Do not merge or approve #152. Both headsets must use v65; the historical v64 handoff below is superseded.
 
 ---
 

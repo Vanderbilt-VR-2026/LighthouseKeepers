@@ -1,5 +1,7 @@
 # Final touches verification
 
+Current v65 pump/telegram/lighting follow-up: [Polish evidence and APK receipts](Polish/README.md). The v64 results below are retained as history.
+
 Branch `final-touches`, based on merged Sprint 5 `fd1dd849`. Network **LK-FINAL-TOUCHES1 / LK-Lab-Coop-v64**. Unity 6000.3.23f1, muted Editor. Main checkout and Sprint 5 are not edited.
 
 ## Executed

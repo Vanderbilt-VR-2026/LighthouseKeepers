@@ -28,4 +28,12 @@ No live two-Quest run, headset readability/comfort or sustained device frame-tim
 
 ## Build handoff
 
-APK build and installation pending at this implementation checkpoint. The final receipt will identify the exact source SHA, APK hash, packaged validation and installation result.
+Built source `e0d4f581fc550c242afb3f48a72177a29faecdf4` with Unity 6000.3.23f1: IL2CPP ARM64, 0 errors / 10 warnings. Both shipping scenes are packaged. Actual APK VR manifest, ARM64 libraries, ZIP CRC and signature checks pass; the packaged metadata contains v65 and the new telegram interaction.
+
+Installed on the connected Quest 3 at 2026-12-08T02:42:46.878371+00:00; the installed base.apk SHA-256 matches `056af1c029fccd5b831d6d138a94be65e01b7faf5a383581b4861398b68d1d07`. Battery was 100%. The game was not launched, and no game process was running after installation. See `build.json`, `apk-verification.json`, `install-receipt.json` and `SHA256SUMS.txt`.
+
+The build's source-status field lists Unity's whitespace reserialization in eight new importer `.meta` files. Compared those files with the implementation commit: GUIDs and importer values are unchanged. Reviewed and restored that generated whitespace, capture-profile stripping and shader-prefilter metadata after the build. Intentional scene lighting/bakes and gameplay assets remain committed.
+
+[Download this APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-polish-2026-12-07/LighthouseKeepers-FinalTouches-Polish.apk) · [Preview release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-polish-2026-12-07) · [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152). Anonymous public download returned HTTP 200 and its complete hash matches the built/installed APK (`public-download.json`). The preview tag points at the implementation commit; subsequent documentation commits do not change the binary. Stable `sprint5-final` remains Latest.
+
+Local APK: `~/Downloads/LighthouseKeepers-FinalTouches-Polish/LighthouseKeepers-FinalTouches-Polish.apk`. Both testers need **LK-FINAL-TOUCHES2 / LK-Lab-Coop-v65**. Next: the eight-step headset checklist, including a real two-player run; no merge or self-approval has been performed.

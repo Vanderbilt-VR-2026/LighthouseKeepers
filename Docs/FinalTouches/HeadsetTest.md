@@ -2,6 +2,8 @@
 
 Both headsets need **LK-FINAL-TOUCHES2 / LK-Lab-Coop-v65**. This build cannot join the older v64 final-touches or v63 Sprint 5 build. The package remains `com.lighthousekeepers.game`.
 
+[Download the matching APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-polish-2026-12-07/LighthouseKeepers-FinalTouches-Polish.apk) · [Preview release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-polish-2026-12-07). It is already installed on the connected Quest and was not launched.
+
 1. **Stair markers:** follow a job through the House door and between floors. See one small yellow ring with the next floor at the stair entrance or landing. No trail of arrows. It disappears when you reach the task's floor; B still recalls your current job.
 2. **Pointing:** with an empty hand, squeeze GRIP: middle/ring/little fingers curl, index and thumb remain extended. Add TRIGGER to close the fist. Check that your human partner sees the same gesture. Pick up the wrench and walkie afterward; their fitted grips and hip return should still work.
 3. **Telegram:** as Machinist, go to the House bench on Floor 1, beside the wrench. The old open logbook is gone. Point and press the red ENTER key, or hold your controller close and press TRIGGER. Read all four number/color buttons from left to right. Day 1 is **1 red → 3 blue → 2 amber → 4 green**; later nights rotate the order.
