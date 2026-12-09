@@ -2290,7 +2290,7 @@
     },
     {
       "key": "step.ReadCode",
-      "text": "House telegram: read code to partner"
+      "text": "Press ENTER; relay the code over your walkie"
     },
     {
       "key": "step.RadioCodeLocal",
@@ -2302,7 +2302,7 @@
     },
     {
       "key": "where.telegram",
-      "text": "Telegram by the House job board"
+      "text": "Telegram on the Floor 1 House bench"
     },
     {
       "key": "floor.house",
@@ -2310,7 +2310,7 @@
     },
     {
       "key": "code.telegram",
-      "text": "SALTMERE HARBOR · NIGHT {0}"
+      "text": "SALTWATER HARBOR · NIGHT {0}"
     },
     {
       "key": "code.share",
@@ -2470,7 +2470,7 @@
     },
     {
       "key": "briefing.body.1",
-      "text": "<b>FLOOR 1 · STOP THE FLOOD</b>\nRepair the pipe. Keep the pump running.\n\n<b>FLOOR 2 · RESTORE POWER</b>\nFuel the generator. Feed the circuits.\n\n<b>FLOOR 3 · YOUR BEDROOM</b>\nRest here together when the watch is done.\n\n<b>FLOOR 4 · RADIO AND BEACON</b>\nSend the report. Guide ships with the beam."
+      "text": "<b>FLOOR 1 · STOP THE FLOOD</b>\nRepair the pipe. Keep the pump running.\n\n<b>FLOOR 2 · RESTORE POWER</b>\nRestore power. Hand-pump water in a blackout.\n\n<b>FLOOR 3 · YOUR BEDROOM</b>\nRest here together when the watch is done.\n\n<b>FLOOR 4 · RADIO AND BEACON</b>\nSend the report. Guide ships with the beam."
     },
     {
       "key": "briefing.footer.1",
@@ -2482,11 +2482,11 @@
     },
     {
       "key": "briefing.body.2",
-      "text": "<b>LEFT STICK</b> — push to walk towards things. Hold A to run.\n<b>RIGHT STICK</b> — turn.\n<b>SIDE GRIP</b> — squeeze with your middle finger to hold a tool.\n<b>FRONT TRIGGER</b> — select menus or use a held tool.\n<b>B</b> — recall your current objective. Hold B to keep it visible.\n<b>Y or WRIST GLANCE</b> — recall guidance.\n<b>X</b> — hold your breath.\n<b>LEFT MENU BUTTON</b> — open the watch and re-read the briefing."
+      "text": "<b>STICK</b>\nWalk. Click the stick to jump.\n\n<b>SIDE GRIP — either hand</b>\nHold to grab. Release to let go.\n\n<b>Y — HEADLAMP</b>\nSwitch your helmet light on/off."
     },
     {
       "key": "briefing.footer.2",
-      "text": "Contains jump scares and possession. Skip or finish to begin; reopen from the left Menu button."
+      "text": "Left MENU: reopen this briefing. Hold X to hold your breath. Lamps come on automatically in a blackout."
     },
     {
       "key": "lesson.unknown",
@@ -2694,11 +2694,11 @@
     },
     {
       "key": "step.HelpPartner",
-      "text": "Stay with Owen — see Partner below"
+      "text": "Stay with your partner — see Partner below"
     },
     {
       "key": "where.partner",
-      "text": "Owen's location"
+      "text": "Your partner’s station"
     },
     {
       "key": "where.walkie",
@@ -2886,7 +2886,7 @@
     },
     {
       "key": "survival.briefing.footer.2",
-      "text": "B: objective · LEFT MENU: re-read the briefing."
+      "text": "Left MENU: reopen this briefing. Helmet lights come on automatically when room power fails."
     },
     {
       "key": "survival.watch",
@@ -2976,12 +2976,73 @@
       "key": "lantern.unlimitedTeach",
       "text": "Flashlight: point the beam where you need to see. Unlimited power while testing."
     },
-    {"key": "companion.firstPipeWorker", "text": "I'll tighten the pipe on Floor 1. Hold the red valve for me."},
-    {"key": "companion.firstPipeHolder", "text": "Take the wrench to the pipe on Floor 1. I'll hold the red valve."},
-    {"key": "survival.kit.walk", "text": "Push LEFT stick to walk to the walkie"},
-    {"key": "survival.kit.grip", "text": "Hand on walkie; HOLD SIDE GRIP"},
-    {"key": "companion.partnerLabel", "text": "OWEN — YOUR PARTNER"},
-    {"key":"belt.wrench","text":"Wrench: release at your left-side clip. GRIP to take it back."},
-    {"key":"belt.flashlight","text":"Flashlight: release at your left-front clip. GRIP to take it back."}
+    {
+      "key": "companion.firstPipeWorker",
+      "text": "I'll tighten the pipe on Floor 1. Hold the red valve for me."
+    },
+    {
+      "key": "companion.firstPipeHolder",
+      "text": "Take the wrench to the pipe on Floor 1. I'll hold the red valve."
+    },
+    {
+      "key": "survival.kit.walk",
+      "text": "Push LEFT stick to walk to the walkie"
+    },
+    {
+      "key": "survival.kit.grip",
+      "text": "Hand on walkie; HOLD SIDE GRIP"
+    },
+    {
+      "key": "companion.partnerLabel",
+      "text": "OWEN — YOUR PARTNER"
+    },
+    {
+      "key": "belt.wrench",
+      "text": "Wrench: release at your left-side clip. GRIP to take it back."
+    },
+    {
+      "key": "belt.flashlight",
+      "text": "Flashlight: release at your left-front clip. GRIP to take it back."
+    },
+    {
+      "key": "step.ManualPump",
+      "text": "Pump DOWN, then UP — repeat to lower water"
+    },
+    {
+      "key": "job.STN_MANUAL_BILGE_PUMP",
+      "text": "Emergency hand pump"
+    },
+    {
+      "key": "where.STN_MANUAL_BILGE_PUMP",
+      "text": "Floor 2 — emergency pump by the landing"
+    },
+    {
+      "key": "companion.pumpGoing",
+      "text": "Going to the emergency pump"
+    },
+    {
+      "key": "companion.pumping",
+      "text": "Pumping water out — prepare the next repair"
+    },
+    {
+      "key": "survival.nav.manualPump",
+      "text": "emergency hand pump"
+    },
+    {
+      "key": "survival.partner.manualPump",
+      "text": "Partner is pumping. Prepare tools; repair together when water is safe."
+    },
+    {
+      "key": "briefing.controls.leftTitle",
+      "text": "LEFT HAND"
+    },
+    {
+      "key": "briefing.controls.rightTitle",
+      "text": "RIGHT HAND"
+    },
+    {
+      "key": "briefing.controls.right",
+      "text": "<b>STICK</b>\nTurn to face a new direction.\n\n<b>INDEX TRIGGER — either hand</b>\nUse a held tool or select a button.\n\n<b>A — RUN     B — NEXT JOB</b>\nHold A to run. Press B for help."
+    }
   ]
 }

@@ -20,11 +20,13 @@ namespace LighthouseKeepers.WatchDemo
         public string LastCaption=>!string.IsNullOrEmpty(sceneCaption)?sceneCaption:catalog&&recallHistory.Latest>0?catalog.CaptionFor(recallHistory.Latest,CaptionsOnly):"";
         public int SubtitleCue=>localReplayCue>0?localReplayCue:Cue;
         public bool CaptionsOnly=>catalog&&(!watch||watch.State==null||!watch.State.Survival)&&catalog.captionsOnly;
+        bool TypedSurvival=>watch&&watch.State!=null&&watch.State.Survival&&AudioPassSettings.Current&&AudioPassSettings.Current.survivalTypedOnly;
         float PresentationSeconds(int id)=>catalog?catalog.PresentationSecondsFor(id,CaptionsOnly):0;
         public float SpeechAge=>(localReplayCue>0?localReplayAge:Age)-(!CaptionsOnly&&intercom ? .3f : 0);
         public int SubtitlePage(int pages)=>Mathf.Clamp(1+Mathf.FloorToInt(Mathf.Max(0,SpeechAge)/Mathf.Max(.1f,PresentationSeconds(SubtitleCue))*pages),1,Mathf.Max(1,pages));
         public bool ReplayLastLocally()
         {
+            if(TypedSurvival)return false;
             if(!string.IsNullOrEmpty(sceneCaption))return true;
             int id=recallHistory.Latest;var clip=catalog?catalog.Line(id):null;
             if(!catalog||!catalog.HasLine(id)||(!CaptionsOnly&&!clip)||Time.unscaledTime<nextLocalReplay)return false;
@@ -92,6 +94,7 @@ namespace LighthouseKeepers.WatchDemo
         void Update()
         {
             var s=watch.State;
+            if(TypedSurvival){Cue=0;localReplayCue=0;SilencePlayback();return;}
             if(localReplayCue>0){localReplayAge+=Time.deltaTime;if(localReplayAge>PresentationSeconds(localReplayCue)+2.2f){localReplayCue=0;StopStatic();}}
             var yaw=Quaternion.Euler(0,head.eulerAngles.y,0);belt.transform.parent.SetPositionAndRotation(head.position+Vector3.down*.75f+yaw*new Vector3(.18f,0,.02f),yaw);
             // The quieter receiver carries the same voice upstairs without doubling it beside the wall set.
@@ -229,7 +232,7 @@ namespace LighthouseKeepers.WatchDemo
             if(s.CompletedTasks>priorTasks&&!(s.Master&&s.Master.onboarding)&&!(s.Radio.Completed&&lastJob==11)){Enqueue(s.Power==PowerState.On&&lastJob==8?21:lastJob==10?22:20);}priorTasks=s.CompletedTasks;
         }
         void Enqueue(int id){if(id>=76){QueueSituational(id);return;}if(id!=6&&!spoken.Contains(id)&&pending.Count<16&&!pending.Contains(id))AddPending(id);}
-        bool CuePermitted(int id)=>watch.State.Survival?SurvivalRecordedCue(id):HarborEditorialPolicy.Allows(id);
+        bool CuePermitted(int id)=>!TypedSurvival&&(watch.State.Survival?SurvivalRecordedCue(id):HarborEditorialPolicy.Allows(id));
         void AddPending(int id){if(!CuePermitted(id))return;pending.Add(id);queuedAt[id]=Time.time;}
         void PruneInstructions(){float lifetime=watch.State.Master?watch.State.Master.instructionLifetimeSeconds:20;for(int i=pending.Count-1;i>=0;i--){int id=pending[i];if(!Relevant(id)||(HarborCueRules.InstructionExpires(id)&&!(id==4&&FuelExplanationPending)&&queuedAt.TryGetValue(id,out float at)&&Time.time-at>lifetime)){pending.RemoveAt(i);queuedAt.Remove(id);}}}
         bool CanPlayQueued(int id)

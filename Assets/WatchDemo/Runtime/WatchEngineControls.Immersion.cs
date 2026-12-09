@@ -6,7 +6,7 @@ namespace LighthouseKeepers.WatchDemo
         TextMesh primerTally,starterTally;
         Transform primerDrum,starterDrum;
         Renderer finalChokeLamp;
-        LineRenderer fuelStream;
+        FuelPourPresentation fuelStream;
         AudioSource pourSound;
         bool physicalGuidance;
         int shownPrimer=-1,shownStarter=-1;
@@ -44,8 +44,7 @@ namespace LighthouseKeepers.WatchDemo
             // Tank bottom sits 1 cm above the floor; no raised shelf or aisle support.
             FuelCan.SetHome(transform.TransformPoint(new Vector3(.98f,.20f,1.16f)),transform.rotation);
             for(int i=0;i<4;i++){lamps[i].transform.localPosition=new Vector3(.62f-i*.4133f,.88f,1.02f);var caption=transform.Find(new[]{"FUEL","PRIMED","CHOKE","RUNNING"}[i]);if(caption)caption.gameObject.SetActive(false);}
-            fuelStream=new GameObject("Fuel stream into filler").AddComponent<LineRenderer>();fuelStream.transform.SetParent(transform,false);
-            fuelStream.sharedMaterial=parts.Brass;fuelStream.positionCount=2;fuelStream.widthMultiplier=.012f;fuelStream.useWorldSpace=true;fuelStream.enabled=false;
+            fuelStream=new GameObject("Fuel stream into filler").AddComponent<FuelPourPresentation>();fuelStream.transform.SetParent(transform,false);
             pourSound=Filler.gameObject.AddComponent<AudioSource>();pourSound.playOnAwake=false;pourSound.loop=true;pourSound.spatialBlend=1;pourSound.minDistance=.3f;pourSound.maxDistance=4;pourSound.volume=.12f;pourSound.clip=Resources.Load<AudioClip>("S4Audio/water");
         }
         void MountedLabel(string name,string caption,Vector3 position,Vector2 size)
@@ -85,8 +84,8 @@ namespace LighthouseKeepers.WatchDemo
         void ShowPour(bool pouring)
         {
             if(!physicalGuidance)return;
-            fuelStream.enabled=pouring;
-            if(pouring){fuelStream.SetPosition(0,FuelCan.Tip.position);fuelStream.SetPosition(1,Filler.position);if(pourSound.clip&&!pourSound.isPlaying)pourSound.Play();}
+            fuelStream.Sample(pouring,FuelCan.Tip.position,Filler.position,Time.deltaTime);
+            if(pouring){if(pourSound.clip&&!pourSound.isPlaying)pourSound.Play();}
             else if(pourSound.isPlaying)pourSound.Stop();
         }
     }

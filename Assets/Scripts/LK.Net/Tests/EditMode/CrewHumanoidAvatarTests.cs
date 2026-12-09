@@ -67,6 +67,19 @@ namespace LighthouseKeepers.Net.Tests
             pose.LeftPose=1;avatar.ApplyPose(pose,1f/60);
             Assert.Greater(Quaternion.Angle(open,avatar.Joint("LeftIndexIntermediate").rotation),45);
         }
+        [Test] public void RemoteGripPointsUntilTheIndexTriggerIsSqueezed()
+        {
+            var pose=Pose();avatar.ApplyPose(pose,1f/60);
+            var index=avatar.Joint("LeftIndexIntermediate").localRotation;
+            var thumb=avatar.Joint("LeftThumbProximal").localRotation;
+            var middle=avatar.Joint("LeftMiddleIntermediate").localRotation;
+            pose.LeftGrip=1;avatar.ApplyPose(pose,1f/60);
+            Assert.Less(Quaternion.Angle(index,avatar.Joint("LeftIndexIntermediate").localRotation),.01f);
+            Assert.Less(Quaternion.Angle(thumb,avatar.Joint("LeftThumbProximal").localRotation),.01f);
+            Assert.Greater(Quaternion.Angle(middle,avatar.Joint("LeftMiddleIntermediate").localRotation),30);
+            pose.LeftTrigger=1;avatar.ApplyPose(pose,1f/60);
+            Assert.Greater(Quaternion.Angle(index,avatar.Joint("LeftIndexIntermediate").localRotation),45);
+        }
         [Test] public void AStaticStepRaisesTheBootsEvenWhenALowerFloorExistsUnderIt()
         {
             avatar.ApplyPose(Pose(),1f/60);

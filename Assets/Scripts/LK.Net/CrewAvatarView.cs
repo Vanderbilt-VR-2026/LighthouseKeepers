@@ -24,6 +24,7 @@ namespace LighthouseKeepers.Net
         Camera observer;
         float nextName;
         bool bodyPlaced;
+        CrewBodyClearance clearance;
         CrewAvatarModel customModel;
         CrewAvatarRole role;
         int appearanceActor;
@@ -117,7 +118,8 @@ namespace LighthouseKeepers.Net
                 possession=Mathf.MoveTowards(possession,down?1-progress:0,Time.unscaledDeltaTime*.65f);
                 lift=Mathf.MoveTowards(lift,down?maximum*(1-progress):0,Time.unscaledDeltaTime*(recoverySession?recoverySession.PossessionRiseSpeed:.1f)*(down?1:1.8f));
                 lift=Mathf.Min(lift,maximum);customModel.FullBody.Possession=possession;customModel.FullBody.VisualLift=lift;
-                customModel.FullBody.ApplyPose(pose,Time.unscaledDeltaTime);
+                clearance??=new CrewBodyClearance();
+                customModel.FullBody.ApplyPose(clearance.Constrain(pose),Time.unscaledDeltaTime);
             }
             else ApplyModularPose(pose);
             LeftPoseChanged.Invoke(pose.LeftPose,pose.LeftGrip,pose.LeftTrigger);
@@ -146,6 +148,6 @@ namespace LighthouseKeepers.Net
             trackedLeft.SetPositionAndRotation(pose.Left,pose.LeftRotation); trackedRight.SetPositionAndRotation(pose.Right,pose.RightRotation);
             bodyPlaced = true;
         }
-        void OnDestroy() { if (fallback) Destroy(fallback); }
+        void OnDestroy() { clearance?.Dispose();if (fallback) Destroy(fallback); }
     }
 }

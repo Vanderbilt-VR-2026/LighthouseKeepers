@@ -52,7 +52,8 @@ namespace LighthouseKeepers.WatchDemo
         }
         public Transform Target(KeeperStep step)
         {
-            if(step==KeeperStep.HelpPartner)return watch.GetComponent<CrewCompanion>()?.ActorTransform;
+            if(step==KeeperStep.ManualPump)return watch.EmergencyPump?watch.EmergencyPump.Handle:null;
+            if(step==KeeperStep.HelpPartner)return watch.State.ManualPump.RecoveryNeeded&&watch.EmergencyPump?watch.EmergencyPump.Handle:watch.GetComponent<CrewCompanion>()?.ActorTransform;
             if(step>=KeeperStep.GrabWalkie&&step<=KeeperStep.LanternWick)return watch.GetComponent<ArrivalEquipment>()?.Target;
             if(step==KeeperStep.RescueF2){var recovery=watch.GetComponent<CrewRecovery>();var hand=recovery?recovery.Target(watch.State.Recovery.LessonVictim):null;if(hand)return hand.transform;}
             if(step>=KeeperStep.GatherF2&&step<=KeeperStep.AwaitRescueF2)return engine?engine.transform:null;

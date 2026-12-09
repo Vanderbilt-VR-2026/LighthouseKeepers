@@ -48,14 +48,15 @@ public static class QuestQualityLighting
     static void ApplyLanternRooms(Light[] lights)
     {
         // Repeatable one-fixture bake, using the same five runtime service-lamp mounts.
-        // No ambient/window/beacon fill: portable lanterns light the player's working area.
+        // The House retains its accepted bake. Tower rooms use the same warm practical
+        // intensity with room-scale range: real baked bounce, not a roaming floor hotspot.
         var used=new HashSet<int>();
         foreach(var l in lights.OrderBy(x=>EnvironmentLightingBake.PathOf(x.transform),StringComparer.Ordinal)){
             if(l.name.Contains("beacon")||l.name=="Powered lantern light"){l.enabled=false;continue;}
             if(l.name=="Baked cold window spill"){l.enabled=false;l.intensity=0;continue;}
             bool room=l.name.StartsWith("Mains fixture");int floor=LighthouseKeepers.WatchDemo.LanternRoomLighting.Room(l.transform.position);
             l.enabled=room&&used.Add(floor);
-            if(l.enabled){l.transform.position=LighthouseKeepers.WatchDemo.LanternRoomLighting.RoomLights[floor];l.intensity=floor==0?1.5f:.30f;l.range=floor==0?3.1f:.85f;l.color=new Color(1,.64f,.32f);}
+            if(l.enabled){l.transform.position=LighthouseKeepers.WatchDemo.LanternRoomLighting.RoomLights[floor];l.intensity=1.5f;l.range=floor==0?3.1f:6f;l.color=new Color(1,.64f,.32f);}
             EditorUtility.SetDirty(l);PrefabUtility.RecordPrefabInstancePropertyModifications(l);PrefabUtility.RecordPrefabInstancePropertyModifications(l.transform);
         }
         RenderSettings.ambientIntensity=0;RenderSettings.reflectionIntensity=.025f;RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.0002f,.00025f,.0003f);

@@ -31,7 +31,7 @@ namespace LighthouseKeepers.Net.Tests
             Call(guest,"HoldBriefing",false);Assert.True((bool)Get(guest,"BriefingHeld"));
             Call(host,"HoldBriefing",false);Call(host,"Tick",1d);Assert.AreEqual(1d,Get(host,"Elapsed"));
         }
-        [Test]public void ArtExistsAndControlsKeepTheExactNativeDiagram()
-        {var root=new GameObject("Arrival test",typeof(RectTransform));try{var b=CrewBriefing.Create(root.transform,()=>{});b.Open();var art=b.transform.Find("Duty illustration").GetComponent<RawImage>();Assert.True(art.enabled);Assert.NotNull(art.texture);b.Advance();Assert.True(art.enabled);Assert.NotNull(art.texture);b.Advance();Assert.False(art.enabled);Assert.True(b.GetComponentInChildren<BriefingIllustration>().enabled);}finally{Object.DestroyImmediate(root);}}
+        [Test]public void ArrivalArtRemainsAndControlsUseReadableCards()
+        {var root=new GameObject("Arrival test",typeof(RectTransform));try{var b=CrewBriefing.Create(root.transform,()=>{});b.Open();var art=b.transform.Find("Duty illustration").GetComponent<RawImage>();Assert.True(art.enabled);Assert.NotNull(art.texture);b.Advance();Assert.True(art.enabled);Assert.NotNull(art.texture);b.Advance();Assert.False(art.enabled);Assert.False(b.GetComponentInChildren<BriefingIllustration>().enabled);Assert.True(b.transform.Find("Large controller cards").gameObject.activeSelf);}finally{Object.DestroyImmediate(root);}}
     }
 }

@@ -29,7 +29,7 @@ namespace LighthouseKeepers.WatchDemo {
    if(!navigation.SampleFloor(tuning.start,out var start)){navigation.Dispose();navigation=null;return false;}
    actor=new GameObject("Owen — scripted keeper");actor.transform.position=start;
    agent=actor.AddComponent<NavMeshAgent>();agent.height=1.8f;agent.radius=.2f;agent.speed=tuning.walkSpeed;agent.acceleration=6;agent.angularSpeed=160;agent.stoppingDistance=tuning.arriveDistance;agent.autoBraking=true;
-   var prefab=Resources.Load<GameObject>("PF_CompanionKeeper");if(!prefab){Retire();return false;}
+   var prefab=Resources.Load<GameObject>(Duty==CrewDuty.Machinist?"PF_HarborMachinist":"PF_CompanionKeeper");if(!prefab){Retire();return false;}
    model=Instantiate(prefab,actor.transform).GetComponent<CrewAvatarModel>();if(!model||!model.PrepareVisualOnly(out _)){Retire();return false;}
    nameRoot=new GameObject("Owen cloth name patch").transform;nameRoot.SetParent(actor.transform,false);
    nameTag=new GameObject("Keeper name").AddComponent<TextMeshPro>();nameTag.transform.SetParent(nameRoot,false);nameTag.rectTransform.sizeDelta=new Vector2(.13f,.045f);nameTag.fontSize=.38f;nameTag.textWrappingMode=TextWrappingModes.NoWrap;nameTag.alignment=TextAlignmentOptions.Center;nameTag.color=new Color(.8f,.74f,.56f);nameTag.text=KeeperStrings.Get("companion.name");
@@ -38,7 +38,7 @@ namespace LighthouseKeepers.WatchDemo {
    parts.Part("Owen radio aerial",radioProp.transform,new Vector3(-.02f,.12f,0),new Vector3(.008f,.12f,.008f),parts.Dark);
    PrepareStationWork();valve=FindAnyObjectByType<WatchPressureValve>();command=CompanionCommand.Work;readFor=still=0;hasGoal=holding=false;lastPosition=start;night=watch.State.Day;watch.State.SetScriptedPartner(true);return true;
   }
-  void Release(){StopStationWork();holding=false;if(watch&&watch.State!=null&&!watch.State.ReadOnly)watch.State.Pressure?.Hold(WatchState.CompanionActor,false);if(watch&&watch.State!=null&&!watch.State.ReadOnly)watch.State.StartAssist.Hold(WatchState.CompanionActor,false);if(agent&&agent.isOnNavMesh)agent.ResetPath();}
+  void Release(){if(watch&&watch.State!=null)watch.State.ManualPump.Release(WatchState.CompanionActor);pumping=false;StopStationWork();holding=false;if(watch&&watch.State!=null&&!watch.State.ReadOnly)watch.State.Pressure?.Hold(WatchState.CompanionActor,false);if(watch&&watch.State!=null&&!watch.State.ReadOnly)watch.State.StartAssist.Hold(WatchState.CompanionActor,false);if(agent&&agent.isOnNavMesh)agent.ResetPath();}
   void Retire(){Release();if(watch&&watch.State!=null&&!watch.State.ReadOnly)watch.State.SetScriptedPartner(false);DestroyVisual();}
   void DestroyVisual(){if(actor){actor.SetActive(false);Destroy(actor);}navigation?.Dispose();navigation=null;actor=null;agent=null;learnedCode="";hasGoal=false;}
   bool FloorPoint(Vector3 near,out Vector3 floor){
@@ -64,6 +64,7 @@ namespace LighthouseKeepers.WatchDemo {
    }
    return hasGoal&&!agent.pathPending&&Vector3.Distance(Position,goal)<=tuning.arriveDistance+.1f;
   }
+  void ReleaseWorkForRest(){if(holding||pumping||WorkingStep!=KeeperStep.None){Release();}}
   void RouteBlocked(){
    // Closed lesson gates, a player or a dropped tool are temporary obstacles, not a WAIT order.
    Release();hasGoal=false;still=0;nextPath=Time.time+Mathf.Max(.5f,tuning.repathSeconds);statusKey="companion.blocked";
@@ -100,11 +101,15 @@ namespace LighthouseKeepers.WatchDemo {
     }
     CheckRoute();return;
    }
+   if(watch.Bunks&&watch.Bunks.SoloWaiting){
+    ReleaseWorkForRest();MoveTo(watch.Bunks.CompanionStanding);statusKey="companion.wait";CheckRoute();return;
+   }
    if(command==CompanionCommand.Wait){Release();if(statusKey!="companion.blocked")statusKey="companion.wait";return;}
    if((s.Day>1||s.Survival)&&!dutyExplained&&!s.Recovery.LessonActive&&!s.Recovery.AnyDown){dutyExplained=true;Report(KeeperStrings.Get(s.Survival&&s.Day==1?(Duty==CrewDuty.Machinist?"companion.firstPipeWorker":"companion.firstPipeHolder"):Duty==CrewDuty.Machinist?"companion.dutyMachinist":"companion.dutyLightkeeper"));}
    bool support=command==CompanionCommand.Work||command==CompanionCommand.Help;
    // The initial pipe instruction is obsolete as soon as the joint is fixed.
    if(s.Survival&&s.Day==1&&s.Repaired&&!firstPipeMessageCleared){firstPipeMessageCleared=true;reportUntil=radioPoseUntil=0;var voice=FindAnyObjectByType<HarborRadio>();if(voice)voice.ClearSilentLine(KeeperStrings.Get("companion.name"));}
+   if(support&&WorkEmergencyPump()){CheckRoute();return;}
    if(support&&AssistEngine()){CheckRoute();return;}
    if(support&&WorkStation()){CheckRoute();return;}
    if(support&&s.Pressure?.CrewRequired==true&&!s.Repaired&&valve&&(watch.CurrentInstruction==KeeperStep.TightenBolt||Vector3.Distance(head.position,valve.transform.position)<3)){
@@ -115,8 +120,8 @@ namespace LighthouseKeepers.WatchDemo {
    }else{
     if(holding)Release();
     if(support&&s.HasRadioRelay&&(s.Repaired||wantsCode)&&learnedCode.Length==0&&CodeSource.Active){
-     statusKey="companion.codeGoing";var paper=CodeSource.Active.transform;var target=paper.position-paper.forward*.85f;
-     if(MoveTo(target)&&Vector3.Distance(Position+Vector3.up,paper.position)<tuning.reach){agent.ResetPath();readFor+=Time.deltaTime;if(readFor>=tuning.readSeconds){learnedCode=CodeSource.CodeText(s.Radio);readFor=0;hasGoal=false;nextPath=0;if(wantsCode){wantsCode=false;Report(learnedCode);}}}
+     statusKey="companion.codeGoing";var paper=CodeSource.Active.transform;var target=CodeSource.Active.ReaderPosition;
+     if(MoveTo(target)&&Vector3.Distance(Position+Vector3.up,paper.position)<tuning.reach){agent.ResetPath();readFor+=Time.deltaTime;if(readFor>=tuning.readSeconds){learnedCode=CodeSource.CodeText(s.Radio);CodeSource.Active.CompanionReceipt();readFor=0;hasGoal=false;nextPath=0;if(wantsCode){wantsCode=false;Report(learnedCode);}}}
     }else{
      readFor=0;statusKey=learnedCode.Length>0?"companion.code":"companion.follow";
      var forward=Vector3.ProjectOnPlane(head.forward,Vector3.up).normalized;var offset=-forward*tuning.followDistance+Vector3.Cross(Vector3.up,forward)*.55f;
@@ -137,6 +142,7 @@ namespace LighthouseKeepers.WatchDemo {
    float swing=Mathf.Sin(Time.time*5)*Mathf.Clamp01(agent.velocity.magnitude)*.10f;
    var left=Position+Vector3.up*.81f-right*.28f+forward*(.06f+swing);var r=Position+Vector3.up*.81f+right*.28f+forward*(.06f-swing);
    var handRotation=rotation;
+   if(readFor>0&&CodeSource.Active)r=CodeSource.Active.EnterPosition+Vector3.up*.025f;
    if(Time.unscaledTime<radioPoseUntil)r=Position+Vector3.up*1.57f+right*.21f+forward*.16f;
    if(working){
     r=workHand;
@@ -148,6 +154,8 @@ namespace LighthouseKeepers.WatchDemo {
      handRotation=wrenchRotation;r=workWrench.transform.TransformPoint(new Vector3(0,-.14f,0));left=Position+Vector3.up*1.15f-right*.24f+forward*.27f;
     }else if(workStep==KeeperStep.Fuel){
      r=workEngine.FuelCan.Grab.attachTransform.position;handRotation=workEngine.FuelCan.Grab.attachTransform.rotation;
+    }else if(workStep==KeeperStep.ManualPump){
+     r=watch.EmergencyPump.Handle.position;handRotation=watch.EmergencyPump.Handle.rotation;left=Position+Vector3.up*1.15f-right*.24f+forward*.27f;
     }else if(workStep==KeeperStep.KeepLight){
      r=workBeacon.Wheel.transform.TransformPoint(Quaternion.Euler(0,0,-135+watch.State.Beacon.Alignment*270)*new Vector3(.20f,0,.035f));
     }else if(workStep!=KeeperStep.Fuel&&workStep!=KeeperStep.Starter&&workStep!=KeeperStep.HoldStarterAssist){

@@ -160,6 +160,8 @@ namespace LighthouseKeepers.Net
         void Update()
         {
             if(detached||!channel||!channel.Connected)return;
+            if(channel.IsHost&&watch is ICoopDoorView doorView&&poses)
+                foreach(var p in channel.Runner.ActivePlayers)if(poses.Sample(p.RawEncoded,out var dp))doorView.DoorContact(p.RawEncoded,dp.Head,dp.Left,dp.Right);
             if(channel.IsHost&&watch is ICoopBriefingView briefing)briefing.HoldBriefing(arrival.Hold(ArrivalPlayers,Ready));
             if(channel.IsHost&&PressureView!=null){var tool=watch.Target(CoopAction.WrenchClutch,0);var lease=tool?tool.GetComponent<FusionGrabBinding>():null;PressureView.PressureWorker(lease&&props.HasFreshLease(lease.Owner,lease.Id)?lease.Owner:0);}
             if(channel.IsHost&&revision!=watch.Revision)
@@ -240,9 +242,23 @@ namespace LighthouseKeepers.Net
                 }
                 if(recovery.KeeperDown(actor)&&c.action!=CoopAction.Retry&&c.action!=CoopAction.StatusRequest)return -1;
             }
+            if(c.action==CoopAction.SwingDoor) {
+                if(c.value!=(int)c.value||c.value<0||c.value>5||!(watch is ICoopDoorView doors))return -1;
+                int door=(int)c.value/2;
+                if(!c.pressed)return doors.DoorCommand(actor,door,Vector3.zero,false)?1:-1;
+                if(!poses.Sample(actor,out var dp))return -1;
+                return doors.DoorCommand(actor,door,(int)c.value%2==0?dp.Left:dp.Right,true)?1:-1;
+            }
             if(c.action==CoopAction.KeeperBreath)return c.value==0&&poses.Sample(actor,out _)&&(watch as ICoopBreathView)?.BreathCommand(actor,c.pressed)==true?1:-1;
             if(c.action==CoopAction.Bed)
             {
+                if(watch is ICoopBunkView bunk) {
+                    if(c.value==2&&!c.pressed){beds.Remove(actor);UpdateStatus();return 1;}
+                    if(c.value!=0&&c.value!=1||!c.pressed||!poses.Sample(actor,out var hands)||!bunk.BunkReach((int)c.value,hands.Head,hands.Left,hands.Right))return -1;
+                    if(!watch.CanSleep)return watch.ApplyCommand(CoopAction.Bed,0,false);
+                    if(!beds.Occupy(actor,(int)c.value,true))return -1;
+                    UpdateStatus();TryBed();return 1;
+                }
                 if(!poses.Sample(actor,out var pose)||Vector3.Distance(pose.Head,watch.BedPosition)>=1.8f)return -1;
                 if(!watch.CanSleep)return watch.ApplyCommand(CoopAction.Bed,0,false);
                 beds.Add(actor,true);UpdateStatus();TryBed();return 1;
@@ -250,10 +266,16 @@ namespace LighthouseKeepers.Net
             if(c.action==CoopAction.StatusRequest){if(c.value!=0||!poses.Sample(actor,out _))return -1;return watch.ApplyCommand(c.action,0,false);}
             if(c.action==CoopAction.Retry||c.action==CoopAction.Replay)return watch.ApplyCommand(c.action,c.value,c.pressed);
             if(c.action==CoopAction.HandheldRadio&&!c.pressed)return c.value==(int)c.value&&ConnectedView?.RadioCommand(actor,(int)c.value,false)==true?1:-1;
+            if(c.action==CoopAction.ManualPump&&!c.pressed)return (c.value==0||c.value==1)&&(watch as ICoopManualPumpView)?.ManualPumpCommand(actor,Vector3.zero,false)==true?1:-1;
             if(c.action==CoopAction.EngineAssist&&!c.pressed)return (watch as ICoopEngineAssistView)?.EngineAssistCommand(actor,false)==true?1:-1;
             if(c.action==CoopAction.PressureValve&&!c.pressed)return PressureView?.PressureCommand(actor,false)==true?1:-1;
             var target=watch.Target(c.action,c.value);if(!target)return -1;
             if(!poses.NearHand(actor,target.transform.position,c.action==CoopAction.Microphone?1.2f:.85f))return -1;
+            if(c.action==CoopAction.ManualPump){
+                if((c.value!=0&&c.value!=1)||!poses.Sample(actor,out var p))return -1;
+                var hand=c.value==0?p.Left:p.Right;
+                return (watch as ICoopManualPumpView)?.ManualPumpCommand(actor,hand,c.pressed)==true?1:-1;
+            }
             if(c.action==CoopAction.EngineAssist)return c.value==0&&(watch as ICoopEngineAssistView)?.EngineAssistCommand(actor,c.pressed)==true?1:-1;
             if(c.action==CoopAction.PressureValve)return c.value==0&&PressureView?.PressureCommand(actor,c.pressed)==true?1:-1;
             if(c.action==CoopAction.Starter||c.action==CoopAction.Microphone||c.action==CoopAction.WrenchClutch||c.action==CoopAction.HandheldRadio||c.action==CoopAction.FlareFire||c.action==CoopAction.LanternWick)
@@ -282,16 +304,20 @@ namespace LighthouseKeepers.Net
         }
         void UpdateStatus()
         {
+            if(channel&&channel.IsHost&&watch.CanSleep&&watch is ICoopBunkView) {
+                foreach(var p in channel.Runner.ActivePlayers)if(beds.Contains(p.RawEncoded)&&(!poses.Sample(p.RawEncoded,out var pose)||Vector3.Distance(pose.Head,watch.BedPosition)>=2.1f))beds.Remove(p.RawEncoded);
+            }
             watch.CrewStatus(beds.Count,crew.Players.Count,notice);
             if(watch is ICoopBedPresentation lamps&&channel&&channel.Runner)
             {
+                if(watch is ICoopBunkView bunk){int a=beds.ActorAt(0),b=beds.ActorAt(1);bunk.SetBunkOccupants(a,b);lamps.SetBedMask((a>0?1:0)|(b>0?2:0));return;}
                 int mask=0;foreach(var p in channel.Runner.ActivePlayers)if(beds.Contains(p.RawEncoded))mask|=p==channel.Runner.LocalPlayer?1:2;
                 lamps.SetBedMask(mask);
             }
         }
         void Left(int actor)
         {
-            (watch as ICoopEngineAssistView)?.EngineActorLeft(actor);PressureView?.PressureActorLeft(actor);ConnectedView?.RadioActorLeft(actor);
+            (watch as ICoopDoorView)?.DoorActorLeft(actor);(watch as ICoopManualPumpView)?.ManualPumpActorLeft(actor);(watch as ICoopEngineAssistView)?.EngineActorLeft(actor);PressureView?.PressureActorLeft(actor);ConnectedView?.RadioActorLeft(actor);
             nonces.Remove(actor);acknowledged.Remove(actor);commands.Remove(actor);beds.Remove(actor);lastPull.Remove(actor);rateStart.Remove(actor);rateCount.Remove(actor);
             if(micActor==actor){micActor=0;micPressed=false;}
             if(wrenchActor==actor){wrenchActor=0;wrenchPressed=false;}

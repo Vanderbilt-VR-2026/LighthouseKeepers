@@ -7,11 +7,10 @@ namespace LighthouseKeepers.WatchDemo
     public sealed class ImmersionWorld : MonoBehaviour
     {
         WatchDemoController watch;M2StationParts parts;Transform bed;
-        Light[] bunk=new Light[2];readonly List<Light> stair=new();readonly List<Light> station=new();
+        readonly List<Light> stair=new();readonly List<Light> station=new();
         readonly List<AudioSource> faultAudio=new();
         readonly List<(Light light,Renderer lens,float baseline,bool driven)> lenses=new();MaterialPropertyBlock lensBlock;
-        readonly TextMesh[] bunkLabels=new TextMesh[2];int shownBedState=-1;
-        Font chalk;Material boardEnamel;int bedMask;HarborRadio narrator;
+        Font chalk;Material boardEnamel;HarborRadio narrator;
         public HarborRadio Narrator=>narrator;
         public static ImmersionWorld Create(WatchDemoController watch,Transform head,Transform bed,TextMesh board,Transform wrench,WatchPipeRepair pipe,WatchGenerator generator,WatchRadioConsole radio,WatchBeacon beacon)
         {
@@ -19,7 +18,7 @@ namespace LighthouseKeepers.WatchDemo
             p.chalk=Resources.Load<Font>("Fonts/Kalam-Regular");
             if(watch.State.Immersion.physicalGuidance)p.Build(head,board,wrench,pipe,generator,radio,beacon);
             var cabinet=p.HouseRadio(board);
-            foreach(var l in p.GetComponentsInChildren<Light>()){var face=l.transform.parent.Find("Frosted service lamp");if(face)p.lenses.Add((l,face.GetComponent<Renderer>(),l.intensity,p.stair.Contains(l)||p.station.Contains(l)||System.Array.IndexOf(p.bunk,l)>=0));}
+            foreach(var l in p.GetComponentsInChildren<Light>()){var face=l.transform.parent.Find("Frosted service lamp");if(face)p.lenses.Add((l,face.GetComponent<Renderer>(),l.intensity,p.stair.Contains(l)||p.station.Contains(l)));}
             if(watch.State.Immersion.radioNarration)p.narrator=HarborRadio.Create(watch,head,wrench,pipe,cabinet);
             if(watch.State.Immersion.faultMist)FaultVapour.Create(watch,pipe,generator);
             if(watch.State.Immersion.atmosphere)p.gameObject.AddComponent<ImmersionAtmosphere>().Initialize(watch,head);
@@ -42,20 +41,6 @@ namespace LighthouseKeepers.WatchDemo
             board.color=new Color(.025f,.025f,.025f);board.characterSize*=.90f;
             ImmersionPipePresentation.Create(pipe,watch.State);
             BenchPlate(wrench);
-            var bedMount=M2StationParts.Root("Bunk physical fittings",transform,Vector3.zero);bedMount.SetPositionAndRotation(bed.position,bed.rotation);
-            var wood=bed.GetComponent<Renderer>().sharedMaterial;
-            bed=bedMount;
-            parts.Part("Timber bunk headboard",bed,new Vector3(0,.64f,1.06f),new Vector3(1.05f,1.05f,.07f),wood);
-            for(int i=0;i<2;i++)
-            {
-                bunk[i]=Fixture(parts,bed,new Vector3(i==0?-.35f:.35f,.95f,1.01f),i==0?"Host bunk lamp":"Guest bunk lamp");
-                bunk[i].transform.parent.localRotation=Quaternion.Euler(0,180,0);
-                var label=parts.Text("Bunk lamp keeper "+i,i==0?LighthouseKeepers.Core.PlayerStrings.Get("legacy.ImmersionWorld.6"):KeeperStrings.Get("bunk.keeperTwo"),bunk[i].transform.parent,new Vector3(0,-.13f,.04f),.0035f);bunkLabels[i]=label;
-                parts.Part("Bunk lamp name plate",label.transform,new Vector3(0,0,.007f),new Vector3(.25f,.10f,.012f),parts.Dark);
-            }
-            var bedPlate=M2StationParts.Root("Bunk rest plate",bed,new Vector3(0,.36f,-1.035f));bedPlate.localRotation=Quaternion.Euler(0,180,0);
-            parts.Part("Bunk brass plate",bedPlate,Vector3.zero,new Vector3(.64f,.17f,.02f),parts.Dark);
-            parts.Text("Bunk instructions",LighthouseKeepers.Core.PlayerStrings.Get("legacy.ImmersionWorld.7"),bedPlate,new Vector3(0,0,.012f),.0035f).color=new Color(.95f,.89f,.7f);
             for(int i=0;i<4;i++)
             {
                 var t=M2StationParts.Root("Stair fault lamp F"+(i+1),transform,Vector3.zero);
@@ -117,19 +102,10 @@ namespace LighthouseKeepers.WatchDemo
         static AudioSource Sound(Transform parent,string name,string clip,bool loop,float volume)
         {var t=M2StationParts.Root(name,parent,Vector3.zero);var s=t.gameObject.AddComponent<AudioSource>();s.playOnAwake=false;s.spatialBlend=1;s.dopplerLevel=0;s.minDistance=.5f;s.maxDistance=8;s.volume=volume;s.loop=loop;s.clip=Resources.Load<AudioClip>(clip);return s;}
         float nextCough;
-        public void SetBeds(int value)=>bedMask=value;
         void Update()
         {
             if(!watch.State.Immersion.physicalGuidance)return;
             var s=watch.State;float pulse=.28f+.10f*Mathf.Sin(Time.time*2.4f);
-            bool crew=s.Coop!=null;int bedState=bedMask+(s.Complete?4:0)+(crew?8:0);
-            for(int i=0;i<2;i++)
-            {
-                bool resting=(bedMask&(1<<i))!=0;bool enabled=i==0||crew;
-                bunk[i].intensity=enabled?(resting?.55f:s.Complete&&!s.Failed?.35f:0):0;
-                if(shownBedState!=bedState)bunkLabels[i].text=!enabled?LighthouseKeepers.Core.PlayerStrings.Get("legacy.ImmersionWorld.1"):(LighthouseKeepers.Core.PlayerStrings.Get("legacy.ImmersionWorld.2")+(i+1)+"\n"+(resting?LighthouseKeepers.Core.PlayerStrings.Get("legacy.ImmersionWorld.3"):s.Complete?LighthouseKeepers.Core.PlayerStrings.Get("legacy.ImmersionWorld.4"):LighthouseKeepers.Core.PlayerStrings.Get("legacy.ImmersionWorld.5")));
-            }
-            shownBedState=bedState;
             for(int i=0;i<stair.Count;i++)
             {bool fault=i==0?!s.Repaired:i==1?s.Power==PowerState.Off:i==3?!s.BeaconShining||!s.IsDone(WatchState.RadioStation):false;if(s.Director!=null)fault=watch.InstructionFloor(watch.CurrentInstruction)==i+1||watch.PartnerInstruction!=KeeperStep.None&&watch.InstructionFloor(watch.PartnerInstruction)==i+1;stair[i].intensity=fault?pulse:.18f;}
             for(int i=0;i<station.Count;i++)

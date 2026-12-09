@@ -1,84 +1,73 @@
-# Lighthouse Keepers
+# Lighthouse Keepers — Final Touches
 
-**Sprint 5 final submission · Meta Quest 3 · 1–2 players**
+**Cooperative survival · Meta Quest 3 · 1–2 players · v69**
 
 Keep the lighthouse running. Keep the water out. Bring the ships home.
 
-You and another keeper work across a four-floor lighthouse in a storm. Hold the valve while your partner repairs the pipe, restart the generator together, relay the radio code and turn the beacon onto a passing ship. Finish the watch, rest upstairs and see how many days your crew can survive. Playing alone? Owen takes the other duty.
+Work together across a four-floor lighthouse in a storm: brace a leaking pipe while your partner uses the wrench, restart the generator, relay a private radio code and steer the beacon onto passing ships. Rest in the bunks and take the next watch. In solo play, Owen handles the other duty.
 
 ## Download & play
 
-### [⬇ Download the Sprint 5 game — LighthouseKeepers-Sprint5.apk](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5.apk)
+### [⬇ Download Final Touches v69 — Quest APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-cleanup-v69-2026-12-08/LighthouseKeepers-FinalTouches-v69.apk)
 
-**[▶ Gameplay video · 11:50](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5-Gameplay.mp4)** · **[Release notes & SHA-256](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint5-final)** · **[Install help](Docs/INSTALL.md)**
+[Release notes](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-cleanup-v69-2026-12-08) · [SHA-256 checksum](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-cleanup-v69-2026-12-08/SHA256SUMS.txt) · [Six-step headset check](Docs/FinalTouches/Cleanup.md#six-step-headset-check) · [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152)
 
-**Use this Sprint 5 APK on both headsets.** The APK is the game; the MP4 is the walkthrough. You do not need Unity, the source ZIP or an earlier sprint build.
+**Install this same v69 APK on both Quests.** The lobby should show **LK-FINAL-TOUCHES5**; the shared protocol is **LK-Lab-Coop-v69**. Earlier builds cannot join this one. Download the `.apk`, not GitHub's source ZIP. Unity and a PC connection are not needed while playing.
 
-[![Guide a ship through the storm — actual Sprint 5 gameplay, click for the video](Docs/Media/Sprint5/ship.png)](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5-Gameplay.mp4)
-
-*Actual gameplay from the submitted video. Click the image to open/download the full walkthrough.*
-
-### Install on Quest 3
-
-1. Download **LighthouseKeepers-Sprint5.apk** above.
-2. Enable **Developer Mode** for your headset. Connect it to a computer with a USB **data** cable and accept **Allow USB debugging** inside the Quest. [First-time setup](Docs/INSTALL.md#one-time-headset-setup).
-3. Use [SideQuest](https://sidequestvr.com/setup-howto) to install the downloaded APK, or run:
+1. Enable Quest Developer Mode, connect by USB and accept USB debugging in the headset. [First-time setup](Docs/INSTALL.md#one-time-headset-setup).
+2. Install the downloaded file using your APK installer or ADB:
 
    ```sh
-   adb install -r LighthouseKeepers-Sprint5.apk
+   adb install -r LighthouseKeepers-FinalTouches-v69.apk
    ```
 
-4. On the headset, open **Library → Unknown Sources → Lighthouse Keepers**. Play standalone; no PC VR or Unity setup is needed.
+3. Open **Library → Unknown Sources → Lighthouse Keepers** on the Quest.
 
-This replaces an older Lighthouse Keepers installation. The lobby's network version must read **LK-S5-ROOMLIGHT1**.
+This updates the existing Lighthouse Keepers app. Final Touches is the current preview on this branch; the original Sprint 5 course submission remains available below.
 
-### Play together — two people
+## Start a crew
 
 | Host | Friend |
 | --- | --- |
 | Choose **PLAY → HOST / PLAY ALONE**. | Choose **PLAY → JOIN CREW**. |
-| Share the crew code shown on the board. | Enter that code and join. |
-| Choose a duty: **Lightkeeper** or **Machinist**. | Choose the other duty. |
-| Once both names appear, press **START**. | Enter the lighthouse with the host. |
+| Share the crew code shown on the board. | Enter the code and join. |
+| Choose **Lightkeeper** or **Machinist**. | Choose the other duty. |
+| Once both players appear, press **START**. | Enter the lighthouse with the host. |
 
-Both Quests need the **same APK** and an internet connection. There is no READY step. Talk to your partner, use the handheld radios between floors, and follow your own current objective—each keeper has a part of the job. [Connection help](Docs/TwoQuestSetup.md).
+Online co-op needs an internet connection. For solo, choose **HOST / PLAY ALONE → START**; Owen takes the other role. If a connection cannot be made, press **START** on the **No connection — Play offline** screen.
 
-### Play alone
+Both keepers help with repairs. The **Machinist** reads the private telegram on the House bench and relays its code over the walkie-talkie. The **Lightkeeper** enters that code at the Floor 4 radio, grips the microphone and holds trigger to transmit, then guides the arriving ship with the beacon outside on the gallery.
 
-Choose **PLAY → HOST / PLAY ALONE → START**. Owen is your partner and handles the other duty. Without internet, use **START** on **No connection — Play offline**.
+## Your first watches
 
-## Your first three watches
-
-| Day | What you learn |
+| Day | What happens |
 | --- | --- |
-| **1 · First watch** | The generator is already running. Pick up the bench wrench and repair the leaking pipe together, then follow the guide to the working radio, the beacon outside on Floor 4, and the Floor 3 bunk. Practice without a flood loss. |
-| **2 · Power failure** | Restore the generator and repair the pipe. One keeper holds START ASSIST while the other makes the timed starter pulls. Then clear the ship and guide it through. |
-| **3 onward · Full watch** | Keep all stations working, pass the code, guide the ship and rest together. Survival continues without a final day; flooding gradually increases and aiming becomes more demanding. |
+| **1 · Learn the stations** | Power is already on. Pick up the bench wrench and repair the pipe together, then follow the introduction to the radio, gallery beacon and Floor 3 bunks. This first watch gives you room to learn without a flood loss. |
+| **2 · Restore power** | Restart the generator and repair the pipe. One keeper holds **START ASSIST** while the other makes the timed starter pulls. Clear the ship and guide it through. |
+| **3 onward · Keep the watch** | Manage the stations together, relay the code and guide the ships. Further days increase flood pressure and aiming difficulty. Use the Floor 2 manual pump to buy recovery time when powered drainage is unavailable. |
 
-**Press B whenever you need your next instruction.** It tells you where to go and what to do. Reopen the full briefing with **LEFT MENU → READ THE DUTY BRIEFING**. When both keepers finish their work, **grip the bed on Floor 3** to rest. If the lighthouse floods on a later day, the log records your run and offers a restart.
+**Press B for your next objective.** Guidance tells you the floor and action, with a typing effect for new instructions. Reopen the full briefing with **LEFT MENU → READ THE DUTY BRIEFING**. Once the work is complete, grip your bunk on Floor 3; both human keepers must rest to advance.
 
-## Controls you need
+## Controls
 
 | Input | Action |
 | --- | --- |
-| **Left thumbstick** | Walk through the lighthouse. |
-| **Right thumbstick** | Snap-turn. |
-| **Side grip** | Pick up the wrench/walkie, hold the valve, use physical controls and grip the bed. Bring your hand close first. |
-| **Trigger** | Select menu buttons. While gripping the radio microphone, **hold trigger** to transmit. You do not need to speak a command. |
-| **B** | Instantly recall your objective. New instructions appear with a typing effect. |
-| **Left menu button** | Open the Watch Menu, re-read the briefing or return to the lobby. |
-| **Release the walkie** | It returns to your right-hip clip so your hands can work. Grip it again when needed. |
+| **Left stick / right stick** | Walk / snap-turn. Click the left stick for a small hop. |
+| **Side grip** | Pick up tools, hold the valve or pump, turn the wheel and grip the bunk. Bring your hand close first. |
+| **Trigger** | Select menus. While gripping the radio microphone, hold trigger to transmit; no spoken command is required. |
+| **B** | Recall the current objective immediately. |
+| **Y** | Toggle the hardhat lamp. Power changes restore automatic backup behavior. |
+| **Left menu** | Reopen the briefing, adjust settings or return to the lobby. |
 
-Powered rooms light up when the generator and lights circuit are on. Your hardhat's backup lamp turns on automatically in an outage.
+Release the walkie-talkie to return it to your right-hip clip. Powered room lights illuminate workspaces; the headlamp comes on automatically during an outage.
 
-## Built around working together
+## What Final Touches adds
 
-| Repair under pressure | Relay the code |
-| --- | --- |
-| ![Hands at the pipe pressure valve](Docs/Media/Sprint5/pipe.png) | ![Tuning the coastal radio by hand](Docs/Media/Sprint5/radio.png) |
-| One keeper holds the pressure valve; the other uses the wrench on three bolts. The leak stops and the powered pump drains the water. | One keeper reads the information; the other tunes the radio, enters the code and transmits. The beacon operator then guides the ship. |
+- **Shared recovery:** a manual pump on Floor 2, slower timed generator pulls, a private touch-to-read telegram, clearer role cards and subtle markers at stair landings.
+- **Physical tools and space:** fitted pump, wheel and microphone grips; belt-mounted walkies; hand/body-operated doors; clearer gallery glass; separate bunk berths and practical wall stores.
+- **A readable watch:** a directional beacon and beam that illuminate the ship, visible fuel droplets, a wider helmet beam, typed instructions and AETHER during calm work with music responding to pressure.
 
-Tracked hands, physical tools, a storm outside the windows and rising water connect the jobs. Shared sleep moves both keepers into the next watch. Objective recall and a repeatable briefing help the crew recover when they lose their place.
+[Full v69 changes](Docs/FinalTouches/Cleanup.md) · [Earlier finishing work](Docs/FinalTouches/FinishingPass.md)
 
 ## Team
 
@@ -90,21 +79,28 @@ Tracked hands, physical tools, a storm outside the windows and rising water conn
 | Nirvaan Nagaldinne | Sound Design & Repository |
 | Tapan Sidhwani | Pipe & Generator Mechanics |
 
-## Sprint 5 submission
+## AI disclosure
 
-| Item | Link |
-| --- | --- |
-| **Playable game** | [Sprint 5 APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5.apk) |
-| **Gameplay walkthrough** | [11:50 MP4](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5-Gameplay.mp4) |
-| Release & checksum | [sprint5-final](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint5-final) |
-| Source & review | [sprint-5](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/tree/sprint-5) · [PR #150](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/150) |
-| Issues | [Sprint 5 milestone](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/milestone/3) |
-| Features & verification | [Sprint 5 handoff](Docs/Sprint5.md) · [Build record](Docs/Verification/S5/FinalRelease/README.md) |
+AI was used extensively as a development assistant. Codex and Claude helped with gameplay implementation, XR and networking debugging, automated tests, documentation, story and UI drafts, presentation materials, and Blender scripts for models. Some earlier prototype music was AI-generated; the current AETHER and Patrick Patrikios tracks were supplied separately. [Prototype music provenance](Docs/Design/Music.md) · [Current music sources](Docs/FinalTouches/Cleanup.md#audio-provenance).
+
+The team set the creative direction, supplied references, and used Quest playtests to accept, revise or discard generated work. AI output needed correction, particularly around hand fit, clipping, lighting and instructions. Automated checks supported that process; they do not replace human playtesting or prove headset comfort, multiplayer usability or sustained performance.
+
+## Build & verification
+
+Built with Unity 6, URP, OpenXR, XR Interaction Toolkit and Photon Fusion. The host owns shared game state.
+
+The v69 APK was built from `29d18293ab18842f35cb15c0393c6961788c886a`: **48/48 focused Edit Mode checks**, **20/20 Play Mode checks**, and the unchanged Quest quality baseline **3/3** passed. Two real Unity Editor clients verified joining, role swaps, watch launch and hand-pose/headlamp state exchange. The Android build had **0 errors / 10 warnings**; built, installed and publicly downloaded APK hashes matched.
+
+These checks do not establish a complete two-headset acceptance run or sustained Quest frame times. [Evidence and remaining headset checks](Docs/Verification/FinalTouches/Cleanup/README.md). This README update changes documentation only; the downloadable game remains v69.
 
 <details>
-<summary>Earlier sprint submissions</summary>
+<summary>Course submissions, earlier footage and developer links</summary>
 
-These preserve the earlier hand-ins. Use the Sprint 5 download above for the current game.
+The graded **Sprint 5 submission** is preserved separately. Use the v69 download above for Final Touches testing; use Sprint 5 on both headsets when reproducing the course hand-in.
+
+- [Sprint 5 APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5.apk) · [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint5-final)
+- [Sprint 5 gameplay video · 11:50](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint5-final/LighthouseKeepers-Sprint5-Gameplay.mp4) — recorded before Final Touches.
+- [Sprint 5 handoff](Docs/Sprint5.md) · [Submission verification](Docs/Verification/S5/FinalRelease/README.md)
 
 | Sprint | Branch | Release / APK | PR | Milestone | Video |
 | --- | --- | --- | --- | --- | --- |
@@ -113,19 +109,6 @@ These preserve the earlier hand-ins. Use the Sprint 5 download above for the cur
 | 3 · Three-night game | [sprint-3](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/tree/sprint-3) | [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint3-final) · [APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint3-final/LighthouseKeepers-Sprint3.apk) | [#65](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/65) | [Sprint 3](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/milestone/1) | [MP4](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint3-final/LighthouseKeepers-Sprint3-Video.mp4) |
 | 4 · Co-op & physical stations | [sprint-4](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/tree/sprint-4) | [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint4-final) · [APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/sprint4-final/LighthouseKeepers-Sprint4.apk) | [#88](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/88) | [Sprint 4](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/milestone/2) | Not submitted here |
 
-[Earlier Sprint 5 preview](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/sprint5-preview-20261112) · [All releases](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases). Sprint 2 installs separately as **Lighthouse Keepers S2**; the other listed builds share **Lighthouse Keepers**.
-
-</details>
-
-<details>
-<summary>Engineering, verification and remaining work</summary>
-
-Built with Unity 6, URP, OpenXR, XR Interaction Toolkit and Photon Fusion. The host owns shared gameplay state. The published APK identifies its source commit and checksum in the release build record; both players use **LK-S5-ROOMLIGHT1 / LK-Lab-Coop-v63**.
-
-The course submission is **Survival**. The experimental Campaign stays marked WIP under Settings. The poster's cinematic capture tools are Editor-only and do not change Quest visuals. The screenshots above come directly from the submitted gameplay video.
-
-The existing gameplay checks include staged two-Editor transport, 11/11 final focused Play Mode tests and 727/732 full Edit Mode tests, with the same five pre-existing failures. The unchanged Quest quality tests pass 3/3. A fresh two-person headset acceptance run and sustained performance measurements remain tracked; the video is not evidence that those checks all passed. [Verification and known limits](Docs/Verification/S5/FinalRelease/README.md).
-
-[Developer setup](Docs/DEVELOPMENT.md) · [Survival guide](Docs/SurvivalDemo.md) · [Issue #142: headset checks](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/issues/142). Main changes through teammate review and merge of [PR #150](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/150).
+[Developer setup](Docs/DEVELOPMENT.md) · [Saved experiment and recovery instructions](Docs/Archives/Branches-2026-12-08.md) · [All releases](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases)
 
 </details>

@@ -7,7 +7,7 @@ using LighthouseKeepers.Flood;
 using LighthouseKeepers.Core;
 namespace LighthouseKeepers.WatchDemo
 {
-    public sealed partial class WatchDemoController : MonoBehaviour, LighthouseKeepers.Lobby.ICoopWatchView, LighthouseKeepers.Lobby.ICoopBedPresentation, LighthouseKeepers.Lobby.ICoopPressureView, LighthouseKeepers.Lobby.ICoopRadioView, LighthouseKeepers.Lobby.ICoopEngineAssistView
+    public sealed partial class WatchDemoController : MonoBehaviour, LighthouseKeepers.Lobby.ICoopWatchView, LighthouseKeepers.Lobby.ICoopBedPresentation, LighthouseKeepers.Lobby.ICoopBunkView, LighthouseKeepers.Lobby.ICoopPressureView, LighthouseKeepers.Lobby.ICoopRadioView, LighthouseKeepers.Lobby.ICoopEngineAssistView
     {
         [SerializeField] FloodController flood;
         [SerializeField] Transform head,repairPoint,bed,wrenchVisual;
@@ -53,17 +53,22 @@ namespace LighthouseKeepers.WatchDemo
         ImmersionLogbook logbook;
         public bool LocalWrenchHeld=>wrench.isSelected;
         public bool Sleeping=>sleeping;
+        public KeeperBunks Bunks {get;private set;}
+        int lowerBunkActor,upperBunkActor;
+        public bool BunkReach(int berth,Vector3 eyes,Vector3 left,Vector3 right)=>Bunks&&Bunks.CanReach(berth,eyes,left,right);
+        public void SetBunkOccupants(int lower,int upper){lowerBunkActor=lower;upperBunkActor=upper;if(Bunks)Bunks.SetOccupants(lower,upper);}
+
         bool shownWatchHeld;
         double ChalkSeconds=>state.Elapsed+state.WatchGateElapsed;
         public bool WrenchHeld=>wrench.isSelected||coop?.RemoteHeld(wrench)==true;
-        public void SetBedMask(int value){if(value!=bedMask&&value!=0)GetComponent<WorldAudioGaps>()?.BunkChanged();bedMask=value;if(immersionWorld)immersionWorld.SetBeds(value);}
+        public void SetBedMask(int value){if(value!=bedMask&&value!=0)GetComponent<WorldAudioGaps>()?.BunkChanged();bedMask=value;if(value==0){lowerBunkActor=upperBunkActor=0;if(Bunks)Bunks.ResetRequest();}}
 
         public Component Owner=>this;
         public void SetNetworkMode(bool practice,bool replica){state.SetNetworkRehearsal(practice);state.SetRemoteReplica(replica);}
         public string CaptureState()
         {
             var value=state.Capture(flood.Height);value.revision=Revision;value.sleeping=sleeping;value.fade=currentFade;
-            value.beds=crewBeds;value.keepers=crewKeepers;value.notice=crewNotice;value.sleepDay=sleepDay;value.bedMask=bedMask;if(immersionWorld&&immersionWorld.Narrator)immersionWorld.Narrator.Capture(value);if(adaptiveMusic)adaptiveMusic.Capture(value);return JsonUtility.ToJson(value);
+            value.beds=crewBeds;value.keepers=crewKeepers;value.notice=crewNotice;value.sleepDay=sleepDay;value.bedMask=bedMask;value.doorSea=Doors?Doors.Door(0).State.Angle:0;value.doorTower=Doors?Doors.Door(1).State.Angle:-90;value.doorGallery=Doors?Doors.Door(2).State.Angle:0;value.lowerBunkActor=lowerBunkActor;value.upperBunkActor=upperBunkActor;if(immersionWorld&&immersionWorld.Narrator)immersionWorld.Narrator.Capture(value);if(adaptiveMusic)adaptiveMusic.Capture(value);return JsonUtility.ToJson(value);
         }
         public bool ApplyState(string json)=>ApplyHostSnapshot(JsonUtility.FromJson<WatchSnapshot>(json));
         public string DescribeState()=>$"day={state.Day} elapsed={state.Elapsed:F2} water={flood.Height:F4} power={state.Power} tasks={state.CompletedTasks}";
@@ -97,6 +102,8 @@ namespace LighthouseKeepers.WatchDemo
             {
                 if(state.Immersion.physicalGuidance){clock.gameObject.SetActive(false);bedPrompt.gameObject.SetActive(false);repairPrompt.gameObject.SetActive(false);}
                 BunkPlacement.Apply(bed);
+                Bunks=KeeperBunks.Create(this,bed,head);
+                LighthouseRoomDetails.Create(this);
                 immersionWorld=ImmersionWorld.Create(this,head,bed,board,wrench.transform,pipeRepair,generator,radio,beacon);
                 if(state.Immersion.logbook)logbook=ImmersionLogbook.Create(head,transform);
             }
@@ -120,14 +127,14 @@ namespace LighthouseKeepers.WatchDemo
             WorldLabelRaster.Create(this);
             PracticalAtmosphere.Create(this);
             LanternRoomLighting.Create(this,head);
-            WorldWaterPresentation.Create(this);
+            WorldWaterPresentation.Create(this);CoastalIntake.Create(this);Doors=KeeperDoors.Create(this,head);
             HeavyStormRain.Create(this);
             // Exterior sea/coast comes from Eli's StormSeascape; no second coastline.
             StoryDressing.Create(this);
             if(!state.Survival)KettleStoryPapers.Create(this);
             WorldAudioGaps.Create(this);
             IslandSafety.Create(this);
-            GeneratorIdentity.Create();
+            GeneratorIdentity.Create();manualPump=ManualBilgePump.Create(this);ObjectiveRouteMarkers.Create(this,head);
             if(!state.Survival){SabotagePresentation.Create(this);DrownedAppearance.Create(this);}
             ConnectedMachinePresentation.Create(this);
             CrewCompanion.Create(this,head);CrewRecovery.Create(this);NightmareScene.Create(this);if(!state.Survival){PossessionLesson.Create(this);RadioAuthentication.Create(this);}recoveryView=GetComponent<CrewRecovery>();
@@ -190,12 +197,13 @@ namespace LighthouseKeepers.WatchDemo
                 if(state.Immersion&&state.Immersion.logbook)SetFade(Mathf.MoveTowards(currentFade,1,Time.deltaTime));
                 else if(trigger&&!previousTrigger&&(!menu||!menu.IsOpen))RetryDay();
             }
-            else if((state.Complete||state.Immersion)&&nearBed&&grip&&!previousGrip&&(!menu||!menu.IsOpen))TrySleep();
+            else if(!Bunks&&(state.Complete||state.Immersion)&&nearBed&&grip&&!previousGrip&&(!menu||!menu.IsOpen))TrySleep();
             // Original Day 1 net rise/drain remains unchanged. Outage disables pumping.
             if(!state.Failed)
             {
                 flood.Paused=state.Recovery.LessonActive||state.Repaired&&(!state.Survival||state.HasPower(PowerCircuit.Pump))||!watchRunning;
                 flood.RiseSpeed=(state.Survival&&state.Repaired?SurvivalTuning.Current.repairedSeepPerSecond:(state.HasPower(PowerCircuit.Pump)?poweredLeakRiseMPerSecond:unpoweredLeakRiseMPerSecond)*state.LeakStrength)*state.FloodRiseMultiplier;
+                if(!state.Repaired&&state.Day>1)flood.RiseSpeed*=StormSurgeModel.InletPressure(state.Elapsed,FinalTouchesTuning.Current);
                 if(state.Repaired && state.HasPower(PowerCircuit.Pump))
                     flood.SetHeight(Mathf.MoveTowards(flood.Height,flood.MinimumHeight,Time.deltaTime*repairedDrainMPerSecond));
             }
@@ -211,16 +219,27 @@ namespace LighthouseKeepers.WatchDemo
             if(state.ReadOnly||sleeping||!state.ReplayFromDayOne())return false;
             BeginWatch();if(menu)menu.Close();return true;
         }
-        public bool TrySleep()
+        public bool TrySleep()=>TrySleepAt(Bunks&&Bunks.Occupant(0)!=0?1:0);
+        public void CancelBunkRest()
         {
+            if(coop!=null)coop.Send(LighthouseKeepers.Lobby.CoopAction.Bed,2,false);
+            else {if(Bunks)Bunks.ResetRequest();SetBunkOccupants(0,0);SetBedMask(0);}
+        }
+        public bool TrySleepAt(int berth)
+        {
+            if(berth<0||berth>1||!Bunks&&berth!=0)return false;
+            int me=Mathf.Max(1,(coop as LighthouseKeepers.Lobby.ICoopKeeperLocations)?.LocalActor??0);
+            if(Bunks&&Bunks.Occupant(berth)==me&&!sleeping){CancelBunkRest();return true;}
+            if(Bunks&&Bunks.Occupant(berth)!=0)return false;
             if(state.Immersion&&!CanSleep&&!state.Failed&&!sleeping&&(!menu||!menu.IsOpen)&&Vector3.Distance(head.position,BedPosition)<1.8f)
             {
-                if(coop!=null)coop.Send(LighthouseKeepers.Lobby.CoopAction.Bed);
+                if(coop!=null)coop.Send(LighthouseKeepers.Lobby.CoopAction.Bed,berth,true);
                 else if(immersionWorld&&immersionWorld.Narrator)immersionWorld.Narrator.EarlyBed();
                 return false;
             }
-            if(coop!=null)return CanSleep&&(!menu||!menu.IsOpen)&&Vector3.Distance(head.position,BedPosition)<1.8f&&coop.Send(LighthouseKeepers.Lobby.CoopAction.Bed);
-            if(state.ReadOnly||sleeping||(menu&&menu.IsOpen)||!state.Complete||!state.HasNextDay||Vector3.Distance(head.position,bed.position+Vector3.up*1.3f)>=1.8f)return false;
+            if(coop!=null)return CanSleep&&(!menu||!menu.IsOpen)&&Vector3.Distance(head.position,BedPosition)<1.8f&&coop.Send(LighthouseKeepers.Lobby.CoopAction.Bed,berth,true);
+            if(state.ReadOnly||sleeping||(menu&&menu.IsOpen)||!state.Complete||!state.HasNextDay||Vector3.Distance(head.position,BedPosition)>=1.8f)return false;
+            if(Bunks){Bunks.RequestSolo(berth);return true;}
             SetBedMask(1);StartCoroutine(Sleep());return true;
         }
         public bool ApplyHostSnapshot(WatchSnapshot snapshot)
@@ -231,7 +250,8 @@ namespace LighthouseKeepers.WatchDemo
             if(engineControls&&!state.RemoteReplica)engineControls.ResetProps();
             if(beaconStation&&!state.RemoteReplica)beaconStation.ResetProps();if(pipeRepair)pipeRepair.ResetView();if(radio)radio.ResetReplicaInteraction();whoosh.Play();if(menu)menu.Close();}
             if(adaptiveMusic)adaptiveMusic.Apply(snapshot);
-            SetBedMask(snapshot.bedMask);if(immersionWorld&&immersionWorld.Narrator)immersionWorld.Narrator.Apply(snapshot);
+            if(Doors){Doors.Door(0).State.Apply(snapshot.doorSea);Doors.Door(1).State.Apply(snapshot.doorTower);Doors.Door(2).State.Apply(snapshot.doorGallery);}
+            SetBunkOccupants(snapshot.lowerBunkActor,snapshot.upperBunkActor);SetBedMask(snapshot.bedMask);if(immersionWorld&&immersionWorld.Narrator)immersionWorld.Narrator.Apply(snapshot);
             sleeping=snapshot.sleeping;sleepDay=snapshot.sleepDay;replicaFadeTarget=snapshot.fade;
             if(s4Presentation)s4Presentation.Night(sleeping,sleepDay,snapshot.fade);
             if(logbook)logbook.Night(sleeping,sleepDay,snapshot.fade);

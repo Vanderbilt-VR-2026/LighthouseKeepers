@@ -1,0 +1,14 @@
+# Final Touches v66 — eight-step headset check
+
+Install the same **LK-FINAL-TOUCHES3 / LK-Lab-Coop-v66** APK on both Quests. Use the normal Survival entry, with one Lightkeeper and one Machinist. The APK installation does not launch the game.
+
+1. **Crew and tools.** Join the same crew. Confirm the partner is named Keeper or Machinist, wears the matching navy uniform and has a hardhat. Pick up the walkie in each hand, look at finger/case contact and return it to the right-hip clip. Check that your watch and wrench still work.
+2. **Door hands and body.** At the House sea door, grip the brass handle and swing it open. Release, regrip and close it. Push it with an open palm and by walking into it from either side. Repeat while your partner watches; take turns holding it. It should not jump or be controllable from across the room.
+3. **Glass and sound.** Go to Floor 4. See the sea/ship through the windows. Open the framed glass door to the gallery, step outside, return and close it. Wind/rain and ship sound should become clearer through the opening, then muffled behind the closed glass. Talk on either side of the door; try the walkie too.
+4. **Stairs and bodies.** Follow each other from Floor 1 to Floor 4 and back. Stop on stair corners, crouch below beams and approach walls. Observe the partner's boots, knees, helmet and hands. Report the exact floor/turn and direction of any remaining clipping or sudden pose jump. Your own camera must not be moved by the avatar.
+5. **Telegram.** On the House bench, the Machinist touches the paper/ENTER with an open hand, then a fist. The complete code appears. The Keeper repeats the touch and must not see it. Relay it over the walkie and complete the Floor 4 radio normally.
+6. **Power and recovery.** On Day 2, check that both helmet lenses light during the outage and turn off after restart. Take turns at START ASSIST and the timed pull. Let water rise enough to use the Floor 2 manual pump; check complete down/up strokes, recovery and return to your normal job.
+7. **Sea and intake.** During a later high-water watch, look outside at the low apron and the pipe into the sea. Water should rise smoothly; wave movement must not suddenly accelerate. Return inside and confirm the interior flood and manual pump remain readable and playable.
+8. **Shared rest and solo.** Finish the watch, go to Floor 3 and grip different bunk berths. One person alone must not advance the day; walking away cancels that vote. Both ready advances together. In a separate solo run, Owen should walk upstairs and take the other berth, including through a partly closed connecting door.
+
+For a bug, say: role, day, floor, exact object, which hand/input, what you expected and what happened. A short recording from the observing partner is especially useful for stairs and doors. Also report whether sounds transition smoothly; the automated check verifies filtering, not how loud it feels in the headset.

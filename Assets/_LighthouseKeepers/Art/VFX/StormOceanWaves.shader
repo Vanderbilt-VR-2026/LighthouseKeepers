@@ -49,7 +49,7 @@ Shader "LighthouseKeepers/Storm Ocean Waves" {
  float _ShoreFalloff,_ShoreAmplitude,_CalmStart,_CalmEnd,_CalmAmplitude,_FadeStart,_FadeEnd,_RingRatio;
  CBUFFER_END
  // Globals written by StormSeascape (all default to 0 when absent).
- float _LK_OceanWaves,_LK_StormIntensity,_LK_Lightning;
+ float _LK_OceanWaves,_LK_StormIntensity,_LK_Lightning,_LK_CoastalSurge;
  float4 _LK_LightningDir,_LK_BeamPos,_LK_BeamDir; // BeamPos.w=intensity 0..1, BeamDir.w=cos(half angle)
  struct A {float4 positionOS:POSITION;UNITY_VERTEX_INPUT_INSTANCE_ID};
  struct V {float4 positionCS:SV_POSITION;float3 world:TEXCOORD0;half3 normal:TEXCOORD1;half4 data:TEXCOORD2;UNITY_VERTEX_OUTPUT_STEREO};
@@ -103,6 +103,14 @@ Shader "LighthouseKeepers/Storm Ocean Waves" {
  half4 frag(V i):SV_Target
  {
   UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
+  // Keep the exterior sea outside the masonry. Interior flooding remains the shared flood simulation.
+  if(_LK_CoastalSurge>.5) {
+   float2 p=i.world.xz;
+   bool tower=dot(p,p)<16.81;
+   bool house=abs(p.x)<3.50&&p.y< -5.45&&p.y> -9.90;
+   bool throat=abs(p.x)<.70&&p.y< -3.70&&p.y> -5.55;
+   if(tower||house||throat)clip(-1);
+  }
   float storm=saturate(_LK_StormIntensity);float t=_Time.y;
   // Two cheap ripples add near-field detail; faded with distance to avoid shimmer.
   float2 p=i.world.xz;

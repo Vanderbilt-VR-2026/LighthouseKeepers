@@ -17,8 +17,10 @@ namespace LighthouseKeepers.Net
         FusionLobbyTransport lobby;
         XROrigin rig;
         Transform left, right;
+        LighthouseKeepers.Gameplay.Interaction.HandRig leftHand,rightHand;
         float nextSend, nextScan;
         int serial;
+        readonly KeeperStature stature=new();
         byte leftPose, rightPose;
         public static CrewPoseStream Active { get; private set; }
         public FusionMessageChannel Channel => channel;
@@ -30,11 +32,11 @@ namespace LighthouseKeepers.Net
             channel.Received += Receive; channel.SessionChanged += Clear; channel.ActorLeft += Remove;
         }
         public void SetHandPose(bool isLeft, byte sharedHandPose)
-        { if (sharedHandPose <= 4) { if (isLeft) leftPose = sharedHandPose; else rightPose = sharedHandPose; } }
+        { if (sharedHandPose <= 6) { if (isLeft) leftPose = sharedHandPose; else rightPose = sharedHandPose; } }
         public string NameFor(int actor)
         {
             if (channel.TryPlayer(actor, out var peer))
-                foreach (var player in lobby.Players) if (player.Id == peer.PlayerId.ToString(System.Globalization.CultureInfo.InvariantCulture)) return player.DisplayName;
+                foreach (var player in lobby.Players) if (player.Id == peer.PlayerId.ToString(System.Globalization.CultureInfo.InvariantCulture)) return player.Duty==LighthouseKeepers.Lobby.CrewDuty.Machinist?"Machinist":"Keeper";
             return "Keeper";
         }
         public bool TryRoleFor(int actor, out CrewAvatarRole role)
@@ -68,6 +70,8 @@ namespace LighthouseKeepers.Net
                 if (rig) foreach (var t in rig.GetComponentsInChildren<Transform>(true))
                 { if (t.name == "Left Controller") left = t; if (t.name == "Right Controller") right = t; }
             }
+            if(left&&!leftHand)leftHand=left.GetComponentInChildren<LighthouseKeepers.Gameplay.Interaction.HandRig>();
+            if(right&&!rightHand)rightHand=right.GetComponentInChildren<LighthouseKeepers.Gameplay.Interaction.HandRig>();
             if (channel.IsHost && NetworkPrefabRegistry.Player)
                 foreach (var peer in channel.Runner.ActivePlayers)
                     if (!players.TryGetValue(peer.RawEncoded,out var existing) || !existing || !existing.IsValid)
@@ -82,9 +86,12 @@ namespace LighthouseKeepers.Net
             nextSend = Time.unscaledTime + .05f;
             var head = rig.Camera.transform;
             var l = left ? left : head; var r = right ? right : head;
+            float floor=rig.Origin.transform.position.y;
+            stature.Observe(head.position.y-floor,.05f);
+            float standing=LocalKeeperBody.Current&&LocalKeeperBody.Current.StandingHeight>0?LocalKeeperBody.Current.StandingHeight:stature.Height>0?stature.Height:1.665f;
             var frame = new KeeperPoseFrame { Actor = channel.LocalActorId, Sequence = ++serial,
-                Head = head.position, HeadRotation = head.rotation, Left = l.position, LeftRotation = l.rotation,
-                Right = r.position, RightRotation = r.rotation, LeftPose = leftPose, RightPose = rightPose };
+                Head = head.position, HeadRotation = head.rotation, FloorY=floor, StandingHeight=standing, LampMode=LighthouseKeepers.Core.KeeperLampControl.Mode, Left = l.position, LeftRotation = l.rotation,
+                Right = r.position, RightRotation = r.rotation, LeftPose = leftHand?(byte)leftHand.CurrentPose:leftPose, RightPose = rightHand?(byte)rightHand.CurrentPose:rightPose };
 #if UNITY_EDITOR
             if(!XRSettings.isDeviceActive)
             {
@@ -100,7 +107,7 @@ namespace LighthouseKeepers.Net
         void Receive(int sender, int kind, byte[] data)
         {
             if (kind != SubmitKind && kind != StateKind) return;
-            if (!KeeperPoseFrame.TryDecode(data,out var pose)) return;
+            if (!KeeperPoseFrame.TryDecode(data,out var pose)||pose.StandingHeight<=0) return;
             if (kind == SubmitKind)
             {
                 if (!channel.IsHost || !channel.IsActorConnected(sender)) return;

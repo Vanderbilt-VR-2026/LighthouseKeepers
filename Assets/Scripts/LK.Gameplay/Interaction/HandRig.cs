@@ -44,6 +44,12 @@ namespace LighthouseKeepers.Gameplay.Interaction
         Vector3 constrainedPoint = new Vector3(0, -.018f, .025f);
         // Centre of the space inside the authored WrapGrip fingers, not the palm surface.
         public static readonly Vector3 ToolGripPoint = new Vector3(0, -.048f, .055f);
+        // Measured against the actual skinned glove, for the 44 mm pump handle
+        // and 29 mm round wheel rim. These are inside the fingers, not the palm.
+        public static readonly Vector3 PumpGripPoint = new(0,-.06605f,.05335f);
+        public static readonly Vector3 WheelGripPoint = new(0,-.06371f,.05289f);
+        static readonly float[] PumpAngles={75.51f,0,-30,10,51.43f,55,10,61.54f,55,10.09f,53.08f,55,87.70f,109.64f,55};
+        static readonly float[] WheelAngles={67.20f,0,-30,10.22f,63.14f,55,17.13f,65,55,10.44f,65,55,75.61f,65.01f,55.20f};
         XRDirectInteractor direct;
         HandPose? selectedPose;
         UnityEngine.Object poseOwner;
@@ -54,7 +60,37 @@ namespace LighthouseKeepers.Gameplay.Interaction
         
         public int ActorId { get => actorId; set => actorId = value; }
         public XRNode Node => hand;
+        public Transform IndexTip => bones != null ? bones[10] : null;
+        public HandPose CurrentPose => selectedPose ?? HandPose.Open;
+        public bool IsPointing => !selectedPose.HasValue && gripBlend > .5f && triggerBlend < .4f;
+        // Contact uses the visible joints, so an open palm, fist or fingertip all work.
+        public bool Touches(Transform space, Bounds volume)
+        {
+            if (bones == null || !space) return false;
+            foreach (var joint in bones)
+                if (joint && volume.Contains(space.InverseTransformPoint(joint.position))) return true;
+            return false;
+        }
+        public static float FreeFingerCurl(int bone, float grip, float trigger)
+            => Mathf.Clamp01(bone >= 2 && bone <= 10 ? trigger : grip);
         public XRDirectInteractor Direct => direct;
+        public UnityEngine.Pose TrackedToolContact
+        {
+            get {
+                var rotation=transform.rotation*NaturalVisualRotation();
+                var wrist=data!=null?data.bones[0].position:Vector3.zero;
+                var origin=transform.TransformPoint(wrist)-rotation*wrist;
+                return new UnityEngine.Pose(origin+rotation*ToolGripPoint,rotation);
+            }
+        }
+        Quaternion NaturalVisualRotation()
+        {
+            var device=InputDevices.GetDeviceAtXRNode(hand);
+            bool tracked=trackingSpace&&device.TryGetFeatureValue(CommonUsages.isTracked,out bool valid)&&valid&&device.TryGetFeatureValue(CommonUsages.deviceRotation,out _);
+            var correction=Quaternion.Euler(fallbackGripPitch,0,0);
+            if(tracked){device.TryGetFeatureValue(CommonUsages.deviceRotation,out Quaternion q);correction=Quaternion.Inverse(transform.rotation)*trackingSpace.rotation*q;}
+            return correction*Quaternion.Euler(meshToGripPitch,0,0)*Quaternion.Euler(0,0,hand==XRNode.LeftHand?palmRoll:-palmRoll);
+        }
 
         void Awake()
         {
@@ -154,6 +190,10 @@ namespace LighthouseKeepers.Gameplay.Interaction
             float blend = 1 - Mathf.Exp(-2.303f * Time.unscaledDeltaTime / blendSeconds);
             gripBlend = Mathf.Lerp(gripBlend, g, blend); triggerBlend = Mathf.Lerp(triggerBlend, t, blend);
             if (selectedPose.HasValue && !poseOwner) ClearPose();
+            RenderFingerPose();
+        }
+        void RenderFingerPose()
+        {
             poseTime += Time.unscaledDeltaTime;
             float eased = Mathf.SmoothStep(0, 1, Mathf.Clamp01(poseTime / blendSeconds));
             for (int i = 0; i < bones.Length; i++)
@@ -163,8 +203,12 @@ namespace LighthouseKeepers.Gameplay.Interaction
                     rotation = Quaternion.Slerp(blendStart[i], PoseRotation(selectedPose.Value, i), eased);
                 else
                 {
-                    rotation = Quaternion.Slerp(data.poses[0].rotations[i], data.poses[1].rotations[i], gripBlend);
-                    rotation = Quaternion.Slerp(rotation, data.poses[3].rotations[i], triggerBlend * (1 - gripBlend));
+                    // Grip curls the three outer fingers. Index and thumb follow trigger,
+                    // leaving a useful pointing gesture until both controls are squeezed.
+                    var closed = i >= 2 && i <= 10
+                        ? Quaternion.Slerp(data.poses[3].rotations[i], data.poses[1].rotations[i], gripBlend)
+                        : data.poses[1].rotations[i];
+                    rotation = Quaternion.Slerp(data.poses[0].rotations[i], closed, FreeFingerCurl(i,gripBlend,triggerBlend));
                     rotation = Quaternion.Slerp(blendStart[i], rotation, eased);
                 }
                 bones[i].localRotation = rotation;
@@ -176,7 +220,30 @@ namespace LighthouseKeepers.Gameplay.Interaction
             reader.manualValue = value; reader.manualPerformed = state.Pressed;
             reader.manualFramePerformed = state.PressedFrame; reader.manualFrameCompleted = state.ReleasedFrame;
         }
-        Quaternion PoseRotation(HandPose pose, int index) => data.poses[pose == HandPose.PumpHandle ? 2 : (int)pose].rotations[index];
+        // Fitted to the radio case; the wrist and the accepted wrench pose stay unchanged.
+        public static Quaternion RadioFingerRotation(int index)
+        {
+            if(index==2)return Quaternion.Euler(90,0,0);
+            if(index==3)return Quaternion.Euler(0,0,0);
+            if(index==4)return Quaternion.Euler(-30,0,0);
+            int finger=index>=21?21:index>=16?16:index>=11?11:index>=6?6:-1;
+            if(finger<0)return Quaternion.identity;
+            var angles=finger==6?new Vector3(60,40,50):finger==11?new Vector3(55,60,50):finger==16?new Vector3(60,40,60):new Vector3(35,45,20);
+            int joint=index-finger;
+            return Quaternion.Euler(joint==1?angles.x:joint==2?angles.y:joint==3?angles.z:0,0,0);
+        }
+        public static Quaternion RoundHandleFingerRotation(int index,bool wheel,bool left)
+        {
+            var angles=wheel?WheelAngles:PumpAngles;
+            // Oppose the thumb across the handle, instead of leaving it sticking
+            // out along the bar. Mirror only yaw/roll for the left glove.
+            if(index==2){float side=left?-1:1;return Quaternion.AngleAxis((wheel?57.59f:59.36f)*side,Vector3.forward)*Quaternion.AngleAxis((wheel?9.82f:10.01f)*side,Vector3.up)*Quaternion.AngleAxis(wheel?65.09f:75.91f,Vector3.right);}
+            if(index==3)return Quaternion.Euler(-15,0,0);
+            if(index==4)return Quaternion.Euler(wheel?34.11f:29.77f,0,0);
+            if(index>=6){int finger=(index-6)/5,joint=(index-6)%5;if(finger<4&&joint>=1&&joint<=3)return Quaternion.Euler(angles[3+finger*3+joint-1],0,0);}
+            return Quaternion.identity;
+        }
+        Quaternion PoseRotation(HandPose pose,int index) => pose==HandPose.RadioGrip?RadioFingerRotation(index):pose==HandPose.PumpHandle||pose==HandPose.WheelGrip?RoundHandleFingerRotation(index,pose==HandPose.WheelGrip,hand==XRNode.LeftHand):data.poses[(int)pose].rotations[index];
         void LateUpdate()
         {
             if (!visual) return;

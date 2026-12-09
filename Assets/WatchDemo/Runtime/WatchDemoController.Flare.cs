@@ -7,7 +7,7 @@ namespace LighthouseKeepers.WatchDemo
         readonly WatchFlareGun[] flareGuns=new WatchFlareGun[2];
         void CreateFlares()
         {
-            if(!state.Sprint5||!state.Sprint5.flareDefense)return;
+            if(state.Survival||!state.Sprint5||!state.Sprint5.flareDefense)return;
             flareGuns[0]=WatchFlareGun.Create(this,0);
             FlareFlight.Create(this);
         }

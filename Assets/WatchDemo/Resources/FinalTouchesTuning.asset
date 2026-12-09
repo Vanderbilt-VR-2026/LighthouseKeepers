@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ff8a1c2244a4e82919d56dfc6620c4f, type: 3}
+  m_Name: FinalTouchesTuning
+  m_EditorClassIdentifier: LighthouseKeepers.Runtime::LighthouseKeepers.Core.FinalTouchesTuning
+  pumpDropPerCycleM: 0.035
+  minimumPumpCycleSeconds: 0.9
+  pumpLeaseSeconds: 0.65
+  pumpWarningFraction: 0.6
+  pumpSafeFraction: 0.22
+  companionPumpCycleSeconds: 1.6
+  poweredTowerFillIntensity: 12
+  poweredTowerFillRange: 8
+  poweredTowerSurfaceGlow: 0.045
+  pumpPosition: {x: 2.007518, y: 4.35, z: -2.867032}
+  pumpYaw: -35
+  swellPeriodSeconds: 14
+  maximumSeaRiseM: 1.65
+  risingSeaSpeedMPerSecond: 0.06
+  swellLeakVariation: 0.1
+  maximumDoorAngle: 100
+  doorPushDegreesPerSecond: 75
+  doorHandDegreesPerSecond: 240
+  openDoorSoundRangeM: 4
+  jumpHeightM: 0.55
+  beaconBeamOpacity: 0.09
+  beaconHullLight: 4.5
+  beaconReachM: 280
+  fuelStreamWidthM: 0.012
+  fuelDropletsPerSecond: 18
+  headlampBeamScale: 1.2
+  headlampRangeScale: 1.1

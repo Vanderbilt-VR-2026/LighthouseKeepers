@@ -13,5 +13,15 @@ namespace LighthouseKeepers.Net.Tests {
      Assert.LessOrEqual(height,text.rectTransform.rect.height,"Briefing page "+(page+1)+" must fit without cutting off instructions.");if(page<2)b.Advance();}
    }finally{LighthouseKeepers.Core.WatchModeSelection.Selected=old;}
   }
+  [Test]public void LargeControlCardsFitAndExplainHeadlampAndJump(){
+   var b=CrewBriefing.Create(root.transform,()=>{});b.Open();b.Advance();b.Advance();
+   foreach(var name in new[]{"Briefing instructions","Large controller cards/Right hand controls"}){
+    var t=b.transform.Find(name).GetComponent<TMP_Text>();Assert.GreaterOrEqual(t.fontSize,28);
+    Assert.LessOrEqual(t.GetPreferredValues(t.text,t.rectTransform.rect.width,10000).y,t.rectTransform.rect.height,name);
+   }
+   var left=b.transform.Find("Briefing instructions").GetComponent<TMP_Text>();StringAssert.Contains("HEADLAMP",left.text);StringAssert.Contains("jump",left.text);
+   Assert.False(b.GetComponentInChildren<BriefingIllustration>().enabled,"Tiny diagrams must not compete with the readable controls.");
+  }
+
  }
 }

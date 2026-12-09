@@ -41,6 +41,7 @@ namespace LighthouseKeepers.Net
         public float VisualLift {get;set;}
         bool placed,attempted;
         public SkinnedMeshRenderer Skin {get;private set;}
+        public LighthouseKeepers.Core.KeeperHelmet Helmet {get;private set;}
         public float ReferenceEyeHeight=>rig==null?1.665f:rig.eyeReference.y-rig.floorHeight;
         public Vector3 EyePosition=>bones==null?transform.position:bones[head].TransformPoint(eyeInHead);
         public Transform Joint(string name)=>rig!=null&&rig.Indices.TryGetValue(name,out int index)?bones[index]:null;
@@ -78,6 +79,9 @@ namespace LighthouseKeepers.Net
             leftHip=Index("LeftUpperLeg");leftKnee=Index("LeftLowerLeg");leftAnkle=Index("LeftFoot");
             rightHip=Index("RightUpperLeg");rightKnee=Index("RightLowerLeg");rightAnkle=Index("RightFoot");
             eyeInHead=Quaternion.Inverse(rig.joints[head].rotation)*(rig.eyeReference-rig.joints[head].position);
+            // The local first-person body deliberately has no head/hat geometry.
+            if(rigSource.name=="HarborKeeperRig"||rigSource.name=="HarborMachinistRig")
+                Helmet=LighthouseKeepers.Core.KeeperHelmet.Create(bones[head],eyeInHead,Quaternion.Inverse(rig.joints[head].rotation));
             // In the generated hanging rest pose the fingers point down. Map them to controller +Z.
             leftWristOffset=Quaternion.Euler(-90,0,0)*rig.joints[leftWrist].rotation;
             rightWristOffset=Quaternion.Euler(-90,0,0)*rig.joints[rightWrist].rotation;
@@ -117,15 +121,28 @@ namespace LighthouseKeepers.Net
         {
             var point=transform.TransformPoint(rig.joints[ankle].position)+Vector3.ProjectOnPlane(velocity,Vector3.up)*.10f;
             point.y=Ground(point+Vector3.up*.65f,floorY,out var normal)+(rig.joints[ankle].position.y-rig.floorHeight)*statureScale;
-            orientation=Quaternion.LookRotation(Vector3.ProjectOnPlane(transform.forward,normal),normal);
+            orientation=Quaternion.LookRotation(Vector3.ProjectOnPlane(transform.forward,Vector3.up),Vector3.up);
             return point;
         }
-        public void ApplyPose(KeeperPoseFrame pose,float seconds)=>ApplyPose(pose,seconds,null);
+        Vector3 ClearStep(Vector3 ankle,int index)
+        {
+            // Lift the sole over each physical tread even when locomotion uses a smooth ramp.
+            // A planted rear foot may be below the pelvis on a stair; do not drag it through risers.
+            float sole=(rig.joints[index].position.y-rig.floorHeight)*statureScale;
+            float surface=Ground(new Vector3(ankle.x,floorY+.6f,ankle.z),floorY,.4f);
+            // The toes span a tread edge. Probe both ends of the sole, not just its ankle centre.
+            var toe=ankle+transform.forward*(.16f*statureScale);var heel=ankle-transform.forward*(.05f*statureScale);
+            surface=Mathf.Max(surface,Ground(new Vector3(toe.x,floorY+.6f,toe.z),floorY,.4f),Ground(new Vector3(heel.x,floorY+.6f,heel.z),floorY,.4f));
+            ankle.y=Mathf.Max(ankle.y,surface+sole+.008f);return ankle;
+        }
+        public void ApplyPose(KeeperPoseFrame pose,float seconds)=>ApplyPose(pose,seconds,
+            pose.StandingHeight>0?pose.FloorY:(float?)null,pose.StandingHeight>0?pose.StandingHeight/ReferenceEyeHeight:1);
         /// <summary>The local rig supplies its locomotion floor; never infer that floor from transient HMD height.</summary>
         public void ApplyPose(KeeperPoseFrame pose,float seconds,float? locomotionFloor,float scale=1)
         {
             if(!pose.Valid||!float.IsFinite(seconds)||seconds<0)return;
             if(rig==null&&!TryInitialize(out _))return;
+            if(Helmet)Helmet.Actor=pose.Actor;
             statureScale=Mathf.Clamp(float.IsFinite(scale)?scale:1,.55f,1.35f);transform.localScale=Vector3.one*statureScale;
             bool reset=!placed||Time.unscaledTime-lastPoseTime>.5f||(pose.Head-lastHead).sqrMagnitude>2.25f;
             lastPoseTime=Time.unscaledTime;
@@ -140,7 +157,9 @@ namespace LighthouseKeepers.Net
             // Local recenter/startup can move the HMD by less than the teleport threshold.
             // Its trusted rig floor must replace the stale estimate on every pose, before ground probing.
             if(locomotionFloor.HasValue&&float.IsFinite(locomotionFloor.Value))floorY=locomotionFloor.Value;
-            floorY=Ground(pose.Head,floorY,reset?.8f:.45f);
+            // With a sender floor, probe only that support plane. Never select the next floor
+            // because the HMD is near its underside or because the keeper crouched.
+            floorY=locomotionFloor.HasValue?Ground(new Vector3(pose.Head.x,floorY+.22f,pose.Head.z),floorY,.18f):Ground(pose.Head,floorY,reset?.8f:.45f);
             transform.SetPositionAndRotation(new Vector3(pose.Head.x,floorY-rig.floorHeight*statureScale,pose.Head.z)-rotation*Vector3.forward*(bodyBehindEyes*statureScale),rotation);
             var velocity=reset||seconds<=.0001f?Vector3.zero:Vector3.ClampMagnitude((pose.Head-lastHead)/seconds,3);
             lastHead=pose.Head;
@@ -173,7 +192,8 @@ namespace LighthouseKeepers.Net
                 {
                     float speed=Vector3.ProjectOnPlane(velocity,Vector3.up).magnitude;
                     float duration=plantedFootRotation?Mathf.Lerp(stepSeconds,.13f,Mathf.Clamp01(speed/2.5f)):stepSeconds;
-                    float lift=stepHeight+(plantedFootRotation?Mathf.Min(.05f,speed*.02f):0);
+                    float stepRise=Mathf.Max(Mathf.Abs(leftGoal.y-leftStep.Position.Y),Mathf.Abs(rightGoal.y-rightStep.Position.Y));
+                    float lift=stepHeight+Mathf.Min(.24f,stepRise)+(plantedFootRotation?Mathf.Min(.05f,speed*.02f):0);
                     if(l>=r){leftFrom=leftPlant;leftTo=leftFacing;leftStep.Begin(N(leftGoal),duration,lift);}
                     else{rightFrom=rightPlant;rightTo=rightFacing;rightStep.Begin(N(rightGoal),duration,lift);}
                 }
@@ -181,8 +201,8 @@ namespace LighthouseKeepers.Net
             leftStep.Tick(seconds);rightStep.Tick(seconds);
             leftPlant=Quaternion.Slerp(leftFrom,leftTo,leftStep.Progress);
             rightPlant=Quaternion.Slerp(rightFrom,rightTo,rightStep.Progress);
-            Limb(leftHip,leftKnee,leftAnkle,U(leftStep.Position),positions[leftHip]+rotation*Vector3.forward,maximumLegStretch);
-            Limb(rightHip,rightKnee,rightAnkle,U(rightStep.Position),positions[rightHip]+rotation*Vector3.forward,maximumLegStretch);
+            Limb(leftHip,leftKnee,leftAnkle,ClearStep(U(leftStep.Position),leftAnkle),positions[leftHip]+rotation*Vector3.forward,maximumLegStretch);
+            Limb(rightHip,rightKnee,rightAnkle,ClearStep(U(rightStep.Position),rightAnkle),positions[rightHip]+rotation*Vector3.forward,maximumLegStretch);
             if(plantedFootRotation)
             {
                 rotations[leftAnkle]=leftPlant*rig.joints[leftAnkle].rotation;
@@ -215,9 +235,9 @@ namespace LighthouseKeepers.Net
         }
         static Vector3 FingerCurls(byte pose,float grip,float trigger)
         {
-            if(pose==1||pose==2||pose==4){grip=Mathf.Max(grip,.85f);trigger=Mathf.Max(trigger,.85f);}
+            if(pose==1||pose==2||pose==4||pose==5||pose==6){grip=Mathf.Max(grip,.85f);trigger=Mathf.Max(trigger,.85f);}
             if(pose==3)trigger=Mathf.Max(trigger,.85f);
-            return new Vector3(grip,trigger,Mathf.Max(trigger,grip)*.65f);
+            return new Vector3(grip,trigger,trigger*.65f); // Free grip leaves the thumb and index extended, matching the local pointing hand.
         }
         void Aim(int bone,int end,float maxStretch)
         {

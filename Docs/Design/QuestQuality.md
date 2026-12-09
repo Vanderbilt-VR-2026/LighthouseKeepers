@@ -90,3 +90,10 @@ Rebake: powered two maps / 4.82 MiB, emergency two maps / 4.49 MiB; 444 probes, 
 The existing moving lantern lights are now 85° forward spots (55° inner cone), with a small feathered cookie. They follow the held tool, not the head. No light is added for this conversion. Day 1 oil remains unlimited in both modes.
 
 The flare adds **one temporary shadowless point light**, range 3 m, intensity 2.2 while flying; a dimmer remnant fades over 8 s after impact. One shared pistol has one round per night. This is an explicit exception to the regular moving-lantern budget: at most two lanterns plus one temporary flare light. Fixed House/tower bulbs remain baked. The projectile uses bounded line meshes, one impact mesh and at most 24 short-lived sparks; no bloom. Additional Lights stays Per Pixel (serialized value 1), limit 2, without shadows. Peak-storm Quest GPU/CPU with two HIGH lanterns + flare is NOT VERIFIED and stays in DEVICE CHECKS PENDING.
+
+
+## December 7 final-touches playtest polish (#152)
+
+The current Survival direction supersedes the November near-black lantern setting for **powered** rooms. Each of the four tower fixtures now bakes at intensity 1.5 and range 6 m, matching the House fixture's intensity. The House retains range 3.1 m. There are still exactly five fixed baked lights; no extra realtime fixture or render feature is introduced. The shared shadowless working light sits at the actual bulb and uses intensity 12 / range 8 m in tower rooms. The tower material emission floor is reduced from 0.55 to 0.045 so visible shading comes principally from the practical lighting. Outages still select the separate emergency lightmaps and enable the backup headlamp.
+
+Actual Progressive GPU rebake: powered **2 maps / 4.88 MiB / 10.1 s**; emergency **2 maps / 4.83 MiB / 9.2 s**, 444 probes and 2,227 static renderers. See `Docs/Verification/FinalTouches/Polish/bake.txt`. The baked-fixture assertion now tests this requested readable-room design; the Android/URP/texture and runtime scaling/FFR checks are unchanged. QualityBaselineTests: **3/3 passed** within the 51-test focused Edit Mode run. This is not a device GPU measurement.

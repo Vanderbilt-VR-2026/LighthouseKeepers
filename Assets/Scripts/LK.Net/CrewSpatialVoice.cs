@@ -39,7 +39,7 @@ namespace LighthouseKeepers.Net
             RadioMode=settings.handheldRadios&&receiver&&view.IsRadioTransmission(Actor);
             Vector3 point=RadioMode?receiver.TransformPoint(new Vector3(0,.04f,.035f)):pose.Head;
             transform.position=point;
-            if(Time.unscaledTime>=nextOcclusion){nextOcclusion=Time.unscaledTime+.15f;Occluded=false;var delta=pose.Head-head.position;int count=Physics.RaycastNonAlloc(head.position,delta.normalized,hits,delta.magnitude,~0,QueryTriggerInteraction.Ignore);for(int i=0;i<count;i++){var c=hits[i].collider;if(c.attachedRigidbody||c.GetComponentInParent<XROrigin>()||hits[i].distance<.12f||hits[i].distance>delta.magnitude-.15f)continue;Occluded=true;break;}}
+            if(Time.unscaledTime>=nextOcclusion){nextOcclusion=Time.unscaledTime+.15f;Occluded=false;var delta=pose.Head-head.position;int count=Physics.RaycastNonAlloc(head.position,delta.normalized,hits,delta.magnitude,~0,QueryTriggerInteraction.Ignore);for(int i=0;i<count;i++){var c=hits[i].collider;if(c.attachedRigidbody&&!c.GetComponentInParent<DoorSoundOccluder>()||c.GetComponentInParent<XROrigin>()||hits[i].distance<.12f||hits[i].distance>delta.magnitude-.15f)continue;Occluded=true;break;}}
             TargetGain=RadioMode?.9f:settings.proximityVoice?ProximityGain(Vector3.Distance(head.position,pose.Head),Mathf.Abs(head.position.y-pose.Head.y),Occluded,settings):1;
             source.volume=Mathf.Lerp(source.volume,baseVolume*TargetGain,1-Mathf.Exp(-10*Time.unscaledDeltaTime));
             float cutoff=RadioMode?settings.radioHighHz:settings.proximityVoice&&(Occluded||Mathf.Abs(head.position.y-pose.Head.y)>settings.floorHeight*.65f)?settings.wallCutoffHz:20000;

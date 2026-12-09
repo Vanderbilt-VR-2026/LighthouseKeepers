@@ -1,4 +1,72 @@
-# Active checkpoint — Sprint 5 final release and grading handoff
+# Active checkpoint — Final Touches v69
+
+The current downloadable preview is **v69**, on `final-touches` in [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152). The [root README](../../README.md) now leads with its APK, installation, co-op roles, controls and AI disclosure. [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-cleanup-v69-2026-12-08) · [Changes](../FinalTouches/Cleanup.md) · [Executed evidence](../Verification/FinalTouches/Cleanup/README.md).
+
+The wartime experiment is parked as a tag; its two visible branches are removed. [Preservation and recovery](../Archives/Branches-2026-12-08.md). The older "next authorized work" entries below are historical and do not reactivate that experiment. Current work retains the House/pipe-first Survival opening, improved beacon, shared repairs and lighthouse polish.
+
+The v69 APK is installed without launch. Both Quests need **LK-FINAL-TOUCHES5 / LK-Lab-Coop-v69**. Next is the documented six-step headset check, especially microphone fit, lamp coverage and two-player station access. This documentation cleanup does not rebuild or reinstall the game. Keep the root Storm Watch checkout separate; do not merge or self-approve #152.
+
+---
+
+# Previous checkpoint — Final Touches v67 delivered
+
+[PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152) is updated, built and installed on the connected Quest without launch. [Download](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-finishing-pass-2026-12-08/LighthouseKeepers-Finishing-Pass.apk) · [Release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-finishing-pass-2026-12-08). Both peers need **LK-FINAL-TOUCHES4 / LK-Lab-Coop-v67**.
+
+Finishing pass: directional beacon/ship illumination, measured pump/wheel grips, Y headlamp toggle and synchronized lenses, small left-stick hop/open interior stair gaps, fitted bunk belongings, fuel droplets, readable controls, lobby/role cards and AETHER calm score. [Design and headset check](../FinalTouches/FinishingPass.md) · [Evidence](../Verification/FinalTouches/GripLobby/README.md).
+
+72 focused Edit Mode + 17 Play Mode checks pass across runs/reruns; unchanged Quest baseline 3/3. Real two-Editor Photon join, role swap, launch, valid snapshots and wheel/lamp packet replication pass. Unity Android build: 0 errors, 10 warnings; IL2CPP ARM64 and APK checks pass. Source `efe4fad5315cc452ae2075893f2cb31b1358cad7`; SHA-256 `d800157dec69d4c7d46d27f91234c2f1df84cfe2a086158446c2677cc0465eeb`. Installed hash matches; app not launched. Worn usability, audible balance and sustained performance remain unverified.
+
+Next authorized work: a separate wartime-opening PR, five individually flagged features in the user's order. The known delivered v66 checkpoint is tagged `stable-before-wow`; its APK is preserved in `~/Downloads/LighthouseKeepers-Stable-before-wow/`. Do not alter the root Storm Watch checkout, merge main or self-approve.
+
+---
+
+# Previous checkpoint — Final Touches v66 delivered (PR #152)
+
+The crew, bunk, sea and physical-door follow-up is built, installed without launch and published. Worktree `~/LighthouseKeepers-FinalTouches`, branch `final-touches`; root checkout and Sprint 5 worktree untouched. [APK](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-crew-doors-2026-12-08/LighthouseKeepers-Crew-Doors.apk) · [Preview release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-crew-doors-2026-12-08) · [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152).
+
+**Both Quests need LK-FINAL-TOUCHES3 / LK-Lab-Coop-v66.** Included: any-hand private telegram, fitted walkie fingers, navy-uniform older Keeper/Machinist with working hardhat lamps, shared two-berth bunks, coastal surge/intake pipe, floor/stature-aware remote bodies and tread clearance, hand/body swing doors, clear Floor 4 glass and opening-dependent wind/rain/ship/proximity sound. [Design](../FinalTouches/CrewDoors.md).
+
+Verified: **55 Edit Mode + 28 Play Mode passes**, plus a final uniform inspection capture. Unchanged Quest baseline **3/3**. Actual two-Editor Photon join/roles, floor/stature, guest-open/host-close and lamp replication pass. Proximity voice filtering was tested with a synthetic playback source while muted. The live run caught and resolved the command filter's missing new door action. [Evidence](../Verification/FinalTouches/DoorsAndCrew/README.md).
+
+Built from `790d5841f411f1cc387f6874301f3c3b873d2beb` with Unity 6000.3.23f1, IL2CPP ARM64: 0 errors / 10 warnings. Actual APK VR manifest, ZIP, signing and packaged protocol checks passed. Installed on Quest 3 without launching; installed and anonymous-download SHA-256 match `c5a3352144cd59ecf7e4967f6c1cb95eedcb63239143128dad7c79bb77bd2647`.
+
+Next: the [eight-step headset check](../FinalTouches/HeadsetTest.md), especially door feel/audio, partner stair/crouch motion, tool grips, private telegram and distinct bunk votes. Natural two-Quest acceptance, audible balance and sustained performance remain unverified. Do not launch the game automatically, merge into main or approve #152. Stable Sprint 5 remains Latest; this is a separate preview. Later documentation commits do not change the packaged gameplay.
+
+---
+
+# Previous checkpoint — final touches playtest polish (#152)
+
+The latest headset feedback is implemented on `final-touches` in `~/LighthouseKeepers-FinalTouches`, based on merged Sprint 5. Root `coop/two-headsets` and the Sprint 5 worktree remain untouched. Network **LK-FINAL-TOUCHES2 / LK-Lab-Coop-v65**; both testers must update together.
+
+One quiet yellow landmark replaces the breadcrumb trail. The Floor 2 manual pump has ochre enamel, brass, a red rubber handle and a printed water gauge; held movement follows tracking every frame, remote samples interpolate, and complete-stroke host rules are unchanged. The new 1940s Saltwater Harbor telegram replaces the old bench logbook. Press its ENTER key with a pointing finger (or nearby controller trigger): only the Machinist sees the complete code. Owen reaches the same bench and relays it in solo. Grip alone points; grip + trigger closes the fist; fitted tool grips are preserved.
+
+Powered and emergency lighting have been rebaked around the five physical bulbs. The House stays at its accepted settings; tower bakes cover their rooms at the same fixture intensity. Dynamic fill comes from the bulb rather than the floor center. Quest pipeline settings and the existing light budget are unchanged. The older fixture test now checks readable Survival lighting rather than the superseded near-black lantern design.
+
+Verified so far: **51 Edit Mode and 24 Play Mode checks passed**, followed by **2 telegram checks** after final printing/bench-placement corrections. Inspected scene captures and corrected oversized text, mirrored paper UVs, ENTER label clipping and wrench overlap. The fresh v65 APK is built, installed without launch, and published as a separate preview. Actual APK packaging and installed/public-download SHA-256 checks pass. See [current design](../FinalTouches/PlaytestPolish.md) and [evidence](../Verification/FinalTouches/Polish/README.md).
+
+APK source: `e0d4f581fc550c242afb3f48a72177a29faecdf4`. Unity 6000.3.23f1, IL2CPP ARM64, 0 errors / 10 warnings. SHA-256 `056af1c029fccd5b831d6d138a94be65e01b7faf5a383581b4861398b68d1d07`. [Download](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/download/final-touches-polish-2026-12-07/LighthouseKeepers-FinalTouches-Polish.apk) · [Preview release](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-polish-2026-12-07) · [PR #152](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152). Stable Sprint 5 remains Latest. Local APK: `~/Downloads/LighthouseKeepers-FinalTouches-Polish/LighthouseKeepers-FinalTouches-Polish.apk`.
+
+Next: perform the [eight-step headset checklist](../FinalTouches/HeadsetTest.md) with both players. Hand feel, stereo readability and sustained Quest performance remain pending. Do not merge or approve #152. Both headsets must use v65; the historical v64 handoff below is superseded.
+
+---
+
+# Previous checkpoint — final touches (separate from Sprint 5)
+
+User requested an emergency manual pump, normal walkie grip, yellow floor routes, 50% slower starter timing and role-only human multiplayer labels. Implemented on **final-touches**, from merged Sprint 5 `fd1dd849`, in `~/LighthouseKeepers-FinalTouches`. Network **LK-FINAL-TOUCHES1 / LK-Lab-Coop-v64**; both players need the new build.
+
+The compact Floor 2 hand pump drains without power on complete down/up strokes. A red/green sump gauge explains recovery; one keeper pumps while the other prepares repairs, then they regroup. Owen uses the actual route/handle and stops pumping at safe water. The 0.55 m sump danger line stays; continuous-high-water loss now allows 12 seconds for recovery. Day 1 remains protected practice.
+
+Verified: **37 Edit Mode tests (including unchanged QualityBaselineTests 3/3), 19 Play Mode tests, 1 final capture check; zero failures in those runs**. Inspected the captured game images. See [evidence](../Verification/FinalTouches/README.md), [design](../FinalTouches/Plan.md) and [headset checklist](../FinalTouches/HeadsetTest.md).
+
+APK built from clean `dab9ed7b664ca353f328c07a7b39962ac0b57fcf`: Unity 6000.3.23f1, IL2CPP ARM64, 0 errors / 10 warnings. Packaged VR manifest, ZIP and signature checks passed. Installed on the connected Quest 3; the installed APK hash matches `262b73b68a3122e98338104b0c4bf0954d1e5d1a6b8645939a30923b44f4da17`. Not launched. The source scenes and Quest quality settings remain unchanged.
+
+Next: both testers install the same v64 APK and run the eight-step headset check, especially pump reach/recovery, both hand grips, route signs and human/solo handoff. Real two-Quest acceptance and performance remain pending. Do not merge into main or approve the PR yourself.
+
+Handoff: [PR #152 — final touches](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/pull/152), ready for teammate review; [downloadable APK preview](https://github.com/Vanderbilt-VR-2026/LighthouseKeepers/releases/tag/final-touches-preview-2026-12-07), tagged at the built implementation commit. Stable Sprint 5 remains Latest. Local APK: `~/Downloads/LighthouseKeepers-FinalTouches/LighthouseKeepers-FinalTouches.apk`. Later commits only record this handoff; they do not change the packaged gameplay.
+
+---
+
+# Previous checkpoint — Sprint 5 final release and grading handoff
 
 The latest user request is to finalize PR #150 as Sprint 5, make the correct APK obvious, and publish the supplied gameplay video. Final release is `sprint5-final`, titled **Sprint 5 — Lighthouse Keepers: Survival**. Primary links are at the top of README.md; older submissions are collapsed into history. `Docs/Sprint5.md`, the install guide, Survival guide and two-Quest instructions match the current build. Screenshots come directly from the user's video, not the enhanced poster renders.
 
